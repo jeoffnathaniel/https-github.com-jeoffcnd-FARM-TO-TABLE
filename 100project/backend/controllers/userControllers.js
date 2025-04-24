@@ -22,7 +22,24 @@ const saveUser = async (req, res) => {
     res.json({ inserted: true, user: newUser });
 };
 
+const saveUserTest = async (req) => {
+    // get details
+    const { email, firstName, middleName, lastName, password, userType } = req;
 
+    if (!email || !firstName || !lastName || !password || !userType) {
+      // since middle name is not req, hindi mo na siya lagay here
+        return;
+    }
+
+    if (await User.findOne({ email })) {
+      // if may nahanap ka na existing email already, bawal dagdag
+        return;
+    }
+    
+    // create new user
+    const newUser = new User({ email, firstName, middleName, lastName, password, userType });
+    await newUser.save();
+};
 
 const getUser = async (req, res) => {
     // get user by email
@@ -73,4 +90,4 @@ const getAllUsers = async (req, res) => {
   res.json(users);
 };
 
-export { saveUser, getUser, updateUser, removeUser, getAllUsers };
+export { saveUser, getUser, updateUser, removeUser, getAllUsers, saveUserTest };
