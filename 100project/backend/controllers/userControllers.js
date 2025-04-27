@@ -1,4 +1,6 @@
 import User from '../models/User.js';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 
 
 
@@ -15,6 +17,10 @@ const saveUser = async (req, res) => {
       // if may nahanap ka na existing email already, bawal dagdag
         return res.json({ inserted: false, message: "User already exists" });
     }
+
+    // password bcrypt
+    // https://www.npmjs.com/package/bcryptjs
+    const hiddenpassword = await bcrypt.hash(password, 10);
     
     // create new user
     const newUser = new User({ email, firstName, middleName, lastName, password, userType });
@@ -61,12 +67,6 @@ const getUser = async (req, res) => {
     }
 };
 
-const updateUser = async (req, res) => {
-    
-    
-   
-};
-
 const removeUser = async (req, res) => {
 
     // delete by email since unique naman siya
@@ -84,10 +84,39 @@ const removeUser = async (req, res) => {
     }
 };
 
+
+// https://dvmhn07.medium.com/jwt-authentication-in-node-js-a-practical-guide-c8ab1b432a49
+const loginUser = async (req, res) => {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+        return res.status(400).json({ message: "Missing fields" });
+    }
+
+    const user = await User.findOne({ email });
+    if (!user) {
+        return res.status(401).json({ message: "Invalid credentials" });
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+        return res.status(401).json({ message: "Invalid credentials" });
+    }
+
+    const token = jwt.sign(
+        { _id: user._id, userType: user.userType },
+        process.env.JWT_SECRET,
+        { expiresIn: '1h' } 
+    );
+
+    res.json({ token });
+};
+
+
 const getAllUsers = async (req, res) => {
     // get all users
   const users = await User.find();
   res.json(users);
 };
 
-export { saveUser, getUser, updateUser, removeUser, getAllUsers, saveUserTest };
+export { saveUser, getUser, updateUser, loginUser, removeUser, getAllUsers, saveUserTest };
