@@ -160,4 +160,11 @@ const getAllUsers = async (req, res) => {
   res.json(users);
 };
 
-export { saveUser, getUser, updateUser, loginUser, removeUser, getAllUsers,isAdmin, saveUserTest };
+// https://www.mongodb.com/docs/drivers/node/current/usage-examples/count/
+const getUserCount = async (req, res) => {
+    const userCount = await User.countDocuments();
+    res.json({ userCount });
+}
+
+
+export { saveUser, getUser, updateUser, loginUser, removeUser, getAllUsers,isAdmin, saveUserTest, getUserCount };
