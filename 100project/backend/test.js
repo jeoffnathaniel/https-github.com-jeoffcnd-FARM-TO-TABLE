@@ -3,8 +3,7 @@ import mongoose from 'mongoose';
 import express from 'express';
 const app = express();
 import dotenv from 'dotenv';
-dotenv.config();
-
+dotenv.config({ path: './backend/.env' });
 
 mongoose.connect(process.env.MONGODB_URI, {
   useNewUrlParser: true,

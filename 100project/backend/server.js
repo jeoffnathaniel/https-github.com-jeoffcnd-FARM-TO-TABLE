@@ -1,9 +1,9 @@
 import mongoose from 'mongoose';
 import express from 'express';
-const app = express();
 import dotenv from 'dotenv';
 dotenv.config();
-
+// dotenv.config({ path: './backend/.env' });
+const app = express();
 
 mongoose.connect(process.env.MONGODB_URI, {
   useNewUrlParser: true,
@@ -11,6 +11,7 @@ mongoose.connect(process.env.MONGODB_URI, {
 })
 .then(() => console.log(' Connected to MongoDB') )
 .catch((err) => console.error(' MongoDB connection error:', err));
+
 
 app.use(express.json());
 
