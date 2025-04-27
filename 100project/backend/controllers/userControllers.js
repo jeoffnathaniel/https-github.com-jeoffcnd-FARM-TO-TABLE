@@ -23,7 +23,7 @@ const saveUser = async (req, res) => {
     const hiddenpassword = await bcrypt.hash(password, 10);
     
     // create new user
-    const newUser = new User({ email, firstName, middleName, lastName, password, userType });
+    const newUser = new User({ email, firstName, middleName, lastName, password: hiddenpassword, userType });
     await newUser.save();
     res.json({ inserted: true, user: newUser });
 };
@@ -112,11 +112,52 @@ const loginUser = async (req, res) => {
     res.json({ token });
 };
 
+// https://www.geeksforgeeks.org/how-to-create-and-verify-jwts-with-node-js/
+// not sure yet
+const isAdmin = async (req, res, next) => {
+
+    const token = req.headers.authorization && req.headers.authorization.split(' ')[1]; 
+    if (!token) {
+        return res.status(403).json({
+            login: false,
+            message: "Authorization token is required",
+        });
+    }
+
+    try {
+       
+        const checker = jwt.verify(token, process.env.JWT_SECRET);
+
+      
+        // if admin ba ung type
+        if (checker.userType !== 'admin') {
+            // if no
+            return res.status(403).json({
+                login: false,
+                message: "Only admin can have access into this feature",
+            });
+        }
+
+        // else (admin)
+        req.user = checker;
+        next(); 
+
+    } catch (error) {
+        return res.status(401).json({
+            // error handler
+            login: false,
+            message: "Invalid",
+        });
+    }
+};
+
 
 const getAllUsers = async (req, res) => {
     // get all users
+
+    // INPUT DAPAT NA ADMIN LANG MAKAKAPAG ACCESS NG LAHAT
   const users = await User.find();
   res.json(users);
 };
 
-export { saveUser, getUser, updateUser, loginUser, removeUser, getAllUsers, saveUserTest };
+export { saveUser, getUser, updateUser, loginUser, removeUser, getAllUsers,isAdmin, saveUserTest };
