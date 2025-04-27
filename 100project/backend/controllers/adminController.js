@@ -51,10 +51,44 @@ const getUserCount = async (req, res) => {
 
 
 
-const getTopProduct = async (req, res) => {
+const gettopproduct = async (req, res) => {
+    const orderedproduct = await Order.find({ orderStatus: 1 })// get ordered
     
+    let productsnumber = [] // lagay number of purchashed per item
+
+    for (let i = 0; i < orders.length; i++){
+        // loop thru each product
+        for (let j = 0; j < orders[i].items.length; j++){
+            // loop thru each item per product
+            let found = false;
+            for (let k = 0; k < productsnumber.length; k++){
+                if (productsnumber[k].productId === productId) {
+                    productsnumber[k].count += 1; 
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                productCounts.push({ productId: productId, count: 1 });
+            }
+        }
+
+        let topproduct = null; // wala pa initially
+        let highest = 0; // walang product
+        for (let i = 0; i < productCounts.length; i++) { // loop, hanapin ung pinaka malaki then get the index
+            if (productCounts[i].count > highest) {
+                // if mas malaki ung chinecheck mo atm, palitan highest
+                highest = productCounts[i].count;
+                topproduct = productCounts[i].productId;  // get the product id nung index na yon
+            }
+        }
+
+        
+        res.json({ topproduct });// yon pasa
+    }
 }
 
 
 
-export { getSalesReport, getSalesReportByPeriod, getProductIncome, getUserCount, getTopProduct };
+export { getSalesReport, getSalesReportByPeriod, getProductIncome, getUserCount, gettopproduct };
