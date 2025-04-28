@@ -1,0 +1,52 @@
+import React from 'react';
+// import { Link } from 'react-router-dom';
+import logo from '../assets/LOGO PLACEHOLDER.png';
+import userImg from '../assets/User.png';
+import './Header.css';
+import { FiSearch } from 'react-icons/fi';
+
+const Header = () => {
+    const [showCartDropdown, setShowCartDropdown] = React.useState(false);
+
+    return (
+        <header>
+            <div className="logo">
+                <a href="/">
+                <img src={logo} alt="logo" className="logo-image" />
+                </a>
+            </div>
+            <div className="search-bar">
+                <input type="text" placeholder="Search..." />
+                <button className="search-btn">
+                <FiSearch size={20} color="#BF3455" />                </button>
+            </div>
+            <nav>
+                <a href="/">HOME</a>
+                <a href="/products">PRODUCTS</a>
+                <div
+                    className="user-dropdown"
+                    onMouseEnter={() => setShowCartDropdown(true)}
+                    onMouseLeave={() => setShowCartDropdown(false)}
+                >
+                    <img
+                        src={userImg}
+                        alt="User"
+                        className="user-icon"
+                        title="User"
+                        onClick={() => setShowCartDropdown((prev) => !prev)}
+                        style={{ cursor: 'pointer' }}
+                    />
+                    {showCartDropdown && (
+                        <div className="dropdown-content">
+                            <a href="/cart">CART</a>
+                            <a href="/orders">ORDERS</a>
+                        </div>
+                    )}
+                </div>
+                <button className="logout-btn">Log out</button>
+            </nav>
+        </header>
+    );
+};
+
+export default Header;

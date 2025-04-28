@@ -1,0 +1,144 @@
+header {
+    display: flex;
+    align-items: center;
+    background: #b3b34d;
+    padding: 1.5rem 2.5rem;
+    justify-content: space-between;
+    min-height: 60px;
+}
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.logo-image {
+    width: 60px;
+    height: 60px;    
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 2rem;
+    padding: 0.3rem 1rem;
+    margin: 0 2 rem;
+    min-width: 350px;
+    max-width: 500px;
+    flex: 1;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    flex: 1;
+    background: transparent;
+}
+
+.search-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #b3b34d;
+    margin: 0.1rem 0.1rem;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+nav a {
+    font-family: 'Poppins', sans-serif;
+    margin-left: 2rem;
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+nav a:hover {
+    color: #333;
+}
+
+
+.logout-btn {
+    margin-left: 2rem;
+    background: #fff;
+    color: #b3b34d;
+    border: none;
+    border-radius: 1rem;
+    padding: 0.5rem 1.5rem;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+.logout-btn:hover {
+    background: #e0e0a0;
+}
+
+
+.user-icon {
+    margin-left: 1rem;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}
+    
+.user-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    position: absolute;
+    top: 45px; 
+    left: 40%;
+    background: #fff;
+    min-width: 150px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.15);
+    z-index: 100;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+
+.dropdown-content a {
+    color: #111;
+    padding: 1.5rem 0.5rem;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: none;
+    transition: background 0.2s;
+    text-align: center;
+    margin-left: 0;
+    font-size:  18px;
+    width: 100%;
+    display: block;
+    margin: 0;
+    box-sizing: border-box;
+    border-radius: 0.5rem;
+}
+
+
+.dropdown-content a:hover {
+    background: #FEE8B6;
+    border-radius: 0.5rem;
+}
