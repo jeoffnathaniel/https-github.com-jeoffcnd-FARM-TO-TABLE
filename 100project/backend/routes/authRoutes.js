@@ -1,7 +1,9 @@
-import { saveUser, getUser, removeUser, loginUser, getAllUsers, saveUserTest } from '../controllers/userController.js';
+import { saveUser, loginUser, saveUserTest } from '../controllers/userController.js';
 
 const router = (app) => {
     
+    // no middleware because the user isn’t authenticated yet
+
     // register user
     app.post('/register', saveUser);
 
@@ -11,14 +13,6 @@ const router = (app) => {
     // login user
     app.post('/login', loginUser);
 
-    // get user
-    app.get('/getUser', getUser);
-
-    // remove user by email
-    app.delete('/removeUser', removeUser);
-
-    // get all users (by admin, not yet modified)
-    app.get('/getAllUsers', getAllUsers);
 }
 
 export default router;

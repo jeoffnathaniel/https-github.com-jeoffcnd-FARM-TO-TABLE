@@ -114,42 +114,43 @@ const loginUser = async (req, res) => {
 
 // https://www.geeksforgeeks.org/how-to-create-and-verify-jwts-with-node-js/
 // not sure yet
-const isAdmin = async (req, res, next) => {
+// lagay ko na lang sa middleware
+// const isAdmin = async (req, res, next) => {
 
-    const token = req.headers.authorization && req.headers.authorization.split(' ')[1]; 
-    if (!token) {
-        return res.status(403).json({
-            login: false,
-            message: "Authorization token is required",
-        });
-    }
+//     const token = req.headers.authorization && req.headers.authorization.split(' ')[1]; 
+//     if (!token) {
+//         return res.status(403).json({
+//             login: false,
+//             message: "Authorization token is required",
+//         });
+//     }
 
-    try {
+//     try {
        
-        const checker = jwt.verify(token, process.env.JWT_SECRET);
+//         const checker = jwt.verify(token, process.env.JWT_SECRET);
 
       
-        // if admin ba ung type
-        if (checker.userType !== 'admin') {
-            // if no
-            return res.status(403).json({
-                login: false,
-                message: "Only admin can have access into this feature",
-            });
-        }
+//         // if admin ba ung type
+//         if (checker.userType !== 'admin') {
+//             // if no
+//             return res.status(403).json({
+//                 login: false,
+//                 message: "Only admin can have access into this feature",
+//             });
+//         }
 
-        // else (admin)
-        req.user = checker;
-        next(); 
+//         // else (admin)
+//         req.user = checker;
+//         next(); 
 
-    } catch (error) {
-        return res.status(401).json({
-            // error handler
-            login: false,
-            message: "Invalid",
-        });
-    }
-};
+//     } catch (error) {
+//         return res.status(401).json({
+//             // error handler
+//             login: false,
+//             message: "Invalid",
+//         });
+//     }
+// };
 
 
 const getAllUsers = async (req, res) => {
@@ -166,5 +167,4 @@ const getUserCount = async (req, res) => {
     res.json({ userCount });
 }
 
-
-export { saveUser, getUser, updateUser, loginUser, removeUser, getAllUsers,isAdmin, saveUserTest, getUserCount };
+export { saveUser, getUser, loginUser, removeUser, getAllUsers, saveUserTest, getUserCount };
