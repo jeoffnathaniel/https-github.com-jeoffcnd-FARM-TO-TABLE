@@ -8,7 +8,7 @@ const orderSchema = new mongoose.Schema({
       quantity: { type: Number, required: true, min: 1 }
     }
   ],
-  orderStatus: { type: Number, enum: [0, 1, 2], default: 0 }, 
+  orderStatus: { type: Number, enum: [0, 1, 2], default: 0 }, // (Int: 0 Pending / 1 Completed / 2 Canceled )
   email: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'User' },
   dateOrdered: { type: Date, default: Date.now },
   time: { type: String, required: true },
