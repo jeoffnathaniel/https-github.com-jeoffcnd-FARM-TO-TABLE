@@ -14,7 +14,80 @@ const getSalesReport = async (req, res) => {
 }
 
 const getSalesReportByPeriod = async (req, res) => {
+    const { period } = req.query;
+
+    const orders = await Order.find({ orderStatus: 1 });
     
+    const grouped = {}
+    const totalByPeriod = {}
+
+    if (period === 'weekly') {
+        
+        orders.forEach(order => {
+            const date = order.dateOrdered;
+            
+            const day = date.getDay(); // 0 - 6 sunday - saturday
+            
+            const weekStart = new Date(date); // start of the week that it belongs to
+            weekStart.setDate(weekStart.getDate() - day);
+            
+            const weekEnd = new Date(weekStart); // end of the week that it belongs to
+            weekEnd.setDate(weekEnd.getDate() + 6);
+
+            const formatDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const key = `${formatDate(weekStart)} - ${formatDate(weekEnd)}`; // week range that it belongs to
+            
+            if (!grouped[key]) {
+                grouped[key] = [];
+            }
+            grouped[key].push(order.totalAmount);
+            });
+
+    } else if (period === 'monthly') {
+
+        orders.forEach(order => {
+            const date = order.dateOrdered;
+            
+            const month = date.getMonth() + 1; // 0 - 11, so add 1 to make it 1 indexing when storing in key (01 == January)
+            const year = date.getFullYear();
+            
+            const key = `${year}-${String(month).padStart(2, '0')}`;
+            
+            if (!grouped[key]) {
+                grouped[key] = [];
+            }
+            grouped[key].push(order.totalAmount);
+            });
+
+    } else if (period === 'yearly') {
+        orders.forEach(order => {
+            const date = order.dateOrdered;
+            
+            const year = date.getFullYear();
+            
+            const key = `${year}`;
+            
+            if (!grouped[key]) {
+                grouped[key] = [];
+            }
+            grouped[key].push(order.totalAmount);
+            });
+
+    } else {
+        return res.status(400).json({ message: 'Invalid period specified' });
+    }
+
+    for (const key in grouped) {
+        if (grouped.hasOwnProperty(key)) {
+            const value = grouped[key]; 
+            const total = value.reduce((sum, amount) => sum + amount, 0); // total per group
+            totalByPeriod[key] = total;
+
+        }
+    }
+
+
+    res.json({totalSalesByPeriod: totalByPeriod})
     
 }
 
