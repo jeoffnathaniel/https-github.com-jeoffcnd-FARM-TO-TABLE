@@ -7,9 +7,6 @@ const router = (app) => {
     // register user
     app.post('/register', saveUser);
 
-    // test user
-    app.post('/register/test', saveUserTest);
-
     // login user
     app.post('/login', loginUser);
 

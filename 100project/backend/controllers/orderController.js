@@ -87,8 +87,8 @@ const confirmOrder = async (req, res) => {
             await order.save();
             const products = order.items.map(item => item.productId); //get the product id from the order
             const productQuantity = order.items.map(item => item.quantity); //get the quantity from the order
-            products.forEach(async (product, index) => {
-                const product = await Product.findOne({ _id: product }); //get the product from the database
+            products.forEach(async (productId, index) => {
+                const product = await Product.findOne({ _id: productId }); //get the product from the database
                 product.productQuantity -= productQuantity[index]; // decrease the quantity of the product
                 await product.save();
             });

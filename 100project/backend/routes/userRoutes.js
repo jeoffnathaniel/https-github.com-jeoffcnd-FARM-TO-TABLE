@@ -1,5 +1,5 @@
 import { getUser, removeUser, getAllUsers, getUserCount } from '../controllers/userController.js';
-
+import { authMiddleware, adminMiddleware } from '../middleware/middleware.js';
 const router = (app) => {
 
     // for admins

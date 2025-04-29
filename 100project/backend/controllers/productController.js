@@ -173,4 +173,4 @@ const updateProduct = async (req, res) => {
     
 };
 
-export { getProductById, getProductByName, getAllProducts, saveProduct, removeProduct, updateProduct };
+export { getProductById, getProductByName, getAllProducts, saveProduct, removeProduct, updateProduct, getProducts, getProductsByType };

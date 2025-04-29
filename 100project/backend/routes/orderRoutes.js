@@ -1,4 +1,4 @@
-import { addOrder, getOrder, getOrdersByEmail, confirmOrder } from '../controllers/orderController';
+import { addOrder, getOrder, getOrdersByEmail, confirmOrder } from '../controllers/orderController.js';
 import { getSalesReport, getSalesReportByPeriod,getProductIncome, getTopProduct } from '../controllers/adminController.js';
 import { authMiddleware, adminMiddleware, customerMiddleware } from '../middleware/middleware.js';
 

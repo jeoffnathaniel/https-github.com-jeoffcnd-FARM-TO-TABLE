@@ -1,4 +1,4 @@
-import Order from "../models/Order";
+import Order from "../models/Order.js";
 
 const getSalesReport = async (req, res) => {
     
@@ -124,7 +124,7 @@ const getUserCount = async (req, res) => {
 
 
 
-const gettopproduct = async (req, res) => {
+const getTopProduct = async (req, res) => {
     const orderedproduct = await Order.find({ orderStatus: 1 })// get ordered
     
     let productsnumber = [] // lagay number of purchashed per item
@@ -164,4 +164,4 @@ const gettopproduct = async (req, res) => {
 
 
 
-export { getSalesReport, getSalesReportByPeriod, getProductIncome, getUserCount, gettopproduct };
+export { getSalesReport, getSalesReportByPeriod, getProductIncome, getUserCount, getTopProduct };

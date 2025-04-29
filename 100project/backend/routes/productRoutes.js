@@ -19,7 +19,6 @@ const router = (app) => {
     
 
     // for customers (if meron add lang "authMiddleware, customerMiddleware,"")
-    // siguro get orders ng customer 
 
     // for both
     // Get products by name (search)
