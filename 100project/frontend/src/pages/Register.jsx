@@ -1,0 +1,77 @@
+import "../css/Register.css";
+import clouds from "../assets/reg_cloud_asset.png"; 
+import { useState } from "react";
+import HeaderLogo from "../components/Header-logo";
+import Footer from "../components/Footer";
+
+// import { useLogin } from "../../hooks/useLogin"
+// import { useRegister } from "../../hooks/useRegister"
+
+const Register = () => {
+  const [firstname, setFirstname] = useState("");
+  const [lastname, setLastname] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  // const { register, error, isLoading } = useRegister();
+  const isLoading = false; // Remove this when using your hook
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    // await register({ firstname, lastname, email, password });
+    // if (error) window.alert("Registration failed");
+    // For now, just log the values
+    console.log({ firstname, lastname, email, password });
+  };
+
+  return (
+    <div>
+    <HeaderLogo />
+    <div className="register-page">
+      <div className="register-container">
+        <div className="register-form">
+          <h2>REGISTER</h2>
+          <form onSubmit={handleSubmit}>
+            <div className="register-name-group">
+              <div className="register-name-field">
+                <label htmlFor="firstname">First Name</label>
+                <input type="text" id="firstname" name="firstname" 
+                  onChange={(e) => setFirstname(e.target.value)}
+                  value={firstname}
+                />
+              </div>
+              <div className="register-name-field">
+                <label htmlFor="lastname">Last Name</label>
+                <input type="text" id="lastname" name="lastname" 
+                  onChange={(e) => setLastname(e.target.value)}
+                  value={lastname}
+                />
+              </div>
+            </div>
+
+            <label htmlFor="email">Email</label>
+            <input type="email" id="email" name="email" 
+              onChange={(e) => setEmail(e.target.value)}
+              value={email}
+            />
+
+            <label htmlFor="password">Password</label>
+            <input type="password" id="password" name="password" 
+              onChange={(e) => setPassword(e.target.value)}
+              value={password}
+            />
+
+            <button type="submit" className="register-btn" disabled={isLoading}>REGISTER</button>
+          </form>
+        </div>
+
+        <div className="register-img">
+          <img src={clouds} alt="Image" />
+        </div>
+      </div>
+    </div>
+    <Footer />
+    </div>
+  );
+};
+
+export default Register;

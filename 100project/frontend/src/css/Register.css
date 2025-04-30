@@ -1,0 +1,139 @@
+.register-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 60%;
+    min-width: 380px;
+    max-width: 1050px;
+    background: #ffe16a;
+    border-radius: 40px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    position: relative;
+    min-height: 420px;
+    margin: 0;
+}
+
+.register-form {
+    margin-left: 24px;
+    margin-right: 24px;
+    flex: 1;
+    padding: 32px 24px 32px 32px;
+
+}
+
+.register-form h2 {
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 2.2rem;
+    color: #5a7d2b;
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+.register-name-group {
+    display: flex;
+    gap: 38px;
+    margin-bottom: 14px;
+}
+
+.register-name-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.register-name-field label {
+    color: #5a7d2b;
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    margin-left: 2px;
+}
+
+.register-name-field input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    margin-bottom: 0;
+    border: 1px solid #c9c9c9;
+    color: #5a7d2b;
+    background-color: #fff;
+    font-size: 1.08rem;
+    box-shadow: none;
+    outline: none;
+    transition: none;
+}
+
+.register-form label {
+    display: block;
+    margin-bottom: 4px;
+    color: #5a7d2b;
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-left: 2px;
+}
+
+.register-form input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+    border: 1px solid #c9c9c9;
+    color: #5a7d2b;
+    background-color: #fff;
+    font-size: 1.08rem;
+    box-shadow: none;
+    outline: none;
+    transition: none;
+}
+
+.register-btn {
+    display: block;
+    margin: 0 auto; 
+    width: 45%;
+    background: #fff;
+    color: #5a7d2b;
+    padding: 12px 0;
+    border-radius: 22px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    font-size: 1.18rem;
+    margin-top: 22px;
+    font-weight: bold;
+    transition: background 0.2s, color 0.2s;
+}
+
+.register-btn:hover {
+    background: #5a7d2b;
+    color: #fff;
+}
+
+.register-img {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+    margin-left: 43px;
+}
+
+.register-img img {
+    max-width: 100%;
+    height: auto;
+}
+
+.register-page {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    width: 100vw;
+    background-image: url('../assets/loginBg.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
