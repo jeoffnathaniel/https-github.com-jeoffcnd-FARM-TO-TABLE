@@ -13,10 +13,9 @@ import { authMiddleware, adminMiddleware } from '../middleware/middleware.js';
 const router = (app) => {
 
     // for admins 
-    app.post('/products/', authMiddleware, adminMiddleware, saveProduct);
-    app.delete('/products/:id', authMiddleware, adminMiddleware, removeProduct);
+    app.post('/products/', authMiddleware, adminMiddleware, saveProduct); // working
     app.put('/products/:id', authMiddleware, adminMiddleware, updateProduct);
-    
+    app.delete('/products/:id', authMiddleware, adminMiddleware, removeProduct);
 
     // for customers (if meron add lang "authMiddleware, customerMiddleware,"")
 
