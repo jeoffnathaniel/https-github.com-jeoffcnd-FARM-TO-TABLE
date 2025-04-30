@@ -1,0 +1,24 @@
+header {
+    display: flex;
+    align-items: center;
+    background: #b3b34d;
+    padding: 1.5rem 2.5rem;
+    justify-content: space-between;
+    min-height: 60px;
+}
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.logo-image {
+    width: 60px;
+    height: 60px;    
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
