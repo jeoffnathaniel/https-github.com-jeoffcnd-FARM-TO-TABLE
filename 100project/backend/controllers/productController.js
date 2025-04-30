@@ -13,20 +13,25 @@ function generateUniqueID(productName){
     let lowercaseProductName = removedSpaces.toLowerCase();
   
     const uid = uuidv4().substring(0,8); //get only 8 characters of the string 
-    //console.log (uid);
   
     return lowercaseProductName+uid //return the uid 
   
   }
 
 const getProductsByType = async (req, res) => {
-    const { productType } = req.query;
+    const productType  = req.params.type;
 
     if (!productType) {
         return res.json({ message: "No product type provided" });
     }
 
-    const products = await Product.find({ productType });
+    let productTypeNum = 0; // default value if type is not crop or poultry
+    if (productType == "crop" ){
+        productTypeNum = 1;
+    } else if ((productType == "poultry" )){
+        productTypeNum = 2;
+    }
+    const products = await Product.find({ productType :  productTypeNum });
     if (products.length > 0) {
         return res.json(products);
     } else {
@@ -36,7 +41,7 @@ const getProductsByType = async (req, res) => {
 
 const getProductById = async (req, res) => {
     // get product by ID
-    const { productId } = req.query;
+    const  productId  = req.params.id;
     
     // if no productId provided
     if (!productId) {
@@ -44,7 +49,7 @@ const getProductById = async (req, res) => {
     }
 
     // return product if found
-    const product = await Product.findOne({ productId });
+    const product = await Product.findOne({ productId: productId });
     if (product) {
         return res.json(product);
     }
@@ -55,8 +60,8 @@ const getProductById = async (req, res) => {
 };
 
 const getProductByName = async (req, res) => {
-    // get product by ID
-    const { productName } = req.query;
+    // get product by name
+    const  {productName}  = req.query;
     
     // if no productName provided
     if (!productName) {
@@ -127,9 +132,8 @@ const saveProduct = async (req, res) => {
 };
 
 const removeProduct = async (req, res) => {
-
     // delete by product ID (unique)
-    const { productId } = req.body;
+    const productId = req.params.id;
 
     // if no productId provided
     if (!productId) {
