@@ -102,7 +102,7 @@ const getProducts = async (req, res) => {
 
 const saveProduct = async (req, res) => {
     // get product details
-    const { productName, productDescription, productType, productQuantity, productPrice } = req.body;
+    const { productName, productDescription, productType, productQuantity, productPrice, productImage } = req.body;
 
     // all fields are required
     if (!productName || !productDescription || !productType || !productQuantity || !productPrice) {
@@ -121,7 +121,7 @@ const saveProduct = async (req, res) => {
     const productId = generateUniqueID(productName);
 
     // create new Product
-    const newProduct = new Product({ productId, productName, productDescription, productType, productQuantity });
+    const newProduct = new Product({ productId, productName, productDescription, productType, productQuantity, productPrice, productImage });
     await newProduct.save();
     return res.json({ inserted: true, product: newProduct });
 };

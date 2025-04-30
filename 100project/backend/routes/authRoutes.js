@@ -5,10 +5,10 @@ const router = (app) => {
     // no middleware because the user isn’t authenticated yet
 
     // register user
-    app.post('/register', saveUser);
+    app.post('/register', saveUser); // working
 
     // login user
-    app.post('/login', loginUser);
+    app.post('/login', loginUser); // working
 
 }
 
