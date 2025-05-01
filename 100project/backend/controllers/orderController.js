@@ -35,7 +35,11 @@ function generateUniqueID(email){
         const product = await Product.findOne({ productId: item.productId });
         
         if (!product) {
-          throw new Error(`Product with id ${item.productId} not found`);
+            throw new Error(`Product with id ${item.productId} not found`);
+        }
+
+        if (item.quantity > product.productQuantity) { // ordered item quantity should be <= stock
+            return res.json({ message: "Not enough item stock" });
         }
   
         const x = product.productPrice;  
@@ -47,7 +51,6 @@ function generateUniqueID(email){
       const time = now.toLocaleTimeString(); 
   
       const transactionId = generateUniqueID(email);
-  
 
       const newOrder = new Order({ transactionId, items, orderStatus, email, time, totalAmount });
       await newOrder.save();
@@ -97,28 +100,36 @@ const getOrdersByEmail = async (req, res) => {
 };
 
 const confirmOrder = async (req, res) => {
-    const { transactionId, orderStatus} = req.query;
+    const { transactionId } = req.query;
 
-    if (!transactionId || !orderStatus) {
-        return res.json({ message: "No transaction ID or order status provided" });
+    if (!transactionId ) {
+        return res.json({ message: "No transaction ID provided" });
     }
 
-    if (orderStatus == 0) {
-        const order = await Order.findOne({ transactionId });
-        if (order) {
-            order.orderStatus = 1; //confirmed the order status
-            await order.save();
-            const products = order.items.map(item => item.productId); //get the product id from the order
-            const productQuantity = order.items.map(item => item.quantity); //get the quantity from the order
-            products.forEach(async (productId, index) => {
-                const product = await Product.findOne({ _id: productId }); //get the product from the database
-                product.productQuantity -= productQuantity[index]; // decrease the quantity of the product
-                await product.save();
-            });
-            return res.json({ message: "Order confirmed" });
-        } else {
-            return res.json({ message: "Order not found" });
-        }
+    const order = await Order.findOne({ transactionId: transactionId });
+
+    if (!order) {
+        return res.json({ message: "Order not found" });
+
+    } 
+
+    if (order.orderStatus == 0) {
+        await Order.findOneAndUpdate(
+            { transactionId: transactionId },      
+            { $set: { orderStatus: 1 } },             
+            { new: true, runValidators: true }             
+          );
+        const products = order.items.map(item => item.productId); //get the product id from the order
+        const productQuantity = order.items.map(item => item.quantity); //get the quantity from the order
+        products.forEach(async (productId, index) => {
+            const product = await Product.findOne({ productId: productId }); //get the product from the database
+            product.productQuantity -= productQuantity[index]; // decrease the quantity of the product
+            await product.save();
+        });
+        return res.json({ message: "Order confirmed" });
+
+    } else {
+        return res.json({ message: "Order is not pending" });
     }
 }
 
