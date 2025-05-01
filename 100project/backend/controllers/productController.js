@@ -106,29 +106,63 @@ const getProducts = async (req, res) => {
 };
 
 const saveProduct = async (req, res) => {
-    // get product details
-    const { productName, productDescription, productType, productQuantity, productPrice, productImage } = req.body;
+    try {
+        console.log('Received product data:', req.body);
+        
+        // get product details
+        const { productName, productDescription, productType, productQuantity, productPrice, productImage } = req.body;
 
-    // all fields are required
-    if (!productName || !productDescription || !productType || !productQuantity || !productPrice) {
-        return res.json({ inserted: false, message: "Missing fields" });
+        // all fields are required
+        if (!productName || !productDescription || !productType || !productQuantity || !productPrice) {
+            return res.json({ inserted: false, message: "Missing fields" });
+        }
+
+        if (!validator.isLength(productName, { min: 1, max:20 })) {
+            console.log('Invalid product name length:', productName.length);
+            return res.json({ inserted: false, message: "Product name must be between 1 and 20 characters" });
+        }
+
+        if (!validator.isLength(productDescription, { min: 1, max: 50 })) {
+            console.log('Invalid product description length:', productDescription.length);
+            return res.json({ inserted: false, message: "Product description must be between 1 and 50 characters" });
+        }   
+
+        const productId = generateUniqueID(productName);
+        console.log('Generated productId:', productId);
+
+        // create new Product
+        const newProduct = new Product({ 
+            productId, 
+            productName, 
+            productDescription, 
+            productType, 
+            productQuantity, 
+            productPrice, 
+            productImage 
+        });
+
+        console.log('Attempting to save product:', newProduct);
+        
+        try {
+            const savedProduct = await newProduct.save();
+            console.log('Product saved successfully:', savedProduct);
+            return res.json({ inserted: true, product: savedProduct });
+        } catch (dbError) {
+            console.error('Database save error:', dbError);
+            return res.status(500).json({ 
+                inserted: false, 
+                message: "Failed to save product to database",
+                error: dbError.message 
+            });
+        }
+    } catch (error) {
+        console.error('Error in saveProduct:', error);
+        return res.status(500).json({ 
+            inserted: false, 
+            message: "Internal server error",
+            error: error.message 
+        });
     }
-
-    if (!validator.isLength(productName, { min: 1, max: 10 })) {
-        return res.json({ inserted: false, message: "Product name must be between 1 and 10 characters" });
-    }
-
-    if (!validator.isLength(productDescription, { min: 1, max: 15 })) {
-        return res.json({ inserted: false, message: "Product description must be between 1 and 15 characters" });
-    }   
-
-
-    const productId = generateUniqueID(productName);
-
-    // create new Product
-    const newProduct = new Product({ productId, productName, productDescription, productType, productQuantity, productPrice, productImage });
-    await newProduct.save();
-    return res.json({ inserted: true, product: newProduct });
 };
 
 const removeProduct = async (req, res) => {
