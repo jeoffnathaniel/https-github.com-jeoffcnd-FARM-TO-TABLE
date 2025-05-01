@@ -3,10 +3,12 @@ import "./ProductCard.css";
 
 const ProductCard = ({ productName, productPrice, productImage, productQuantity, productType, addToCart }) => {
 
-
+  console.log('Received productType:', productType); // 1 2 naman nilalabas 
   // determine the category (type)
+  // hindi nagana
+  // JOKE NAGANA NA 
   let category;
-  if (productType === "1") {
+  if (productType === 1) {
     category = "Crop";
   } else {
     category = "Poultry";
