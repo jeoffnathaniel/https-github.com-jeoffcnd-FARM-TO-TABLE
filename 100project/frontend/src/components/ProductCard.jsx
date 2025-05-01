@@ -26,7 +26,12 @@ const ProductCard = ({ productName, productPrice, productImage, productQuantity,
       <div className="product-info">
         <div className="product-header">
           <h3 className="product-name">{productName}</h3>
-          <span className="product-category">{category}</span>
+          
+          {/* if equal sa 1, crop. else equal sa poultry (for css) */}
+          <span className={productType === 1 ? "product-category crop" : "product-category poultry"}>
+  {category}
+</span>
+
         </div>
 
         <p className="product-stock">STOCK: {productQuantity}</p>
