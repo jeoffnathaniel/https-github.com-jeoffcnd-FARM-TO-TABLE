@@ -1,0 +1,47 @@
+import React from "react";
+import "./ProductCard.css";
+
+
+const ProductCard = ({ productName, productPrice, productImage, productQuantity, productType, addToCart }) => {
+
+
+  // determine the category (type)
+  let category;
+  if (productType === "1") {
+    category = "Crop";
+  } else {
+    category = "Poultry";
+  }
+
+
+  return (
+    <div className="product-card">
+      <img
+        src={productImage}
+        alt={productName}
+        className="product-image"
+      />
+
+      <div className="product-info">
+        <div className="product-header">
+          <h3 className="product-name">{productName}</h3>
+          <span className="product-category">{category}</span>
+        </div>
+
+        <p className="product-stock">STOCK: {productQuantity}</p>
+
+        <div className="product-footer">
+          <p className="product-price">${productPrice}</p>
+          <button
+            className="product-button"
+            onClick={() => addToCart({ productName, productPrice })}
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProductCard;
