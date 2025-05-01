@@ -62,7 +62,7 @@ function generateUniqueID(email){
   
 const getOrder = async (req, res) => {
     // get order by ID
-    const { transactionId } = req.query;
+    const transactionId = req.params.id;
     
     // if no transactionId provided
     if (!transactionId) {

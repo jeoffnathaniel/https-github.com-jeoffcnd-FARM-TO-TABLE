@@ -1,4 +1,5 @@
 import Order from "../models/Order.js";
+import Product from "../models/Product.js";
 
 const getSalesReport = async (req, res) => {
     
@@ -100,7 +101,14 @@ const getProductIncome = async (req, res) => {
         return res.status(400).json({ message: "Product id is required" });
     }
 
-    const orders = await Order.find({ "items.productId": productId, orderStatus: 1 });
+    const product = await Product.findOne({ productId });
+    if (!product) {
+        return res.json({message: "No product existing"});
+    }
+
+    const itemPrice = product.productPrice;
+
+    const orders = await Order.find({ orderStatus: 1 });
 
     let total = 0;
     for (let i = 0; i < orders.length; i++){
@@ -109,59 +117,52 @@ const getProductIncome = async (req, res) => {
             if (orders[i].items[j].productId === productId) {
                 // check mo lahat ng items mo sa given set of ordesrs mo if same ba sila ng id, then
                 // add para makuha ung product total income (per item)
-                total += orders[i].totalAmount;
+                
+                total += orders[i].items[j].quantity * itemPrice;
             }
         }
         
     }
 
+    res.json({totalSales: total})
+
 }
-
-const getUserCount = async (req, res) => {
-    // meron me ganito sa user (not sure if applicable or same ba siya pacheck nalng din hehe thanks)
-    
-}
-
-
 
 const getTopProduct = async (req, res) => {
-    const orderedproduct = await Order.find({ orderStatus: 1 })// get ordered
+    const products = await Product.find()// get all products
     
-    let productsnumber = [] // lagay number of purchashed per item
+    let productCounts = [] // lagay number of purchashed per product
 
-    for (let i = 0; i < orders.length; i++){
-        // loop thru each product
-        for (let j = 0; j < orders[i].items.length; j++){
-            // loop thru each item per product
-            let found = false;
-            for (let k = 0; k < productsnumber.length; k++){
-                if (productsnumber[k].productId === productId) {
-                    productsnumber[k].count += 1; 
-                    found = true;
-                    break;
+    for (let k = 0; k < products.length; k++){ // loop thru each product
+            
+        const orders = await Order.find({ orderStatus: 1 }); // get all successful orders
+    
+        let count = 0;
+        for (let i = 0; i < orders.length; i++){ 
+            for (let j = 0; j < orders[i].items.length; j++){ // check if the product is in the order items
+                if (orders[i].items[j].productId === products[k].productId) {                    
+                    count += orders[i].items[j].quantity; // add the product's order quantity
                 }
             }
-
-            if (!found) {
-                productCounts.push({ productId: productId, count: 1 });
-            }
+            
         }
-
-        let topproduct = null; // wala pa initially
-        let highest = 0; // walang product
-        for (let i = 0; i < productCounts.length; i++) { // loop, hanapin ung pinaka malaki then get the index
-            if (productCounts[i].count > highest) {
-                // if mas malaki ung chinecheck mo atm, palitan highest
-                highest = productCounts[i].count;
-                topproduct = productCounts[i].productId;  // get the product id nung index na yon
-            }
-        }
-
-        
-        res.json({ topproduct });// yon pasa
+        productCounts.push({ productId: products[k].productId, count: count });
     }
+
+    let topproduct = null; // wala pa initially
+    let highest = 0; // walang product
+    for (let i = 0; i < productCounts.length; i++) { // loop, hanapin ung pinaka malaki then get the index
+        if (productCounts[i].count > highest) {
+            // if mas malaki ung chinecheck mo atm, palitan highest
+            highest = productCounts[i].count;
+            topproduct = productCounts[i].productId;  // get the product id nung index na yon
+        }
+    }
+
+    res.json({ topproduct });// yon pasa
+    
 }
 
 
 
-export { getSalesReport, getSalesReportByPeriod, getProductIncome, getUserCount, getTopProduct };
+export { getSalesReport, getSalesReportByPeriod, getProductIncome, getTopProduct };
