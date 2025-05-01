@@ -1,4 +1,6 @@
 import Order from '../models/Order.js';
+import Product from '../models/Product.js';
+import { v4 as uuidv4 } from 'uuid';
 
 function generateUniqueID(email){
     if (!email){ //check first if null 
@@ -17,23 +19,44 @@ function generateUniqueID(email){
   
   }
 
-const addOrder = async (req, res) => {
+  const addOrder = async (req, res) => {
     // get order details
-    const { items, orderStatus, email, dateOrdered, time, totalAmount } = req.body;
-
-    // all fields are required
-    if (!items || !orderStatus || !email || !dateOrdered || !time || !totalAmount) {
-        return res.json({ inserted: false, message: "Missing fields" });
+    const { items, email } = req.body;
+    
+    // items and email are required
+    if (!items || !email) {
+      return res.json({ inserted: false, message: "Missing fields" });
     }
+  
+    try {
+      const totalAmount = await items.reduce(async (totalPromise, item) => {
+        const total = await totalPromise;  
+  
+        const product = await Product.findOne({ productId: item.productId });
+        
+        if (!product) {
+          throw new Error(`Product with id ${item.productId} not found`);
+        }
+  
+        const x = product.productPrice;  
+        return total + x * item.quantity;  
+      }, Promise.resolve(0));  
+  
+      const orderStatus = 0;
+      const now = new Date();
+      const time = now.toLocaleTimeString(); 
+  
+      const transactionId = generateUniqueID(email);
+  
 
-    const transactionId = generateUniqueID(email);
-
-    // create new order
-    const newOrder = new Order({ transactionId, items, orderStatus, email, dateOrdered, time, totalAmount });
-    await newOrder.save();
-    return res.json({ inserted: true, order: newOrder });
-};
-
+      const newOrder = new Order({ transactionId, items, orderStatus, email, time, totalAmount });
+      await newOrder.save();
+      return res.json({ inserted: true, order: newOrder });
+    } catch (err) {
+      return res.status(500).json({ message: "Error creating order", error: err.message });
+    }
+  };
+  
 const getOrder = async (req, res) => {
     // get order by ID
     const { transactionId } = req.query;
