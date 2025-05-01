@@ -1,3 +1,4 @@
+import express from 'express';
 import {
     getProducts,
     getProductsByType,
@@ -5,29 +6,30 @@ import {
     getProductById,
     saveProduct,
     removeProduct,
-    updateProduct
+    updateProduct,
+    getAllProducts
 } from '../controllers/productController.js';
 
 import { authMiddleware, adminMiddleware } from '../middleware/middleware.js';
 
-const router = (app) => {
+const router = express.Router();
 
-    // for admins 
-    app.post('/products/', authMiddleware, adminMiddleware, saveProduct); // working
-    app.put('/products/:id', authMiddleware, adminMiddleware, updateProduct); // working
-    app.delete('/products/:id', authMiddleware, adminMiddleware, removeProduct); // working
+// Test route to get all products
+router.get('/all', getAllProducts);
 
-    // for customers (if meron add lang "authMiddleware, customerMiddleware,"")
+// for admins 
+router.post('/', /* authMiddleware, adminMiddleware, */ saveProduct);
+router.put('/:id', /* authMiddleware, adminMiddleware, */ updateProduct);
+router.delete('/:id', /* authMiddleware, adminMiddleware, */ removeProduct);
 
-    // for both
-    // Get products by name (search)
-    // get all products, with optional sorting
-    app.get('/products', authMiddleware, getProducts); // /products?sortBy=price&order=asc // working
-    app.get('/products/type/:type', authMiddleware, getProductsByType); // /products/type/poultry // working
-    app.get('/products/search', authMiddleware, getProductByName); // working
-    app.get('/products/:id', authMiddleware, getProductById); // /products/12345 // working
-}
+// for customers (if meron add lang "authMiddleware, customerMiddleware,"")
 
-
+// for both
+// Get products by name (search)
+// get all products, with optional sorting
+router.get('/', /* authMiddleware, */ getProducts);
+router.get('/type/:type', /* authMiddleware, */ getProductsByType);
+router.get('/search', /* authMiddleware, */ getProductByName);
+router.get('/:id', /* authMiddleware, */ getProductById);
 
 export default router;

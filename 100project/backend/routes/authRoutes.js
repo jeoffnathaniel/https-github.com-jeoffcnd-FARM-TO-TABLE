@@ -1,15 +1,10 @@
+import express from 'express';
 import { saveUser, loginUser, saveUserTest } from '../controllers/userController.js';
 
-const router = (app) => {
-    
-    // no middleware because the user isn’t authenticated yet
+const router = express.Router();
 
-    // register user
-    app.post('/register', saveUser); // working
-
-    // login user
-    app.post('/login', loginUser); // working
-
-}
+// no middleware because the user isn't authenticated yet
+router.post('/register', saveUser);
+router.post('/login', loginUser);
 
 export default router;
