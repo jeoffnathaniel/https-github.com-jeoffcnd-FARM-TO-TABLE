@@ -30,6 +30,9 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'Origin', 'X-Requested-With']
 }));
 
+app.get('/', (req, res) => {
+  res.send('Welcome to the API');
+});
 
 // create uploads directory if it doesn't exist
 const uploadsDir = path.join(__dirname, 'uploads');
@@ -41,10 +44,8 @@ if (!fs.existsSync(uploadsDir)){
 
 console.log('Connecting to MongoDB...');
 const mongoUri = process.env.MONGODB_URI;
-mongoose.connect(mongoUri, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
+mongoose.connect(mongoUri)
+
 .then(() => {
   console.log('Connected to MongoDB');
   console.log('Current database:', mongoose.connection.db.databaseName);

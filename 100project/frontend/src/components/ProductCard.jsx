@@ -1,6 +1,7 @@
 import React from "react";
 import "./ProductCard.css";
 
+
 const ProductCard = ({ productName, productPrice, productImage, productQuantity, productType, addToCart }) => {
 
 
