@@ -1,4 +1,5 @@
 import Order from "../models/Order.js";
+import Product from "../models/Product.js";
 
 const getSalesReport = async (req, res) => {
     
@@ -100,7 +101,14 @@ const getProductIncome = async (req, res) => {
         return res.status(400).json({ message: "Product id is required" });
     }
 
-    const orders = await Order.find({ "items.productId": productId, orderStatus: 1 });
+    const product = await Product.findOne({ productId });
+    if (!product) {
+        return res.json({message: "No product existing"});
+    }
+
+    const itemPrice = product.productPrice;
+
+    const orders = await Order.find({ orderStatus: 1 });
 
     let total = 0;
     for (let i = 0; i < orders.length; i++){
@@ -109,11 +117,14 @@ const getProductIncome = async (req, res) => {
             if (orders[i].items[j].productId === productId) {
                 // check mo lahat ng items mo sa given set of ordesrs mo if same ba sila ng id, then
                 // add para makuha ung product total income (per item)
-                total += orders[i].totalAmount;
+                
+                total += orders[i].items[j].quantity * itemPrice;
             }
         }
         
     }
+
+    res.json({totalSales: total})
 
 }
 

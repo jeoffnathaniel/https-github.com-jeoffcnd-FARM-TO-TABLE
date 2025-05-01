@@ -6,12 +6,12 @@ import { authMiddleware, adminMiddleware, customerMiddleware } from '../middlewa
 const router = express.Router();
 
 // for admins
-router.put('/confirm', /* authMiddleware, adminMiddleware, */ confirmOrder);
-router.get('/getOrdersByEmail', /* authMiddleware, adminMiddleware, */ getOrdersByEmail);
-router.get('/getOrder', /* authMiddleware, adminMiddleware, */ getOrder);
-router.get('/sales/report', /* authMiddleware, adminMiddleware, */ getSalesReport);
-router.get('/sales/report', /* authMiddleware, adminMiddleware, */ getSalesReportByPeriod);
-router.get('/sales/product-income', /* authMiddleware, adminMiddleware, */ getProductIncome);
+router.get('/', /* authMiddleware, adminMiddleware, */ getOrdersByEmail); //
+router.get('/:id', /* authMiddleware, adminMiddleware, */ getOrder); //
+router.put('/confirm', /* authMiddleware, adminMiddleware, */ confirmOrder); // 
+router.get('/sales/report', /* authMiddleware, adminMiddleware, */ getSalesReport); 
+router.get('/sales/report/period', /* authMiddleware, adminMiddleware, */ getSalesReportByPeriod); //
+router.get('/sales/product-income', /* authMiddleware, adminMiddleware, */ getProductIncome); 
 router.get('/sales/top-product', /* authMiddleware, adminMiddleware, */ getTopProduct);
 
 // for customers
