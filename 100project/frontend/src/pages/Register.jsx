@@ -3,24 +3,46 @@ import clouds from "../assets/reg_cloud_asset.png";
 import { useState } from "react";
 import HeaderLogo from "../components/Header-logo";
 import Footer from "../components/Footer";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 // import { useLogin } from "../../hooks/useLogin"
 // import { useRegister } from "../../hooks/useRegister"
 
 const Register = () => {
+  const navigate = useNavigate();
   const [firstname, setFirstname] = useState("");
   const [lastname, setLastname] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  // const { register, error, isLoading } = useRegister();
-  const isLoading = false; // Remove this when using your hook
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // await register({ firstname, lastname, email, password });
-    // if (error) window.alert("Registration failed");
-    // For now, just log the values
-    console.log({ firstname, lastname, email, password });
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const response = await axios.post('/register', {
+        email,
+        firstName: firstname,
+        lastName: lastname,
+        password,
+        userType: 'customer' // default to customer for registration
+      });
+
+      if (response.data.inserted) {
+        // Registration successful
+        navigate('/welcome'); // Redirect to welcome page
+      } else {
+        setError(response.data.message || "Registration failed");
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || "Registration failed. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -30,37 +52,61 @@ const Register = () => {
       <div className="register-container">
         <div className="register-form">
           <h2>REGISTER</h2>
+          {error && <div className="error-message">{error}</div>}
           <form onSubmit={handleSubmit}>
             <div className="register-name-group">
               <div className="register-name-field">
                 <label htmlFor="firstname">First Name</label>
-                <input type="text" id="firstname" name="firstname" 
+                <input 
+                  type="text" 
+                  id="firstname" 
+                  name="firstname" 
                   onChange={(e) => setFirstname(e.target.value)}
                   value={firstname}
+                  required
                 />
               </div>
               <div className="register-name-field">
                 <label htmlFor="lastname">Last Name</label>
-                <input type="text" id="lastname" name="lastname" 
+                <input 
+                  type="text" 
+                  id="lastname" 
+                  name="lastname" 
                   onChange={(e) => setLastname(e.target.value)}
                   value={lastname}
+                  required
                 />
               </div>
             </div>
 
             <label htmlFor="email">Email</label>
-            <input type="email" id="email" name="email" 
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
               onChange={(e) => setEmail(e.target.value)}
               value={email}
+              required
             />
 
             <label htmlFor="password">Password</label>
-            <input type="password" id="password" name="password" 
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
               onChange={(e) => setPassword(e.target.value)}
               value={password}
+              required
+              minLength="6"
             />
 
-            <button type="submit" className="register-btn" disabled={isLoading}>REGISTER</button>
+            <button 
+              type="submit" 
+              className="register-btn" 
+              disabled={isLoading}
+            >
+              {isLoading ? "REGISTERING..." : "REGISTER"}
+            </button>
           </form>
         </div>
 
