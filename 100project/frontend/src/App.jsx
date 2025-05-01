@@ -1,13 +1,14 @@
 import React from 'react'
 import { useState } from 'react'
-import viteLogo from '/vite.svg'
 import Header from './components/Header'
+import AddProduct from './pages/Admin/AddProduct'
 
 function App() {
   return (
     <div>
       <Header />
       {/* Other components/pages go here */}
+      <AddProduct />
     </div>
   )
 }
