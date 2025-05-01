@@ -7,26 +7,19 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout }) {
     0
   );
     
-    const CheckOut = () => {
-        if (cart.length > 0) {
-            const checkedoutitems = [] // list, dito append items na nacheckout
-    
-            for (let i = 0; i < cart.length; i++){
-                const item = cart[i];
-                checkedoutitems.push({
-                    _id: item._id,
-                    productName: item.productName,
-                    productPrice: item.productPrice,
-                    productImage: item.productImage,
-                    quantity: item.quantity,
-                });
+  const CheckOut = () => {
+    if (cart.length > 0) {
+      const checkedoutitems = cart.map((item) => ({
+        _id: item._id,
+        productName: item.productName,
+        productPrice: item.productPrice,
+        productImage: item.productImage,
+        quantity: item.quantity,
+      }));
 
-                onCheckout(checkedoutitems);
-
-            }
-        }
-       
+      onCheckout(checkedoutitems); 
     }
+  };
 
   return (
     <div className="cart-container">
@@ -36,7 +29,7 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout }) {
         <div className="cart-item" key={item._id}>
           <img src={item.productImage} alt={item.productName} className="cart-img" />
           <div className="cart-info">
-            <p className="cart-name">{item.productName()}</p>
+          <p className="cart-name">{item.productName}</p> 
             <p className="cart-price">₱{item.productPrice}</p>
           </div>
           <div className="cart-quantity">

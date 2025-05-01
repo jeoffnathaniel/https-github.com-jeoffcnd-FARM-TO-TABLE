@@ -5,10 +5,12 @@ import ProductCard from './components/ProductCard';
 import axios from 'axios';
 import Cart from './components/Cart'; 
 import Footer from './components/Footer'; 
+import Orders from './components/Orders';
 
 function App() {
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
+  const [orders, setOrders] = useState([]);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -59,6 +61,16 @@ function App() {
         .filter((item) => item !== null)
     );
   };
+
+  const onCheckout = (checkedoutitems) => {
+    const newOrders = [...orders, ...checkedoutitems];
+  
+    setOrders(newOrders);
+    setCart([]);
+    alert("Okay na, Order Placed");
+  };
+  
+  
 
   return (
     <div className="appContainer">
@@ -113,9 +125,19 @@ function App() {
             cart={cart}
             updateQuantity={updateQuantity}
             decreaseQuantity={decreaseQuantity}
+            onCheckout={onCheckout}
+
+
+            
           />
         </div>
       </div>
+      <Footer />
+      
+      <Header />
+      
+      {orders.length > 0 && <Orders orders={orders} />}
+      
       <Footer/>
     </div>
   );
