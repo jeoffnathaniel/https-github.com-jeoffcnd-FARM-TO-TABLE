@@ -1,0 +1,90 @@
+.hero-section-bg {
+    background-image: url('../assets/welcomeBg.png');
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    padding-bottom: 3rem;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+}
+
+.welcome-title {
+    color: #fff;
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.welcome-desc {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+.welcome-button {
+    background: #fff;
+    color: #7BA23F;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 2.5rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-bottom: 2.5rem;
+    margin-top: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.2s, color 0.2s;
+}
+
+.welcome-button:hover {
+    background: #7BA23F;
+    color: #fff;
+}
+
+.products-title {
+    text-align: center;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+    margin-top: 10px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.featured-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.customer-reviews-section {
+    background: #fff;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.customer-reviews-title {
+    color: #F6A820;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.reviews-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5rem;
+    flex-wrap: wrap;
+}
