@@ -1,0 +1,67 @@
+
+.review-card {
+    background: #ffe082;
+    border-radius: 8px;
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.10);
+    padding: 1.2rem 1.5rem;
+    max-width: 370px;
+    height: 100px;
+    margin: 1rem auto;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .review-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .review-avatar {
+    max-width: 35px;
+    max-height: 35px;
+    border-radius: 50%;
+    background: #8d7b4a;
+    flex-shrink: 0;
+  }
+  
+  .review-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  
+  .review-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #222;
+    margin-right: auto;
+  }
+  
+  .review-stars {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+  }
+  
+  .star {
+    color: #f0bc1f;
+    font-size: 1.2 rem;
+    filter: grayscale(1);
+  }
+  
+  .star.filled {
+    color: #f6c820;
+    filter: none;
+  }
+  
+  .review-text {
+    font-size: 1.2rem;
+    color: #222;
+    font-weight: 400;
+    margin-top: 0.5rem;
+  }
