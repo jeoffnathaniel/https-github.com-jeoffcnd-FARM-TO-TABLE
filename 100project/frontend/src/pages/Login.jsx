@@ -1,0 +1,99 @@
+import "../css/Login.css";
+import clouds from "../assets/login_cloud_asset.png"; 
+import { useState } from "react";
+import HeaderLogo from "../components/Header-logo";
+import Footer from "../components/Footer";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+
+// import { useLogin } from "../../hooks/useLogin"
+// import { useRegister } from "../../hooks/useRegister"
+
+const Login = () => {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const response = await axios.post('/api/auth/login', {
+        email: email,
+        password: password
+      });
+
+      if (response.data.token) {
+        // Login successful
+        navigate('/'); // Redirect to welcome page
+      } else {
+        setError(response.data.message || "Login failed");
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || "Login failed. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div>
+    <HeaderLogo />
+    <div className="login-page">
+      <div className="login-container">
+        <div className="login-form">
+          <h2>LOG IN</h2>
+          {error && <div className="error-message">{error}</div>}
+          <form onSubmit={handleSubmit}>
+
+            <label htmlFor="email">Email</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              onChange={(e) => setEmail(e.target.value)}
+              value={email}
+              required
+            />
+
+            <label htmlFor="password">Password</label>
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              onChange={(e) => setPassword(e.target.value)}
+              value={password}
+              required
+              minLength="6"
+            />
+
+            <button 
+              type="submit" 
+              className="login-btn" 
+              disabled={isLoading}
+            >
+              {isLoading ? "LOGGIN IN..." : "LOG IN"}
+            </button>
+            <div className="register-link">
+                <p> <Link to="/register">Don't have an account? Register</Link></p>
+            </div>
+
+          </form>
+        </div>
+
+        <div className="login-img">
+          <img src={clouds} alt="Image" />
+        </div>
+      </div>
+    </div>
+    <Footer />
+    </div>
+  );
+};
+
+export default Login;

@@ -44,7 +44,7 @@ const Header = () => {
                         </div>
                     )}
                 </div>
-                <button className="logout-btn" onClick={() => navigate('/register')}>Log out</button>
+                <button className="logout-btn" onClick={() => navigate('/login')}>Log out</button>
             </nav>
         </header>
     );
