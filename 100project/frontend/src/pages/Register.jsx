@@ -24,17 +24,17 @@ const Register = () => {
     setError(null);
 
     try {
-      const response = await axios.post('/register', {
-        email,
+      const response = await axios.post('/api/auth/register', {
+        email: email,
         firstName: firstname,
         lastName: lastname,
-        password,
+        password: password,
         userType: 'customer' // default to customer for registration
       });
 
       if (response.data.inserted) {
         // Registration successful
-        navigate('/welcome'); // Redirect to welcome page
+        navigate('/'); // Redirect to welcome page
       } else {
         setError(response.data.message || "Registration failed");
       }

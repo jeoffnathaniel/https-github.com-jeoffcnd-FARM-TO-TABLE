@@ -1,12 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import Products from './pages/Products';
 import Welcome from './pages/Welcome';
+import Dashboard from './pages/Admin/Dashboard';
+import AddProduct from './pages/Admin/AddProduct';
+import Register from './pages/Register';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 function App() {
   return (
     <div>
-      <Welcome/>
-      {/* <Products/> */}
+      <Router>
+        <Routes>
+          <Route path="/" element={<Welcome />} />
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </Router>
+
+      {/* 
+      <AddProduct/>
+      <Dashboard/>
+      <Products/> 
+      
+      */}
     </div> 
   );
 }

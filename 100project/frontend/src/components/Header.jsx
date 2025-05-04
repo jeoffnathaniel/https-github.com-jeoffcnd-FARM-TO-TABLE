@@ -1,13 +1,14 @@
 import React from 'react';
-// import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import logo from '../assets/LOGO PLACEHOLDER.png';
 import userImg from '../assets/User.png';
 import './Header.css';
 import { FiSearch } from 'react-icons/fi';
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
     const [showCartDropdown, setShowCartDropdown] = React.useState(false);
-
+    const navigate = useNavigate();
     return (
         <header>
             <div className="logo">
@@ -43,7 +44,7 @@ const Header = () => {
                         </div>
                     )}
                 </div>
-                <button className="logout-btn">Log out</button>
+                <button className="logout-btn" onClick={() => navigate('/register')}>Log out</button>
             </nav>
         </header>
     );
