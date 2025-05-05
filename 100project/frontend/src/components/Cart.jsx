@@ -1,25 +1,34 @@
 import React from 'react';
 import './Cart.css';
+import axios from 'axios';
 
 function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout }) {
   const totalPrice = cart.reduce(
     (total, item) => total + item.productPrice * item.quantity,
     0
   );
-    
+
   const CheckOut = () => {
     if (cart.length > 0) {
       const checkedoutitems = cart.map((item) => ({
-        _id: item._id,
+        productId: item._id,
         productName: item.productName,
-        productPrice: item.productPrice,
         productImage: item.productImage,
+        productPrice: item.productPrice,
         quantity: item.quantity,
       }));
-
+  
+      axios.post('http://localhost:3000/api/orders', {
+        items: checkedoutitems,
+        totalAmount: totalPrice,
+        orderStatus: 0
+      });
+  
       onCheckout(checkedoutitems); 
     }
   };
+  
+  
 
   return (
     <div className="cart-container">
@@ -27,9 +36,13 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout }) {
 
       {cart.map((item) => (
         <div className="cart-item" key={item._id}>
-          <img src={item.productImage} alt={item.productName} className="cart-img" />
+          <img
+            src={item.productImage}
+            alt={item.productName}
+            className="cart-img"
+          />
           <div className="cart-info">
-          <p className="cart-name">{item.productName}</p> 
+            <p className="cart-name">{item.productName}</p>
             <p className="cart-price">₱{item.productPrice}</p>
           </div>
           <div className="cart-quantity">
@@ -41,13 +54,11 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout }) {
       ))}
 
       <div className="cart-footer">
-              <p className="total">TOTAL PRICE: ₱{totalPrice}</p>
-              
-              <button className="checkout-btn" onClick={CheckOut}>
-                  {/* handle ng checkout, call ung function checkout function, para mailagay doon */}
-                CHECKOUT ({cart.reduce((sum, item) => sum + item.quantity, 0)})
-            </button>
-        </div>
+        <p className="total">TOTAL PRICE: ₱{totalPrice}</p>
+        <button className="checkout-btn" onClick={CheckOut}>
+          CHECKOUT ({cart.reduce((sum, item) => sum + item.quantity, 0)})
+        </button>
+      </div>
     </div>
   );
 }

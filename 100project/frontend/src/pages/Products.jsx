@@ -12,8 +12,9 @@ function Products() {
   const [cart, setCart] = useState([]);
   const [orders, setOrders] = useState([]);
 
-  const navigate = useNavigate();
-
+  const navigate = useNavigate(); 
+  
+  
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -71,54 +72,36 @@ function Products() {
     );
   };
 
-  
+  // Handle checkout process
   const onCheckout = async (checkedoutitems) => {
+    const orderPayload = {
+      items: checkedoutitems.map(item => ({
+        productId: item._id,
+        quantity: item.quantity,
+      })),
+      totalAmount: checkedoutitems.reduce(
+        (total, item) => total + item.productPrice * item.quantity,
+        0
+      ),
+      orderStatus: 0, 
+    };
+
     try {
-      const orderPayload = {
-        items: checkedoutitems.map(item => ({
-          productId: item.productId,  // Ensure you're using the correct productId
-          quantity: item.quantity,
-        })),
-        totalAmount: checkedoutitems.reduce(
-          (total, item) => total + item.productPrice * item.quantity,
-          0
-        ),
-        orderStatus: 0, // pending
-        email: 'user@example.com', // Example, use dynamic email
-      };
-  
-      // Send order to the backend
-      const response = await axios.post('http://localhost:3000/api/orders/addOrder', orderPayload);
-      console.log('Order Response:', response.data);
-      const order = response.data.order; // Capture the saved order from the response
-  
-      if (!order || !order.items) {
-        throw new Error('Invalid order response. No items found.');
-      }
-  
-      // Add full order details (including name, price, image) to orders state
-      const newOrder = order.items.map((item) => ({
-        ...item,
-        productName: item.productName,
-        productImage: item.productImage,
-        productPrice: item.productPrice,
-      }));
-  
-      setOrders((prevOrders) => {
-        const updatedOrders = [...prevOrders, newOrder];
-        localStorage.setItem('orders', JSON.stringify(updatedOrders));
-        return updatedOrders;
-      });
-  
-      // Clear the cart
-      setCart([]);
-  
-      // Alert and navigate
+      const response = await axios.post(
+        'http://localhost:3000/api/orders/addOrder',
+        orderPayload
+      );
+
       alert("Order placed successfully!");
-      navigate('/view-orders');
+      
+      
+      setCart([]);
+      
+      
+      navigate('/view-orders'); 
     } catch (error) {
-      console.error("Checkout failed:", error);
-      alert("Error placing order: " + error.message);
+      console.error('Checkout error:', error);
+      alert('Failed to place order');
     }
   };
 
