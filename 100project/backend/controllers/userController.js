@@ -115,7 +115,6 @@ const loginUser = async (req, res) => {
 const getAllUsers = async (req, res) => {
     // get all users
 
-    // INPUT DAPAT NA ADMIN LANG MAKAKAPAG ACCESS NG LAHAT
   const users = await User.find();
   res.json(users);
 };
