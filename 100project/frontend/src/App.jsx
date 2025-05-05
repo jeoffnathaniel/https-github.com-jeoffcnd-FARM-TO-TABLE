@@ -10,11 +10,12 @@ import UserManagement from './pages/Admin/UserManagement';
 import Sales from './pages/Admin/Sales';
 import ProductsAdmin from './pages/Admin/ProductsAdmin';
 import OrdersAdmin from './pages/Admin/OrdersAdmin';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function App() {
   return (
     <div>
-
       <Router>
         <Routes>
           <Route path="/" element={<Welcome />} />
@@ -35,6 +36,7 @@ function App() {
       <Products/> 
       
       */}
+    <ToastContainer position="bottom-center" autoClose={3000} />
     </div> 
   );
 }

@@ -84,7 +84,8 @@ const getOrdersByEmail = async (req, res) => {
     const { email } = req.query;
 
     if (!email) {
-        return res.json({ message: "No email provided" });
+        const orders = await Order.find();
+        return res.json( orders );
     }
 
     try {
@@ -100,9 +101,9 @@ const getOrdersByEmail = async (req, res) => {
 };
 
 const confirmOrder = async (req, res) => {
-    const { transactionId } = req.query;
+    const { transactionId } = req.body;
 
-    if (!transactionId ) {
+    if (!transactionId) {
         return res.json({ message: "No transaction ID provided" });
     }
 
@@ -110,27 +111,47 @@ const confirmOrder = async (req, res) => {
 
     if (!order) {
         return res.json({ message: "Order not found" });
+    }
 
-    } 
+    if (order.orderStatus === 0) {
+        
+        const insufficientStock = [];
 
-    if (order.orderStatus == 0) {
-        await Order.findOneAndUpdate(
-            { transactionId: transactionId },      
-            { $set: { orderStatus: 1 } },             
-            { new: true, runValidators: true }             
-          );
-        const products = order.items.map(item => item.productId); //get the product id from the order
-        const productQuantity = order.items.map(item => item.quantity); //get the quantity from the order
-        products.forEach(async (productId, index) => {
-            const product = await Product.findOne({ productId: productId }); //get the product from the database
-            product.productQuantity -= productQuantity[index]; // decrease the quantity of the product
-            await product.save();
-        });
-        return res.json({ message: "Order confirmed" });
+        // check if stocks are sufficient
+        for (let item of order.items) {
+            const product = await Product.findOne({ productId: item.productId });
+    
+            if (!product || product.productQuantity < item.quantity) {
+                insufficientStock.push(item.productId);
+            }
+        }
+    
+        if (insufficientStock.length > 0) {
+            return res.json({ message: "Insufficient stock for: " + insufficientStock.join(", ") });
+        }
+    
+        try {
+            // update item quantities
+            for (let item of order.items) {
+                const product = await Product.findOne({ productId: item.productId });
+                product.productQuantity -= item.quantity;
+                await product.save();
+            }
+
+            // update order status
+            await Order.findOneAndUpdate(
+                { transactionId },
+                { $set: { orderStatus: 1 } },
+                { new: true, runValidators: true }
+            );
+
+            return res.json({ message: "Order confirmed" });
+        } catch (err) {
+            return res.json({ message: "Error confirming order", error: err.message });
+        }
 
     } else {
         return res.json({ message: "Order is not pending" });
     }
-}
-
+};
 export { addOrder, getOrder, getOrdersByEmail, confirmOrder }

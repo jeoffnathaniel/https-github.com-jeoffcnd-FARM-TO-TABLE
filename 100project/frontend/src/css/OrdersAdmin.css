@@ -21,17 +21,45 @@
   min-height: 100vh;
   width: 100vw;
 }
+.orders-bg h1 {
+  color: #4a6741;
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
 
-.orders-container {
-  width: 90%;
+.orders-table {
   max-width: 1000px;
   margin: 10px 0 0 60px;
   padding: 2rem 3rem 2rem 2rem;
   border-radius: 20px;
   position: relative;
 
+  width: "100%"; display: "table"; 
+
+}
+.orders-table .MuiDataGrid-root {
+  height: 500px;
+  border-radius: 16px ;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) ;
+  border: none;
+  background-color: #f4f7e9;
 }
 
+.orders-table .MuiDataGrid-columnHeaders {
+  background-color: #f4f7e9;
+  color: rgb(0, 0, 0) ;
+  font-size: 1.2rem ;
+  font-weight: bold ;
+}
+
+.orders-table .MuiDataGrid-cell {
+  font-size: 1.1rem;
+  color: #222;
+  background-color: #eaf6d8;
+
+}
 .action-button {
   background-color: #e4a853;
   color: white;
@@ -45,5 +73,12 @@
 
 .action-button:hover {
   background-color: #b5533d;
+}
+
+.action-button:disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
