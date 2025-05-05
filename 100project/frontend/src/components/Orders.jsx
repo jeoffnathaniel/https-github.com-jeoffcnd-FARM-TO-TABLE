@@ -1,47 +1,44 @@
 import React from 'react';
 import './Orders.css';
 
-function Orders({ orders }) {
-
+function Orders({ orders = [] }) {  // Default value for orders is an empty array
   return (
-      <div className="orders-container">
-          
-          <h2 className="orders-title">ORDERS</h2>
-          
-          {orders.map((order, index) => (
-          
-              <div className="order-card" key={index}>
-                  
-                  <img src={order.productImage} alt={order.productName} className="order-img" />
-                  
+    <div className="orders-container">
+      <h2 className="orders-title">ORDERS</h2>
+
+      {orders.length === 0 ? (
+        <div>No orders yet.</div>
+      ) : (
+        orders.map((order, index) => (
+          <div className="order-card" key={index}>
+            <h3>Order ID: {order.transactionId}</h3>
+            {order.items && order.items.length > 0 ? (  // Check if order.items is not undefined or empty
+              order.items.map((item, i) => (
+                <div key={i} className="order-item">
+                  <img src={item.productImage} alt={item.productName} className="order-img" />
                   <div className="order-info">
-                      
-                      <p className="order-name">{order.productName}</p>
-                      
-                      <p className="order-qty">QTY: {order.quantity}</p>
-                      
-                      <p className="order-total">ORDER TOTAL: ₱{order.productPrice * order.quantity}</p>
-                      
-                      <div className="order-status">
-                          
-                          <span className="status-label">CASH ON DELIVERY</span>
-                          
-                          <span className="status-pending">PENDING</span>
-                          
-                          <button className="cancel-btn">CANCEL</button>
-                          
-                      </div>
-                      
+                    <p>{item.productName}</p>
+                    <p>Quantity: {item.quantity}</p>
+                    <p>Total: ₱{item.productPrice * item.quantity}</p>
                   </div>
-                  
-              </div>
-              
-          ))}
-          
-      </div>
-      
+                </div>
+              ))
+            ) : (
+              <div>No items in this order.</div>
+            )}
+            <div className="order-total">
+              <p>Total Amount: ₱{order.totalAmount}</p>
+            </div>
+            <div className="order-status">
+              <span className="status-label">
+                {order.orderStatus === 0 ? 'Pending' : order.orderStatus === 1 ? 'Completed' : 'Canceled'}
+              </span>
+            </div>
+          </div>
+        ))
+      )}
+    </div>
   );
-    
 }
 
 export default Orders;

@@ -4,7 +4,7 @@ const orderSchema = new mongoose.Schema({
   transactionId: { type: String, required: true, unique: true },
   items: [
     {
-      productId: { type: String, required: true, ref: 'Product' },
+      productId: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'Product' },
       quantity: { type: Number, required: true, min: 1 }
     }
   ],

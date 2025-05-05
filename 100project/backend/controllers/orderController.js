@@ -19,46 +19,131 @@ function generateUniqueID(email){
   
   }
 
-  const addOrder = async (req, res) => {
-    // get order details
-    const { items, email } = req.body;
+//   const addOrder = async (req, res) => {
+//     // get order details
+//     const { items, email } = req.body;
     
+//     // items and email are required
+//     if (!items || !email) {
+//       return res.json({ inserted: false, message: "Missing fields" });
+//     }
+  
+//       try {
+        
+          
+//       const totalAmount = await items.reduce(async (totalPromise, item) => {
+//         const total = await totalPromise;  
+  
+//         const product = await Product.findOne({ productId: item.productId });
+        
+//         if (!product) {
+//             throw new Error(`Product with id ${item.productId} not found`);
+//         }
+
+//         if (item.quantity > product.productQuantity) { // ordered item quantity should be <= stock
+//             return res.json({ message: "Not enough item stock" });
+//         }
+  
+//         const x = product.productPrice;  
+//         return total + x * item.quantity;  
+//       }, Promise.resolve(0));  
+  
+//       const orderStatus = 0;
+//       const now = new Date();
+//       const time = now.toLocaleTimeString(); 
+  
+//       const transactionId = generateUniqueID(email);
+
+//       const newOrder = new Order({ transactionId, items, orderStatus, email, time, totalAmount });
+//         const savedOrder = await newOrder.save();
+        
+//         res.status(201).json({
+//             message: 'Order placed successfully',
+//             order: savedOrder
+//         });
+        
+
+//     } catch (err) {
+//         res.status(500).json({
+//           message: 'Failed to place order',
+//           error: err.message
+//         });
+//       }
+//     };
+
+const addOrder = async (req, res) => {
+    // Get order details
+    const { items, email } = req.body;
+
     // items and email are required
     if (!items || !email) {
-      return res.json({ inserted: false, message: "Missing fields" });
+        return res.status(400).json({ inserted: false, message: "Missing fields" });
     }
-  
+
     try {
-      const totalAmount = await items.reduce(async (totalPromise, item) => {
-        const total = await totalPromise;  
-  
-        const product = await Product.findOne({ productId: item.productId });
+        // Calculate the total amount asynchronously
+        let totalAmount = 0;
         
-        if (!product) {
-            throw new Error(`Product with id ${item.productId} not found`);
+        for (const item of items) {
+            // Find the product based on productId
+            const product = await Product.findOne({ productId: item.productId });
+
+            if (!product) {
+                console.error(`Product with id ${item.productId} not found`);
+                return res.status(404).json({ message: `Product with id ${item.productId} not found` });
+            }
+
+            console.log('Product found:', product);
+
+            // Check if the requested quantity is available in stock
+            if (item.quantity > product.productQuantity) {
+                console.error(`Not enough stock for product ${item.productId}. Available: ${product.productQuantity}, Ordered: ${item.quantity}`);
+                return res.status(400).json({ message: "Not enough item stock" });
+            }
+
+            // Calculate the total price for this item and add it to the totalAmount
+            totalAmount += product.productPrice * item.quantity;
         }
 
-        if (item.quantity > product.productQuantity) { // ordered item quantity should be <= stock
-            return res.json({ message: "Not enough item stock" });
-        }
-  
-        const x = product.productPrice;  
-        return total + x * item.quantity;  
-      }, Promise.resolve(0));  
-  
-      const orderStatus = 0;
-      const now = new Date();
-      const time = now.toLocaleTimeString(); 
-  
-      const transactionId = generateUniqueID(email);
+        console.log('Total Amount:', totalAmount);
 
-      const newOrder = new Order({ transactionId, items, orderStatus, email, time, totalAmount });
-      await newOrder.save();
-      return res.json({ inserted: true, order: newOrder });
+        // Generate the transaction ID
+        const orderStatus = 0; // Order status: 0 means Pending
+        const now = new Date();
+        const time = now.toLocaleTimeString();
+        
+        const transactionId = generateUniqueID(email);
+
+        // Create a new order
+        const newOrder = new Order({
+            transactionId, 
+            items, 
+            orderStatus, 
+            email, 
+            time, 
+            totalAmount
+        });
+
+        // Save the order in the database
+        const savedOrder = await newOrder.save();
+
+        // Respond with success
+        res.status(201).json({
+            message: 'Order placed successfully',
+            order: savedOrder
+        });
+
     } catch (err) {
-      return res.status(500).json({ message: "Error creating order", error: err.message });
+        console.error('Error placing order:', err.message);
+        res.status(500).json({
+            message: 'Failed to place order',
+            error: err.message
+        });
     }
-  };
+};
+
+  
+
   
 const getOrder = async (req, res) => {
     // get order by ID
