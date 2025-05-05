@@ -1,6 +1,9 @@
 import { useState } from "react";
 import axios from "axios";
 import "../../css/AddProduct.css";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import SideNav from "../../components/SideNav";
 
 const AddProduct = () => {
   const [productName, setProductName] = useState("");
@@ -112,112 +115,117 @@ const AddProduct = () => {
   };
 
   return (
-    <div className="background-wrapper">
-      <div className="add-product-page">
-        <div className="add-product-container">
-          <div className="add-product-form">
-            <h2>ADD PRODUCT</h2>
-            {error && <div className="error-message">{error}</div>}
-         
-            <form onSubmit={handleSubmit}>
-              <div className="form-row">
+    <div className="add-product-page">
+      <Header/>
+      <div className="main-content">
+        <SideNav/>
+        <div className="add-product-bg">
+          <div className="add-product-container">
+            <div className="add-product-form">
+              <h2>ADD PRODUCT</h2>
+              {error && <div className="error-message">{error}</div>}
+          
+              <form onSubmit={handleSubmit}>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label htmlFor="productName">NAME</label>
+                    <input
+                      type="text"
+                      id="productName"
+                      value={productName}
+                      onChange={(e) => setProductName(e.target.value)}
+                      required
+                      maxLength={20}
+                      className="form-input"
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="productType">TYPE</label>
+                    <select
+                      id="productType"
+                      value={productType}
+                      onChange={(e) => setProductType(e.target.value)}
+                      required
+                      className="form-select"
+                    >
+                      <option value="1">Crop</option>
+                      <option value="2">Poultry</option>
+                    </select>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="productQuantity">STOCK</label>
+                    <input
+                      type="number"
+                      id="productQuantity"
+                      value={productQuantity}
+                      onChange={(e) => setProductQuantity(e.target.value)}
+                      required
+                      min="0"
+                      className="form-input"
+                    />
+                  </div>
+                </div>
+
                 <div className="form-group">
-                  <label htmlFor="productName">NAME</label>
-                  <input
-                    type="text"
-                    id="productName"
-                    value={productName}
-                    onChange={(e) => setProductName(e.target.value)}
+                  <label htmlFor="productDescription">DESCRIPTION</label>
+                  <textarea
+                    id="productDescription"
+                    value={productDescription}
+                    onChange={(e) => setProductDescription(e.target.value)}
                     required
-                    maxLength={20}
-                    className="form-input"
+                    maxLength={15}
+                    className="form-textarea"
                   />
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="productType">TYPE</label>
-                  <select
-                    id="productType"
-                    value={productType}
-                    onChange={(e) => setProductType(e.target.value)}
-                    required
-                    className="form-select"
-                  >
-                    <option value="1">Crop</option>
-                    <option value="2">Poultry</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="productQuantity">STOCK</label>
+                  <label htmlFor="productPrice">PRICE</label>
                   <input
                     type="number"
-                    id="productQuantity"
-                    value={productQuantity}
-                    onChange={(e) => setProductQuantity(e.target.value)}
+                    id="productPrice"
+                    value={productPrice}
+                    onChange={(e) => setProductPrice(e.target.value)}
                     required
                     min="0"
+                    step="0.01"
                     className="form-input"
                   />
                 </div>
-              </div>
 
-              <div className="form-group">
-                <label htmlFor="productDescription">DESCRIPTION</label>
-                <textarea
-                  id="productDescription"
-                  value={productDescription}
-                  onChange={(e) => setProductDescription(e.target.value)}
-                  required
-                  maxLength={15}
-                  className="form-textarea"
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="productPrice">PRICE</label>
-                <input
-                  type="number"
-                  id="productPrice"
-                  value={productPrice}
-                  onChange={(e) => setProductPrice(e.target.value)}
-                  required
-                  min="0"
-                  step="0.01"
-                  className="form-input"
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="productImage">UPLOAD IMAGE</label>
-                <div className="upload-section">
-                  <div className="upload-container">
-                    <input
-                      type="file"
-                      id="productImage"
-                      accept="image/*"
-                      onChange={handleFileChange}
-                      className="file-input"
-                    />
-                    <div className="upload-icon">{fileName}</div>
-                  </div>
-                  <div className="image-preview">
-                    {imagePreview ? (
-                      <img src={imagePreview} alt="Preview" />
-                    ) : (
-                      <div className="upload-icon">Preview</div>
-                    )}
+                <div className="form-group">
+                  <label htmlFor="productImage">UPLOAD IMAGE</label>
+                  <div className="upload-section">
+                    <div className="upload-container">
+                      <input
+                        type="file"
+                        id="productImage"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                        className="file-input"
+                      />
+                      <div className="upload-icon">{fileName}</div>
+                    </div>
+                    <div className="image-preview">
+                      {imagePreview ? (
+                        <img src={imagePreview} alt="Preview" />
+                      ) : (
+                        <div className="upload-icon">Preview</div>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <button type="submit" className="add-product-btn" disabled={loading}>
-                {loading ? "Adding Product..." : "ADD PRODUCT"}
-              </button>
-            </form>
+                <button type="submit" className="add-product-btn" disabled={loading}>
+                  {loading ? "Adding Product..." : "ADD PRODUCT"}
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
+      <Footer/>
     </div>
   );
 };

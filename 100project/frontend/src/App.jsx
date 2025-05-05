@@ -7,6 +7,9 @@ import Register from './pages/Register';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Login from './pages/Login';
 import UserManagement from './pages/Admin/UserManagement';
+import Sales from './pages/Admin/Sales';
+import ProductsAdmin from './pages/Admin/ProductsAdmin';
+import OrdersAdmin from './pages/Admin/OrdersAdmin';
 
 function App() {
   return (
@@ -17,6 +20,11 @@ function App() {
           <Route path="/" element={<Welcome />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/view-orders" element={<OrdersAdmin />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/view-products" element={<ProductsAdmin />} />
+          <Route path="/add-product" element={<AddProduct />} />
+          <Route path="/sales" element={<Sales />} />
           <Route path="/users" element={<UserManagement />} />
         </Routes>
       </Router>

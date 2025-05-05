@@ -24,6 +24,7 @@ const Header = () => {
             <nav>
                 <a href="/">HOME</a>
                 <a href="/products">PRODUCTS</a>
+                <a href="/view-orders">ADMIN</a>
                 <div
                     className="user-dropdown"
                     onMouseEnter={() => setShowCartDropdown(true)}

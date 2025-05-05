@@ -4,6 +4,7 @@ import '../../css/UserManagement.css';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import userIcon from '../../assets/Users.png';
+import SideNav from '../../components/SideNav';
 
 // const API_BASE_URL = 'http://localhost:3000/api'; // Updated port to 3000 // may proxy na pala na nakaset dun sa /api
 
@@ -67,49 +68,53 @@ const UserManagement = () => {
     return (
         <div className="user-management-page">
             <Header />
-            <div className="user-management-bg">
-                <div className="user-management-container">
-                    <div className="user-management-header"> 
-                        <h1>USERS</h1>
-                    </div>
-                    <div className="user-count">
-                        <p> 
-                            <img src={userIcon} className="user-icon" alt="user" />
-                            TOTAL USERS <br/> {userCount}
-                        </p>
-                    </div>
-                    <div className="user-list">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>NAME</th>
-                                    <th>EMAIL</th>
-                                    <th>DELETE</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {users.length === 0 ? (
+            <div className="main-content">
+
+                <SideNav/>
+                <div className="user-management-bg">
+                    <div className="user-management-container">
+                        <div className="user-management-header"> 
+                            <h1>USERS</h1>
+                        </div>
+                        <div className="user-count">
+                            <p> 
+                                <img src={userIcon} className="user-icon" alt="user" />
+                                TOTAL USERS <br/> {userCount}
+                            </p>
+                        </div>
+                        <div className="user-list">
+                            <table>
+                                <thead>
                                     <tr>
-                                        <td colSpan="3">No users found</td>
+                                        <th>NAME</th>
+                                        <th>EMAIL</th>
+                                        <th>DELETE</th>
                                     </tr>
-                                ) : (
-                                    users.map((user) => (
-                                        <tr key={user._id}>
-                                            <td>{user.firstName} {user.lastName}</td>
-                                            <td>{user.email}</td>
-                                            <td>
-                                                <button 
-                                                    className="action-button" 
-                                                    onClick={() => handleDelete(user.email)}
-                                                >
-                                                    Delete
-                                                </button>
-                                            </td>
+                                </thead>
+                                <tbody>
+                                    {users.length === 0 ? (
+                                        <tr>
+                                            <td colSpan="3">No users found</td>
                                         </tr>
-                                    ))
-                                )}
-                            </tbody>
-                        </table>
+                                    ) : (
+                                        users.map((user) => (
+                                            <tr key={user._id}>
+                                                <td>{user.firstName} {user.lastName}</td>
+                                                <td>{user.email}</td>
+                                                <td>
+                                                    <button 
+                                                        className="action-button" 
+                                                        onClick={() => handleDelete(user.email)}
+                                                        >
+                                                        Delete
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        ))
+                                    )}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
