@@ -23,7 +23,7 @@ const Login = () => {
     setError(null);
 
     try {
-      const response = await axios.post('/api/auth/login', {
+      const response = await axios.post('api/auth/login', {
         email: email,
         password: password
       });
@@ -77,7 +77,7 @@ const Login = () => {
               className="login-btn" 
               disabled={isLoading}
             >
-              {isLoading ? "LOGGIN IN..." : "LOG IN"}
+              {isLoading ? "LOGGING IN..." : "LOG IN"}
             </button>
             <div className="register-link">
                 <p> <Link to="/register">Don't have an account? Register</Link></p>

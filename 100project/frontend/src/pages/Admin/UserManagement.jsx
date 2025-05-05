@@ -5,7 +5,7 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import userIcon from '../../assets/Users.png';
 
-const API_BASE_URL = 'http://localhost:3000/api'; // Updated port to 3000
+// const API_BASE_URL = 'http://localhost:3000/api'; // Updated port to 3000 // may proxy na pala na nakaset dun sa /api
 
 const UserManagement = () => {
     const [users, setUsers] = useState([]);
@@ -17,7 +17,7 @@ const UserManagement = () => {
         const fetchUsers = async () => {
             try {
                 setLoading(true);
-                const response = await axios.get(`${API_BASE_URL}/users/getAllUsers`);
+                const response = await axios.get('api/users/getAllUsers');
                 console.log('Fetched users:', response.data);
                 setUsers(response.data);
                 setError(null);
@@ -33,7 +33,7 @@ const UserManagement = () => {
     useEffect(() => {
         const fetchUserCount = async () => {
             try {
-                const response = await axios.get(`${API_BASE_URL}/users/count`);
+                const response = await axios.get('api/users/count');
                 console.log('Fetched count:', response.data);
                 setUserCount(response.data.userCount);
             } catch (error) {
@@ -45,10 +45,10 @@ const UserManagement = () => {
 
     const handleDelete = async (email) => {
         try {
-            await axios.delete(`${API_BASE_URL}/users/deleteUser`, { data: { email } });
+            await axios.delete(`/users/deleteUser`, { data: { email } });
            
             // Refresh the user list after deletion
-            const response = await axios.get(`${API_BASE_URL}/users/getAllUsers`);
+            const response = await axios.get('api/users/getAllUsers');
             setUsers(response.data);
         } catch (error) {
             console.error('Error deleting user:', error);
