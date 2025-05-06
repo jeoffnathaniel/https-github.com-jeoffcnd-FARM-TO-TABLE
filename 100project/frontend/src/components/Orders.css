@@ -1,61 +1,105 @@
-orders-container {
-    padding: 20px;
-  }
-  
-  .order-card {
-    background: #f7ebc6;
-    border-radius: 10px;
-    display: flex;
-    padding: 15px;
-    margin-bottom: 15px;
-    align-items: center;
-  }
-  
-  .order-img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    margin-right: 15px;
-  }
-  
-  .order-info {
-    flex-grow: 1;
-  }
-  
-  .order-name {
-    font-weight: bold;
-    color: #355e00;
-  }
-  
-  .order-qty, .order-total {
-    margin: 5px 0;
-  }
-  
-  .order-status {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 10px;
-  }
-  
-  .status-label {
-    font-size: 12px;
-    color: #333;
-  }
-  
-  .status-pending {
-    background-color: #f5b342;
-    color: white;
-    padding: 2px 8px;
-    border-radius: 5px;
-    font-size: 12px;
-  }
-  
-  .cancel-btn {
-    background-color: #e14b4b;
-    color: white;
-    border: none;
-    padding: 4px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-  }
+.orders-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.orders-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #2c3e50;
+}
+
+.order-card {
+  background: #f7ebc6;
+  border-radius: 12px;
+  display: flex;
+  padding: 20px;
+  margin-bottom: 20px;
+  align-items: center;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+}
+
+.order-card:hover {
+  transform: translateY(-3px);  
+}
+
+.order-img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  margin-right: 20px;
+  border-radius: 8px;
+}
+
+.order-info {
+  flex-grow: 1;
+}
+
+.order-name {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #355e00;
+  margin-bottom: 5px;
+}
+
+.order-qty,
+.order-total {
+  margin: 8px 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+.order-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.status-label {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+}
+
+.status-pending {
+  background-color: #f5b342;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cancel-btn {
+  background-color: #e14b4b;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 14px;
+}
+
+.cancel-btn:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.cancel-btn:hover:enabled {
+  background-color: #c0392b; 
+}
+
+.cancel-btn:disabled:hover {
+  background-color: #bdc3c7;
+}
+
+p {
+  margin: 0;
+}

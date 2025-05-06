@@ -1,29 +1,61 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import './Orders.css';
 
-function Orders({ orders }) {
+function Orders({ userEmail }) {
+  const [orders, setOrders] = useState([]);
+
+  const [canceledOrders, setCanceledOrders] = useState([]);
+
+  useEffect(() => {
+    if (!userEmail) return;
+
+    const fetchOrders = async () => {
+      try {
+        const response = await axios.get(`/api/orders?email=${userEmail}`); // sample email lang to
+        setOrders(Array.isArray(response.data) ? response.data : []);
+      } catch (err) {
+        console.error("Error fetching orders:", err);
+        setOrders([]);
+      }
+    };
+
+    fetchOrders();
+  }, [userEmail]);
+
+  const handleCancelOrder = (transactionId) => {
+    
+    // hindi pa okayyyyyyy, hindi pa nababago ung status 
+    setCanceledOrders((prevCanceledOrders) => [...prevCanceledOrders, transactionId]);
+
+    console.log(`Order with transaction ID ${transactionId} has been canceled.`);
+  };
+
+  if (orders.length === 0) return <p>No orders found.</p>;
+
   return (
     <div className="orders-container">
-      <h2 className="orders-title">ORDERS</h2>
-
-      {orders.map((order, index) => (
-        <div key={index}>
+      <h2>ORDERS</h2>
+      {orders.map((order) => (
+        <div key={order.transactionId}>
           <h3 className="transaction-title">Transaction #{order.transactionId}</h3>
-          {order.items.map((item, itemIndex) => (
-            <div className="order-card" key={itemIndex}>
+          {order.items.map((item, i) => (
+            <div className="order-card" key={i}>
               <img src={item.productImage} alt={item.productName} className="order-img" />
-
               <div className="order-info">
                 <p className="order-name">{item.productName}</p>
                 <p className="order-qty">QTY: {item.quantity}</p>
-                <p className="order-total">
-                  SUBTOTAL: ₱{item.productPrice * item.quantity}
-                </p>
-
+                <p className="order-total">SUBTOTAL: ₱{item.productPrice * item.quantity}</p>
                 <div className="order-status">
                   <span className="status-label">CASH ON DELIVERY</span>
-                  <span className="status-pending">PENDING</span>
-                  <button className="cancel-btn">CANCEL</button>
+                  <span className="status-pending">{order.orderStatus === 0 ? "PENDING" : "CONFIRMED"}</span>
+                  <button
+                    className="cancel-btn"
+                    onClick={() => handleCancelOrder(order.transactionId)}
+                    disabled={canceledOrders.includes(order.transactionId)} // disable  na if canceled
+                  >
+                    {canceledOrders.includes(order.transactionId) ? "CANCELED" : "CANCEL"}
+                  </button>
                 </div>
               </div>
             </div>

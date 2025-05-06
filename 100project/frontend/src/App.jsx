@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Products from './pages/Products';
 import Welcome from './pages/Welcome';
 import Dashboard from './pages/Admin/Dashboard';
@@ -12,10 +12,11 @@ import ProductsAdmin from './pages/Admin/ProductsAdmin';
 import OrdersAdmin from './pages/Admin/OrdersAdmin';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-
-
+import Orders from './components/Orders';
 
 function App() {
+  const [userEmail, setUserEmail] = useState("examplenijeoff@example.com"); //hardcoded muna
+
   return (
     <div>
       <Router>
@@ -29,17 +30,12 @@ function App() {
           <Route path="/add-product" element={<AddProduct />} />
           <Route path="/sales" element={<Sales />} />
           <Route path="/users" element={<UserManagement />} />
+          <Route path="/orderlistpage" element={<Orders userEmail={userEmail} />} />
         </Routes>
       </Router>
 
-      {/* 
-      <AddProduct/>
-      <Dashboard/>
-      <Products/> 
-      
-      */}
-    <ToastContainer position="bottom-center" autoClose={3000} />
-    </div> 
+      <ToastContainer position="bottom-center" autoClose={3000} />
+    </div>
   );
 }
 

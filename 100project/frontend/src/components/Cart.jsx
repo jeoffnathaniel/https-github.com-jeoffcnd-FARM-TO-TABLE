@@ -1,41 +1,62 @@
 import React from 'react';
 import './Cart.css';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
-function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout }) {
+function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout, user, setCart }) {
+  const navigate = useNavigate();
+
   const totalPrice = cart.reduce(
     (total, item) => total + item.productPrice * item.quantity,
     0
   );
 
-  const CheckOut = () => {
-    if (cart.length > 0) {
-      const checkedoutitems = cart.map((item) => ({
-        productId: item._id,
+  const handleCheckout = async () => {
+    console.log("Handle Checkout Triggered");
+
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+  
+    try {
+      const items = cart.map((item) => ({
+        productId: item.productId,
         productName: item.productName,
         productImage: item.productImage,
         productPrice: item.productPrice,
         quantity: item.quantity,
       }));
   
-      axios.post('http://localhost:3000/api/orders', {
-        items: checkedoutitems,
+      const email = user?.email || "guestreallll@example.com"; // fallback to guest email if user.email is not available
+      console.log("Email used for the order:", email);  // checekr
+
+      const response = await axios.post('http://localhost:3000/api/orders/addOrder', {
+        items,
         totalAmount: totalPrice,
-        orderStatus: 0
+        email,
+        orderStatus: 0,
       });
   
-      onCheckout(checkedoutitems); 
+      if (response.status === 201 || response.status === 200) {
+        alert("Order placed successfully!");
+        setCart([]); // clear cart after placing the order
+        onCheckout(items);  
+        console.log("Navigating to orderlistpage...");
+        navigate('/orderlistpage');  // dapat napunta dito eh 
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Checkout failed: " + (error.response?.data?.message || error.message));
     }
   };
-  
-  
 
   return (
     <div className="cart-container">
       <h2 className="cart-title">CART</h2>
 
       {cart.map((item) => (
-        <div className="cart-item" key={item._id}>
+        <div className="cart-item" key={item.productId}>
           <img
             src={item.productImage}
             alt={item.productName}
@@ -46,16 +67,16 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout }) {
             <p className="cart-price">₱{item.productPrice}</p>
           </div>
           <div className="cart-quantity">
-            <button onClick={() => decreaseQuantity(item._id)}>-</button>
+            <button onClick={() => decreaseQuantity(item.productId)}>-</button>
             <span>{item.quantity}</span>
-            <button onClick={() => updateQuantity(item._id)}>+</button>
+            <button onClick={() => updateQuantity(item.productId)}>+</button>
           </div>
         </div>
       ))}
 
       <div className="cart-footer">
         <p className="total">TOTAL PRICE: ₱{totalPrice}</p>
-        <button className="checkout-btn" onClick={CheckOut}>
+        <button className="checkout-btn" onClick={handleCheckout}>
           CHECKOUT ({cart.reduce((sum, item) => sum + item.quantity, 0)})
         </button>
       </div>
