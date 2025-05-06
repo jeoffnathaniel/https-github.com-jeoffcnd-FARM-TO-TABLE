@@ -103,6 +103,8 @@ const addOrder = async (req, res) => {
 
             // Calculate the total price for this item and add it to the totalAmount
             totalAmount += product.productPrice * item.quantity;
+
+            item.itemTotalAmount = product.productPrice * item.quantity;
         }
 
         console.log('Total Amount:', totalAmount);

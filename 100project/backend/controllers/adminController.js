@@ -3,24 +3,47 @@ import Product from "../models/Product.js";
 
 const getSalesReport = async (req, res) => {
     
-    const orders = await Order.find({ orderStatus: 1 });
-    
+    const orders = await Order.find({ orderStatus: 1 }).populate('items.productDetails');
+    const items = []
+
     let total = 0;
     for (let i = 0; i < orders.length; i++){
         // get the total of the orders
         total += orders[i].totalAmount;
     }
 
-    res.json({totalSales: total})
+    orders.forEach(order => {
+        order.items.forEach(item => {
+            const productName = `${item.productDetails?.productName || 'Unknown Product'}`
+            items.push({productName: productName, quantity: item.quantity, income: item.itemTotalAmount, productId: item.productId})
+        });
+
+        });
+
+    // reduce by period and id with total quantity and income 
+    const reducedItems = Object.values(
+        items.reduce((acc, item) => {
+            const key = `${item.period}-${item.productId}`;
+            if (!acc[key]) {
+            acc[key] = { ...item };
+            } else {
+            acc[key].quantity += item.quantity;
+            acc[key].income += item.income;
+            }
+            return acc;
+        }, {})
+    );
+
+    res.json({totalSales: total, items: reducedItems})
 }
 
 const getSalesReportByPeriod = async (req, res) => {
     const { period } = req.query;
 
-    const orders = await Order.find({ orderStatus: 1 });
-    
+    const orders = await Order.find({ orderStatus: 1 }).populate('items.productDetails');
     const grouped = {}
     const totalByPeriod = {}
+    const items = []
 
     if (period === 'weekly') {
         
@@ -42,7 +65,15 @@ const getSalesReportByPeriod = async (req, res) => {
                 grouped[key] = [];
             }
             grouped[key].push(order.totalAmount);
+
+            order.items.forEach(item => {
+                const productName = `${item.productDetails?.productName || 'Unknown Product'}`
+                items.push({period: key, productName: productName, quantity: item.quantity, income: item.itemTotalAmount, productId: item.productId})
             });
+
+            });
+
+            
 
     } else if (period === 'monthly') {
 
@@ -58,6 +89,12 @@ const getSalesReportByPeriod = async (req, res) => {
                 grouped[key] = [];
             }
             grouped[key].push(order.totalAmount);
+
+            order.items.forEach(item => {
+                const productName = `${item.productDetails?.productName || 'Unknown Product'}`
+                items.push({period: key, productName: productName, quantity: item.quantity, income: item.itemTotalAmount, productId: item.productId})
+            });
+
             });
 
     } else if (period === 'yearly') {
@@ -72,11 +109,31 @@ const getSalesReportByPeriod = async (req, res) => {
                 grouped[key] = [];
             }
             grouped[key].push(order.totalAmount);
+
+            order.items.forEach(item => {
+                const productName = `${item.productDetails?.productName || 'Unknown Product'}`
+                items.push({period: key, productName: productName, quantity: item.quantity, income: item.itemTotalAmount, productId: item.productId})
+            });
+
             });
 
     } else {
         return res.status(400).json({ message: 'Invalid period specified' });
     }
+
+    // reduce by period and id with total quantity and income 
+    const reducedItems = Object.values(
+        items.reduce((acc, item) => {
+            const key = `${item.period}-${item.productId}`;
+            if (!acc[key]) {
+            acc[key] = { ...item };
+            } else {
+            acc[key].quantity += item.quantity;
+            acc[key].income += item.income;
+            }
+            return acc;
+        }, {})
+    );
 
     for (const key in grouped) {
         if (grouped.hasOwnProperty(key)) {
@@ -88,7 +145,7 @@ const getSalesReportByPeriod = async (req, res) => {
     }
 
 
-    res.json({totalSalesByPeriod: totalByPeriod})
+    res.json({totalSalesByPeriod: totalByPeriod, items: reducedItems})
     
 }
 
