@@ -12,6 +12,7 @@ function Orders({ userEmail }) {
 
     const fetchOrders = async () => {
       try {
+        // hard coded palang ung email na kinukuha, naglagay nalang muna me temporary kasi hindi ako makapagregister doon huhu IDKK WHY
         const response = await axios.get(`/api/orders?email=${userEmail}`); // sample email lang to
         setOrders(Array.isArray(response.data) ? response.data : []);
       } catch (err) {
@@ -26,6 +27,8 @@ function Orders({ userEmail }) {
   const handleCancelOrder = (transactionId) => {
     
     // hindi pa okayyyyyyy, hindi pa nababago ung status 
+    // kailangan pa ng mismong pag update ng status sa mongodb
+    // but every checkout nag uupdate na
     setCanceledOrders((prevCanceledOrders) => [...prevCanceledOrders, transactionId]);
 
     console.log(`Order with transaction ID ${transactionId} has been canceled.`);
@@ -46,6 +49,9 @@ function Orders({ userEmail }) {
                 <p className="order-name">{item.productName}</p>
                 <p className="order-qty">QTY: {item.quantity}</p>
                 <p className="order-total">SUBTOTAL: ₱{item.productPrice * item.quantity}</p>
+                {/* dapat ba dito item or order */}
+                {/* pero tama naman na item dapat  */}
+                {/* or ewan hehe */}
                 <div className="order-status">
                   <span className="status-label">CASH ON DELIVERY</span>
                   <span className="status-pending">{order.orderStatus === 0 ? "PENDING" : "CONFIRMED"}</span>

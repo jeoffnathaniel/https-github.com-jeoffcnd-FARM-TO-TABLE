@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout, user, setCart }) {
   const navigate = useNavigate();
 
-  const totalPrice = cart.reduce(
+  const totalPrice = cart.reduce( // sa shopping cart okay naman ung total, pero sa mismong order hindi na
     (total, item) => total + item.productPrice * item.quantity,
     0
   );
@@ -24,10 +24,11 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout, user, setCar
         productId: item.productId,
         productName: item.productName,
         productImage: item.productImage,
-        productPrice: item.productPrice,
+        productPrice: item.productPrice, 
         quantity: item.quantity,
       }));
   
+      // since wala pang email na nailalagay, ito munang example 
       const email = user?.email || "guestreallll@example.com"; // fallback to guest email if user.email is not available
       console.log("Email used for the order:", email);  // checekr
 
