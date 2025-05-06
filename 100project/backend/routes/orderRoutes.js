@@ -1,5 +1,5 @@
 import express from 'express';
-import { addOrder, getOrder, getOrdersByEmail, confirmOrder } from '../controllers/orderController.js';
+import { addOrder, getOrder, getOrdersByEmail, confirmOrder, getOrderCount } from '../controllers/orderController.js';
 import { getSalesReport, getSalesReportByPeriod, getProductIncome, getTopProduct } from '../controllers/adminController.js';
 import { authMiddleware, adminMiddleware, customerMiddleware } from '../middleware/middleware.js';
 
@@ -7,6 +7,7 @@ const router = express.Router();
 
 // for admins
 router.get('/', /* authMiddleware, adminMiddleware, */ getOrdersByEmail); 
+router.get('/count', /* authMiddleware, adminMiddleware, */ getOrderCount);
 router.get('/:id', /* authMiddleware, adminMiddleware, */ getOrder); 
 router.put('/confirm', /* authMiddleware, adminMiddleware, */ confirmOrder);
 router.get('/sales/report', /* authMiddleware, adminMiddleware, */ getSalesReport); 

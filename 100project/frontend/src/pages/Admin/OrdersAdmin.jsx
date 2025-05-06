@@ -12,7 +12,10 @@ import { toast } from 'react-toastify';
 const OrdersAdmin = () => {
     
     const [orders, setOrders] = useState([]);
-    const [orderCount, setOrderCount] = useState(0);
+    const [totalCount, setTotalCount] = useState(0);
+    const [pendingCount, setPendingCount] = useState(0);
+    const [completedCount, setCompletedCount] = useState(0);
+    const [canceledCount, setCanceledCount] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [rows, setRows] = useState([]);
@@ -79,9 +82,21 @@ const OrdersAdmin = () => {
     useEffect(() => {
         const fetchOrderCount = async () => {
             try {
-                const response = await axios.get('api/users/count');
-                console.log('Fetched count:', response.data);
-                setOrderCount(response.data.userCount);
+                const responseTotal = await axios.get('api/orders/count');
+                console.log('Fetched total count:', responseTotal.data);
+                setTotalCount(responseTotal.data);
+
+                const responsePending = await axios.get('api/orders/count?status=0');
+                console.log('Fetched pending count:', responsePending.data);
+                setPendingCount(responsePending.data);
+
+                const responseCompleted = await axios.get('api/orders/count?status=1');
+                console.log('Fetched completed count:', responseCompleted.data);
+                setCompletedCount(responseCompleted.data);
+                
+                const responseCanceled = await axios.get('api/orders/count?status=2');
+                console.log('Fetched canceled count:', responseCanceled.data);
+                setCanceledCount(responseCanceled.data);
             } catch (error) {
                 console.error('Error fetching user count:', error);
             }
@@ -96,6 +111,18 @@ const OrdersAdmin = () => {
       
           const refreshedOrders = await axios.get('api/orders');
           setOrders(refreshedOrders.data);
+          const responseTotal = await axios.get('api/orders/count');
+          setTotalCount(responseTotal.data);
+
+          const responsePending = await axios.get('api/orders/count?status=0');
+          setPendingCount(responsePending.data);
+
+          const responseCompleted = await axios.get('api/orders/count?status=1');
+          setCompletedCount(responseCompleted.data);
+          
+          const responseCanceled = await axios.get('api/orders/count?status=2');
+          setCanceledCount(responseCanceled.data);
+
         } catch (error) {
           toast.error(error.response?.data?.message || "Failed to confirm order");
           console.error('Error confirming order:', error);
@@ -125,7 +152,19 @@ const OrdersAdmin = () => {
                         <div className="count">
                             <p> 
                                 <img src={userIcon} className="user-icon" alt="user" />
-                                PENDING <br/> x
+                                TOTAL: {totalCount}
+                            </p>
+                            <p> 
+                                <img src={userIcon} className="user-icon" alt="user" />
+                                PENDING: {pendingCount}
+                            </p>
+                            <p> 
+                                <img src={userIcon} className="user-icon" alt="user" />
+                                COMPLETED: {completedCount}
+                            </p>
+                            <p> 
+                                <img src={userIcon} className="user-icon" alt="user" />
+                                CANCELED: {canceledCount}
                             </p>
                         </div>
                         <Box sx={{ overflow: "auto" }}>

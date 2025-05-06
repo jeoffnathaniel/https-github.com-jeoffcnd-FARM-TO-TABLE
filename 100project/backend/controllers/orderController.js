@@ -141,9 +141,6 @@ const addOrder = async (req, res) => {
         });
     }
 };
-
-  
-
   
 const getOrder = async (req, res) => {
     // get order by ID
@@ -255,4 +252,19 @@ const confirmOrder = async (req, res) => {
         return res.json({ message: "Order is not pending" });
     }
 };
-export { addOrder, getOrder, getOrdersByEmail, confirmOrder }
+
+const getOrderCount = async (req, res) => {
+    const { status } = req.query;
+
+    let orderCount;
+
+    if (!status) {
+        orderCount = await Order.countDocuments();
+    } 
+    else {
+        orderCount = await Order.countDocuments({orderStatus: status});
+    }
+    res.json(orderCount);
+}
+
+export { addOrder, getOrder, getOrdersByEmail, confirmOrder, getOrderCount }
