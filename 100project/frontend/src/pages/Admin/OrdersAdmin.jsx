@@ -22,7 +22,12 @@ const OrdersAdmin = () => {
 
     const columns = [
       { field: 'transactionId', headerName: 'Transaction ID', width: 200 },
-      { field: 'items', headerName: 'Items', width: 300 },
+      { field: 'items', headerName: 'Items', width: 300,   
+        renderCell: (params) => (
+        <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.5' }}>
+          {params.value}
+        </div>
+      )},
       { field: 'totalAmount', headerName: 'Total Amount', width: 180 },
       { field: 'orderStatus', headerName: 'Status', width: 150 },
       {
@@ -72,7 +77,7 @@ const OrdersAdmin = () => {
                 : 'Canceled',
                 items: order.items.map(i => 
                     `${i.productDetails?.productName || 'Unknown Product'}: ${i.quantity}`
-                ).join(', '),
+                ).join("\n"),
 
         }));
     
@@ -171,13 +176,13 @@ const OrdersAdmin = () => {
 
                             <Box className="orders-table" >
                                 <DataGrid rows={rows}
-        columns={columns}
-        getRowHeight={() => 'auto'}
-        sx={{
-          [`& .${gridClasses.cell}`]: {
-            py: 1,
-          },
-        }} />
+                                    columns={columns}
+                                    getRowHeight={() => 'auto'}
+                                    sx={{
+                                    [`& .${gridClasses.cell}`]: {
+                                        py: 1,
+                                    },
+                                    }} />
                             </Box>
                         </Box>
                     </div>
