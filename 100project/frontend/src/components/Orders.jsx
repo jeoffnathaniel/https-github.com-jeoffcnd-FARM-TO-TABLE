@@ -4,7 +4,6 @@ import './Orders.css';
 
 function Orders({ userEmail }) {
   const [orders, setOrders] = useState([]);
-
   const [canceledOrders, setCanceledOrders] = useState([]);
 
   useEffect(() => {
@@ -12,9 +11,16 @@ function Orders({ userEmail }) {
 
     const fetchOrders = async () => {
       try {
-        // hard coded palang ung email na kinukuha, naglagay nalang muna me temporary kasi hindi ako makapagregister doon huhu IDKK WHY
-        const response = await axios.get(`/api/orders?email=${userEmail}`); // sample email lang to
-        setOrders(Array.isArray(response.data) ? response.data : []);
+        const response = await axios.get(`/api/orders?email=${userEmail}`);
+        const data = Array.isArray(response.data) ? response.data : [];
+
+        setOrders(data);
+
+        // automatically adjust ung mga ccancel mo
+        const canceled = data
+          .filter(order => order.orderStatus === 2)
+          .map(order => order.transactionId);
+        setCanceledOrders(canceled);
       } catch (err) {
         console.error("Error fetching orders:", err);
         setOrders([]);
@@ -24,14 +30,24 @@ function Orders({ userEmail }) {
     fetchOrders();
   }, [userEmail]);
 
-  const handleCancelOrder = (transactionId) => {
-    
-    // hindi pa okayyyyyyy, hindi pa nababago ung status 
-    // kailangan pa ng mismong pag update ng status sa mongodb
-    // but every checkout nag uupdate na
-    setCanceledOrders((prevCanceledOrders) => [...prevCanceledOrders, transactionId]);
+  const handleCancelOrder = async (transactionId) => {
+    try {
+      await axios.patch(`/api/orders/cancel/${transactionId}`);
 
-    console.log(`Order with transaction ID ${transactionId} has been canceled.`);
+      // update 
+      setOrders(prevOrders =>
+        prevOrders.map(order =>
+          order.transactionId === transactionId
+            ? { ...order, orderStatus: 2 } // if ito ung hinahanap mong transaction id, set it as 0 na
+            : order // if no, edi hindi
+        )
+      );
+
+      setCanceledOrders(prev => [...prev, transactionId]); // adjust 
+      console.log(`Order with transaction ID ${transactionId} has been canceled.`); // for debug
+    } catch (err) {
+      console.error("Error canceling order:", err);
+    }
   };
 
   if (orders.length === 0) return <p>No orders found.</p>;
@@ -49,19 +65,30 @@ function Orders({ userEmail }) {
                 <p className="order-name">{item.productName}</p>
                 <p className="order-qty">QTY: {item.quantity}</p>
                 <p className="order-total">SUBTOTAL: ₱{item.productPrice * item.quantity}</p>
-                {/* dapat ba dito item or order */}
-                {/* pero tama naman na item dapat  */}
-                {/* or ewan hehe */}
                 <div className="order-status">
                   <span className="status-label">CASH ON DELIVERY</span>
-                  <span className="status-pending">{order.orderStatus === 0 ? "PENDING" : "CONFIRMED"}</span>
-                  <button
-                    className="cancel-btn"
-                    onClick={() => handleCancelOrder(order.transactionId)}
-                    disabled={canceledOrders.includes(order.transactionId)} // disable  na if canceled
-                  >
-                    {canceledOrders.includes(order.transactionId) ? "CANCELED" : "CANCEL"}
-                  </button>
+                  <span className={
+                    order.orderStatus === 0
+                      ? "status-pending"
+                      : order.orderStatus === 1
+                      ? "status-confirmed"
+                      : "status-canceled"
+                  }>
+                    {order.orderStatus === 0
+                      ? "PENDING"
+                      : order.orderStatus === 1
+                      ? "CONFIRMED"
+                      : "CANCELED"}
+                  </span>
+                  {order.orderStatus === 0 && (
+                    <button
+                      className="cancel-btn"
+                      onClick={() => handleCancelOrder(order.transactionId)}
+                      disabled={canceledOrders.includes(order.transactionId)}
+                    >
+                      {canceledOrders.includes(order.transactionId) ? "CANCELED" : "CANCEL"}
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
