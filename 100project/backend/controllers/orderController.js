@@ -164,17 +164,20 @@ const getOrder = async (req, res) => {
         return res.json({message: "No order existing"});
     }
 };
-
 const getOrdersByEmail = async (req, res) => {
     const { email } = req.query;
 
-    if (!email) {
-        const orders = await Order.find();
-        return res.json( orders );
-    }
-
     try {
-        const orders = await Order.find({ email });
+        let orders;
+
+        if (!email) {
+            // If no email provided, fetch all orders and populate productDetails
+            orders = await Order.find().populate('items.productDetails');
+        } else {
+            // If email is provided, fetch orders by email and populate productDetails
+            orders = await Order.find({ email }).populate('items.productDetails');
+        }
+
         if (orders.length > 0) {
             return res.json(orders);
         } else {
@@ -184,6 +187,7 @@ const getOrdersByEmail = async (req, res) => {
         return res.status(500).json({ message: "Error fetching orders", error: err.message });
     }
 };
+
 
 const confirmOrder = async (req, res) => {
     const { transactionId } = req.body;

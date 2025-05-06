@@ -4,7 +4,7 @@ const orderSchema = new mongoose.Schema({
   transactionId: { type: String, required: true, unique: true },
   items: [
     {
-      productId: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'Product' },
+      productId: { type: String, required: true, ref: 'Product' }, 
       quantity: { type: Number, required: true, min: 1 }
     }
   ],
@@ -13,6 +13,16 @@ const orderSchema = new mongoose.Schema({
   dateOrdered: { type: Date, default: Date.now },
   time: { type: String, required: true },
   totalAmount: { type: Number, required: true, min: 0 }
+});
+
+orderSchema.set('toObject', { virtuals: true });
+orderSchema.set('toJSON', { virtuals: true });
+
+orderSchema.virtual('items.productDetails', {
+  ref: 'Product',             
+  localField: 'items.productId', 
+  foreignField: 'productId',   
+  justOne: true              
 });
 
 const Order = mongoose.model('Order', orderSchema);
