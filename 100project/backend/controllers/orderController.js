@@ -144,6 +144,39 @@ const addOrder = async (req, res) => {
     }
 };
   
+const cancelOrder = async (req, res) => {
+    const { transactionId } = req.params;
+
+    if (!transactionId) {
+        return res.status(400).json({ message: "No transaction ID provided" });
+    }
+
+    try {
+        const order = await Order.findOne({ transactionId });
+
+        if (!order) { // hindi mo makta ung transaction id, ibig sabihin walang order na ganon
+            return res.status(404).json({ message: "Order not found" });
+        }
+
+        
+        if (order.orderStatus !== 0) { // dapat 0, if hindi bawal icancel
+            return res.status(400).json({ message: "Only pending orders can be canceled" });
+        }
+
+        // dito na ung pag update
+        const updatedOrder = await Order.findOneAndUpdate(
+            { transactionId }, // hanapin mo ung transaction id
+            { $set: { orderStatus: 2 } }, // gawin mong 2, canceled
+            { new: true, runValidators: true } // k
+        );
+
+        return res.json({ message: "Order canceled successfully", order: updatedOrder });
+
+    } catch (err) {
+        return res.status(500).json({ message: "Error canceling order", error: err.message });
+    }
+};
+
 const getOrder = async (req, res) => {
     // get order by ID
     const transactionId = req.params.id;
@@ -269,4 +302,4 @@ const getOrderCount = async (req, res) => {
     res.json(orderCount);
 }
 
-export { addOrder, getOrder, getOrdersByEmail, confirmOrder, getOrderCount }
+export { addOrder, getOrder, getOrdersByEmail, confirmOrder, getOrderCount , cancelOrder}
