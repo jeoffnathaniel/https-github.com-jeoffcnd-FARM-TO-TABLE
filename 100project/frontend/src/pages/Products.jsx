@@ -9,7 +9,9 @@ import axios from 'axios';
 function Products() {
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
-  const [userEmail, setUserEmail] = useState('test@example.com'); // simulate auth dapat here
+  const [userEmail, setUserEmail] = useState('test@example.com'); // simulate auth here
+  const [sortOption, setSortOption] = useState('productName'); // Default sorting by productName
+  const [filterType, setFilterType] = useState('all'); // Default filter is 'all'
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -23,6 +25,29 @@ function Products() {
 
     fetchProducts();
   }, []);
+
+  // Filter and Sort Logic
+  const filteredProducts = products.filter((product) => {
+    if (filterType === 'all') return true;
+    // if all, return all
+    // else check mo kung 1 or 2 (crop or poultry)
+    return product.productType === (filterType === 'crop' ? 1 : 2);
+  });
+
+  const sortedProducts = filteredProducts.sort((a, b) => {
+    if (sortOption === 'productName') {
+      // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare
+      // sorting
+      return a.productName.localeCompare(b.productName);
+    }
+    if (sortOption === 'productPrice') {
+      return a.productPrice - b.productPrice;
+    }
+    if (sortOption === 'productQuantity') {
+      return a.productQuantity - b.productQuantity;
+    }
+    return 0;
+  });
 
   const addToCart = (product) => {
     setCart(prev =>
@@ -51,9 +76,27 @@ function Products() {
   return (
     <div className="appContainer">
       <Header />
+
+      {/* Filter and Sort Buttons */}
+      <div className="filter-sort-container">
+        <div className="filter-buttons">
+          <button onClick={() => setFilterType('all')} className="filter-btn">All Products</button>
+          <button onClick={() => setFilterType('crop')} className="filter-btn">Crop</button>
+          <button onClick={() => setFilterType('poultry')} className="filter-btn">Poultry</button>
+        </div>
+
+        <div className="sort-select">
+          <select onChange={(e) => setSortOption(e.target.value)} value={sortOption} className="sort-dropdown">
+            <option value="productName">Sort by Name</option>
+            <option value="productPrice">Sort by Price</option>
+            <option value="productQuantity">Sort by Quantity</option>
+          </select>
+        </div>
+      </div>
+
       <div className="main-content">
         <div className="product-list">
-          {products.map((product) => (
+          {sortedProducts.map((product) => (
             <ProductCard key={product.productId} {...product} addToCart={() => addToCart(product)} />
           ))}
         </div>
@@ -65,6 +108,7 @@ function Products() {
           user={{ email: userEmail }}
         />
       </div>
+
       <Orders userEmail={userEmail} />
       <Footer />
     </div>

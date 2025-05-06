@@ -122,3 +122,18 @@ p {
   font-size: 14px;
   font-weight: 600;
 }
+
+
+/* wala pa as of the moment */
+.view-orders-btn {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #0077cc;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.view-orders-btn:hover {
+  background-color: #005fa3;
+}
