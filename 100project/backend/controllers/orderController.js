@@ -155,7 +155,7 @@ const getOrder = async (req, res) => {
     }
 
     // return order if found
-    const order = await Order.findOne({ transactionId });
+    const order = await Order.findOne({ transactionId }).populate('items.productDetails');
     if (order) {
         return res.json(order);
     }
@@ -196,7 +196,7 @@ const confirmOrder = async (req, res) => {
         return res.json({ message: "No transaction ID provided" });
     }
 
-    const order = await Order.findOne({ transactionId: transactionId });
+    const order = await Order.findOne({ transactionId: transactionId }).populate('items.productDetails');
 
     if (!order) {
         return res.json({ message: "Order not found" });
@@ -204,8 +204,20 @@ const confirmOrder = async (req, res) => {
 
     if (order.orderStatus === 0) {
         
+    
+        const nullProducts = [];
+        // check if products are not null
+        for (let item of order.items) {
+            
+            if (!item.productDetails) {
+                nullProducts.push(item.productId);
+            }
+        }
+        if (nullProducts.length > 0) {
+            return res.json({ message: "Non-existing product/s: " + nullProducts.join(", ") });
+        }
+        
         const insufficientStock = [];
-
         // check if stocks are sufficient
         for (let item of order.items) {
             const product = await Product.findOne({ productId: item.productId });
