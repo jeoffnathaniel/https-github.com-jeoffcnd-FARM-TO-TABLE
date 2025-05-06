@@ -58,7 +58,11 @@ const getSalesReportByPeriod = async (req, res) => {
             const weekEnd = new Date(weekStart); // end of the week that it belongs to
             weekEnd.setDate(weekEnd.getDate() + 6);
 
-            const formatDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const formatDate = (d) => {
+                const options = { year: 'numeric', month: 'short', day: 'numeric' };
+                return d.toLocaleDateString('en-US', options); 
+            };
+            
             const key = `${formatDate(weekStart)} - ${formatDate(weekEnd)}`; // week range that it belongs to
             
             if (!grouped[key]) {
@@ -79,11 +83,16 @@ const getSalesReportByPeriod = async (req, res) => {
 
         orders.forEach(order => {
             const date = order.dateOrdered;
+
+            const monthNames = [
+              "January", "February", "March", "April", "May", "June", 
+              "July", "August", "September", "October", "November", "December"
+            ];
             
-            const month = date.getMonth() + 1; // 0 - 11, so add 1 to make it 1 indexing when storing in key (01 == January)
+            const month = date.getMonth(); 
             const year = date.getFullYear();
             
-            const key = `${year}-${String(month).padStart(2, '0')}`;
+            const key = `${monthNames[month]} ${year}`; 
             
             if (!grouped[key]) {
                 grouped[key] = [];
@@ -203,7 +212,7 @@ const getTopProduct = async (req, res) => {
             }
             
         }
-        productCounts.push({ productId: products[k].productId, count: count });
+        productCounts.push({ productId: products[k].productId, count: count, productName: products[k].productName});
     }
 
     let topproduct = null; // wala pa initially
@@ -212,7 +221,7 @@ const getTopProduct = async (req, res) => {
         if (productCounts[i].count > highest) {
             // if mas malaki ung chinecheck mo atm, palitan highest
             highest = productCounts[i].count;
-            topproduct = productCounts[i].productId;  // get the product id nung index na yon
+            topproduct = productCounts[i].productName;  // get the product id nung index na yon
         }
     }
 

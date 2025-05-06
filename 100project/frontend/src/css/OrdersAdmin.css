@@ -7,7 +7,6 @@
   background-position: center;
   display: flex;
   flex-direction: column;
-
 }
 
 .main-content {
@@ -44,10 +43,9 @@
 .orders-table {
   max-width: 1000px;
   position: relative;
-  width: "100%"; 
-  
-  
+  width: "100%";   
 }
+
 .orders-table .MuiDataGrid-root {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) ;
   height: 500px;
@@ -68,8 +66,8 @@
   font-size: 1.1rem;
   color: #222;
   background-color: #eaf6d8;
-
 }
+
 .action-button {
   background-color: #e4a853;
   color: white;
