@@ -10,8 +10,8 @@ import { Box } from '@mui/material';
 
 const Sales = () => {
     const [period, setSelectedPeriod] = useState('All-time');
-    const [totalSales, setTotalSales] = useState('All-time');
-    const [topProduct, setTopProduct] = useState('All-time');
+    const [totalSales, setTotalSales] = useState(0);
+    const [topProduct, setTopProduct] = useState('');
     const [sales, setSales] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
