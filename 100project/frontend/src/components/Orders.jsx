@@ -60,6 +60,13 @@ function Orders({ userEmail }) {
 
 
   return (
+    // ayos ui
+    // checked mongodb, okay na
+    // added backbutton
+    // added view orders in cart
+    // okay na ung ascending desceing sort
+    // okay na all products, poultry, crop
+    
     <>
       <Header />
       <div className="orders-container">
