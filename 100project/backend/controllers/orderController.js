@@ -100,6 +100,7 @@ const addOrder = async (req, res) => {
                 console.error(`Not enough stock for product ${item.productId}. Available: ${product.productQuantity}, Ordered: ${item.quantity}`);
                 return res.status(400).json({ message: "Not enough item stock" });
             }
+            item.productName = product.productName;
 
             // Calculate the total price for this item and add it to the totalAmount
             totalAmount += product.productPrice * item.quantity;

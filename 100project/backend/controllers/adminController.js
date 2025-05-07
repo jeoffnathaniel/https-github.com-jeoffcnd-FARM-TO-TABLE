@@ -14,7 +14,7 @@ const getSalesReport = async (req, res) => {
 
     orders.forEach(order => {
         order.items.forEach(item => {
-            const productName = `${item.productDetails?.productName || 'Unknown Product'}`
+            const productName = item.productDetails == null? `${item.productName} (Product Deleted)`: item.productDetails.productName;
             items.push({productName: productName, quantity: item.quantity, income: item.itemTotalAmount, productId: item.productId})
         });
 
@@ -71,7 +71,7 @@ const getSalesReportByPeriod = async (req, res) => {
             grouped[key].push(order.totalAmount);
 
             order.items.forEach(item => {
-                const productName = `${item.productDetails?.productName || 'Unknown Product'}`
+                const productName = item.productDetails == null? `${item.productName} (Product Deleted)`: item.productDetails.productName;
                 items.push({period: key, productName: productName, quantity: item.quantity, income: item.itemTotalAmount, productId: item.productId})
             });
 
@@ -100,7 +100,7 @@ const getSalesReportByPeriod = async (req, res) => {
             grouped[key].push(order.totalAmount);
 
             order.items.forEach(item => {
-                const productName = `${item.productDetails?.productName || 'Unknown Product'}`
+                const productName = item.productDetails == null? `${item.productName} (Product Deleted)`: item.productDetails.productName;
                 items.push({period: key, productName: productName, quantity: item.quantity, income: item.itemTotalAmount, productId: item.productId})
             });
 
@@ -120,7 +120,7 @@ const getSalesReportByPeriod = async (req, res) => {
             grouped[key].push(order.totalAmount);
 
             order.items.forEach(item => {
-                const productName = `${item.productDetails?.productName || 'Unknown Product'}`
+                const productName = item.productDetails == null? `${item.productName} (Product Deleted)`: item.productDetails.productName;
                 items.push({period: key, productName: productName, quantity: item.quantity, income: item.itemTotalAmount, productId: item.productId})
             });
 

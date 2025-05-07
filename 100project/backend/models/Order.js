@@ -5,6 +5,7 @@ const orderSchema = new mongoose.Schema({
   items: [
     {
       productId: { type: String, required: true, ref: 'Product' }, 
+      productName: { type: String, required: true }, 
       quantity: { type: Number, required: true, min: 1 },
       itemTotalAmount: { type: Number, required: true, min: 0 }
     }
