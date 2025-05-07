@@ -13,6 +13,8 @@ function Products() {
   const [userEmail, setUserEmail] = useState('test@example.com'); // simulate auth here
   const [sortOption, setSortOption] = useState('productName'); // Default sorting by productName
   const [filterType, setFilterType] = useState('all'); // Default filter is 'all'
+  const [sortOrder, setSortOrder] = useState('asc'); // Checker para malaman if ascending ba or descending
+
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -35,20 +37,31 @@ function Products() {
     return product.productType === (filterType === 'crop' ? 1 : 2);
   });
 
+  // https://stackoverflow.com/questions/14493985/toggle-array-sort-in-javascript-ascending-to-descending-and-vice-versa
+  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare
   const sortedProducts = filteredProducts.sort((a, b) => {
+    let compare = 0;
+  
     if (sortOption === 'productName') {
-      // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare
-      // sorting
-      return a.productName.localeCompare(b.productName);
+      // if product name
+      compare = a.productName.localeCompare(b.productName);
+    } else if (sortOption === 'productPrice') {
+      // if product price
+      compare = a.productPrice - b.productPrice;
+    } else if (sortOption === 'productQuantity') {
+      // if product quantity
+      compare = a.productQuantity - b.productQuantity;
     }
-    if (sortOption === 'productPrice') {
-      return a.productPrice - b.productPrice;
+    
+    // checker if ascending or descending, lagyan mo negative para bumaliktad
+    if (sortOrder === 'asc') {
+      return compare;
+    } else {
+      return -compare;
     }
-    if (sortOption === 'productQuantity') {
-      return a.productQuantity - b.productQuantity;
-    }
-    return 0;
+
   });
+  
 
   const addToCart = (product) => {
     setCart(prev =>
@@ -91,6 +104,11 @@ function Products() {
             <option value="productName">Sort by Name</option>
             <option value="productPrice">Sort by Price</option>
             <option value="productQuantity">Sort by Quantity</option>
+          </select>
+
+          <select onChange={(e) => setSortOrder(e.target.value)} value={sortOrder} className="sort-dropdown">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
           </select>
         </div>
       </div>
