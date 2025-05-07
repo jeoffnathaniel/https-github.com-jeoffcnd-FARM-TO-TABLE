@@ -1,5 +1,5 @@
 import express from 'express';
-import { addOrder, getOrder, getOrdersByEmail, confirmOrder, getOrderCount, cancelOrder } from '../controllers/orderController.js';
+import { addOrder, getOrder, getOrdersByEmail, confirmOrder, getOrderCount, cancelOrder, cancelOrdersWithMissingProducts } from '../controllers/orderController.js';
 import { getSalesReport, getSalesReportByPeriod, getProductIncome, getTopProduct } from '../controllers/adminController.js';
 import { authMiddleware, adminMiddleware, customerMiddleware } from '../middleware/middleware.js';
 
@@ -19,5 +19,8 @@ router.patch('/cancel/:transactionId', /* authMiddleware, customerMiddleware, */
 
 // for customers
 router.post('/addOrder', /* authMiddleware, customerMiddleware, */ addOrder);
+
+// batch cancel
+router.post('/cancel-missing', /* authMiddleware, adminMiddleware, */ cancelOrdersWithMissingProducts);
 
 export default router;
