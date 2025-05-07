@@ -131,7 +131,7 @@ function Products({ userEmail, setUserEmail }) {
         />
       </div>
 
-      <Orders userEmail={userEmail} />
+      {/* <Orders userEmail={userEmail} /> */}
       <Footer />
     </div>
   );

@@ -62,8 +62,7 @@ function Orders({ userEmail }) {
       {orders.map((order) => (
         <div key={order.transactionId}>
           <h3 className="transaction-title">Transaction #{order.transactionId}</h3>
-
-
+          
           {order.items.map((item, i) => (
             <div className="order-card" key={i}>
               <img src={item.productImage} alt={item.productName} className="order-img" />
@@ -72,8 +71,11 @@ function Orders({ userEmail }) {
                 <p className="order-qty">QTY: {item.quantity}</p>
                 <p className="order-total">
                   {/* narrecognize ng mongodb all throught ung code pero indi ung vite */}
-                  SUBTOTAL: ₱{(Number(item.productPrice) * Number(item.quantity)).toFixed(2)}
+                  {/* SUBTOTAL: ₱{(Number(item.productPrice) * Number(item.quantity)).toFixed(2)} */}
+                  
+
                 </p>
+                
 
                 <div className="order-status">
                   <span className="status-label">CASH ON DELIVERY</span>
@@ -103,6 +105,8 @@ function Orders({ userEmail }) {
               </div>
             </div>
           ))}
+          <h3>TOTAL: ₱{Number(order.totalAmount).toFixed(2)}</h3>
+          
         </div>
       ))}
       <Footer/>

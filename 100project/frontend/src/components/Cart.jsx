@@ -11,6 +11,11 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout = () => {}, u
     0
   );
 
+  const handleViewOrders = () => {
+    navigate('/orders');
+  };
+  
+
   const handleCheckout = async () => {
     console.log("Handle Checkout Triggered");
 
@@ -81,6 +86,11 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout = () => {}, u
         <button className="checkout-btn" onClick={handleCheckout}>
           CHECKOUT ({cart.reduce((sum, item) => sum + item.quantity, 0)})
         </button>
+
+        <button className="view-orders-btn" onClick={handleViewOrders}>
+          VIEW ORDERS
+        </button>
+
       </div>
     </div>
   );

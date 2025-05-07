@@ -106,9 +106,11 @@ body {
     margin-top: 20px;
     text-align: left;  
     display: flex;
-    justify-content: space-between; 
-    align-items: center;
-  }
+    flex-direction: column; 
+    gap: 10px; 
+    align-items: center; 
+}
+
   
   .total {
     font-weight: bold;
@@ -133,3 +135,20 @@ body {
   .checkout-btn:hover {
     background-color: #fca311;
   }
+
+  
+  .view-orders-btn {
+    background-color: #55c3fa;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 160px;  
+}
+
+.view-orders-btn:hover {
+    background-color: #0c3f76;
+}
