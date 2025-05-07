@@ -59,70 +59,66 @@ function Orders({ userEmail }) {
   if (orders.length === 0) return <p>No orders found.</p>;
 
 
-    
   return (
     <>
-    <Header></Header>
-    <div className="orders-container">
-      
-      <h2>ORDERS</h2>
-      <button className="back-btn" onClick={() => navigate(-1)}>← Back</button>
-      {orders.map((order) => (
-        <div key={order.transactionId}>
-          <h3 className="transaction-title">Transaction #{order.transactionId}</h3>
-          
-          {order.items.map((item, i) => (
-            <div className="order-card" key={i}>
-              <img src={item.productImage} alt={item.productName} className="order-img" />
-              <div className="order-info">
-                <p className="order-name">{item.productName}</p>
-                <p className="order-qty">QTY: {item.quantity}</p>
-                <p className="order-total">
-                  {/* narrecognize ng mongodb all throught ung code pero indi ung vite */}
-                  {/* SUBTOTAL: ₱{(Number(item.productPrice) * Number(item.quantity)).toFixed(2)} */}
-                  
-
-                </p>
-                
-
-                <div className="order-status">
-                  <span className="status-label">CASH ON DELIVERY</span>
-                  <span className={
-                    order.orderStatus === 0
-                      ? "status-pending"
-                      : order.orderStatus === 1
-                      ? "status-confirmed"
-                      : "status-canceled"
-                  }>
-                    {order.orderStatus === 0
-                      ? "PENDING"
-                      : order.orderStatus === 1
-                      ? "CONFIRMED"
-                      : "CANCELED"}
-                  </span>
-                  {order.orderStatus === 0 && (
-                    <button
-                      className="cancel-btn"
-                      onClick={() => handleCancelOrder(order.transactionId)}
-                      disabled={canceledOrders.includes(order.transactionId)}
-                    >
-                      {canceledOrders.includes(order.transactionId) ? "CANCELED" : "CANCEL"}
-                    </button>
-                  )}
+      <Header />
+      <div className="orders-container">
+        <h2>ORDERS</h2>
+        <button className="back-btn" onClick={() => navigate(-1)}>← Back</button>
+  
+        {orders.map((order) => (
+          <div key={order.transactionId}>
+            <h3 className="transaction-title">Transaction #{order.transactionId}</h3>
+  
+            {order.items.map((item, i) => (
+              <div className="order-card" key={i}>
+                <img src={item.productImage} alt={item.productName} className="order-img" />
+                <div className="order-info">
+                  <p className="order-name">{item.productName}</p>
+                  <p className="order-qty">QTY: {item.quantity}</p>
+                  <p className="order-total">
+                    {/* SUBTOTAL: ₱{(Number(item.productPrice) * Number(item.quantity)).toFixed(2)} */}
+                  </p>
                 </div>
               </div>
+            ))}
+  
+            {/* labas ung button for status */}
+            <div className="order-status transaction-status">
+              <span className="status-label">CASH ON DELIVERY</span>
+              <span className={
+                order.orderStatus === 0
+                  ? "status-pending"
+                  : order.orderStatus === 1
+                  ? "status-confirmed"
+                  : "status-canceled"
+              }>
+                {order.orderStatus === 0
+                  ? "PENDING"
+                  : order.orderStatus === 1
+                  ? "CONFIRMED"
+                  : "CANCELED"}
+              </span>
+  
+              {order.orderStatus === 0 && (
+                <button
+                  className="cancel-btn"
+                  onClick={() => handleCancelOrder(order.transactionId)}
+                  disabled={canceledOrders.includes(order.transactionId)}
+                >
+                  {canceledOrders.includes(order.transactionId) ? "CANCELED" : "CANCEL"}
+                </button>
+              )}
             </div>
-          ))}
-          <h3>TOTAL: ₱{Number(order.totalAmount).toFixed(2)}</h3>
-          
-        </div>
-      ))}
-      
+  
+            <h3>TOTAL: ₱{Number(order.totalAmount).toFixed(2)}</h3>
+          </div>
+        ))}
       </div>
-
-      <Footer/>
-      </>
+      <Footer />
+    </>
   );
+  
   
 }
 
