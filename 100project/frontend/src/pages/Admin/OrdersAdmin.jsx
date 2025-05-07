@@ -80,7 +80,7 @@ const OrdersAdmin = () => {
                         : 'Canceled',
             items: order.items.map(i => {
                 if (!i.productDetails) {
-                    return `Unknown Product (Product Deleted): ${i.quantity}`;
+                    return `${i.productName} (Product Deleted): ${i.quantity}`;
                 }
                 return `${i.productDetails.productName}: ${i.quantity}`;
             }).join("\n"),
