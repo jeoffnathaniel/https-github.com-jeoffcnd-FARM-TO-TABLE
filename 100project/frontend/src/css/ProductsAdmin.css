@@ -47,3 +47,77 @@
   background-color: #b5533d;
 }
 
+/* modal */
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fff;
+  border-radius: 24px;
+  padding: 1.5rem 1rem;
+  min-width: 320px;
+  max-width: 400px;
+  box-shadow: 0 0 16px #b3b3b3;
+  position: relative;
+}
+.modal-title {
+  font-size: 1.5rem;
+  color: #4a6741;
+  font-weight: bold;
+  margin-bottom: 1.2rem;
+}
+.modal-field {
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+}
+.modal-label {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #4a6741;
+  margin-right: 1rem;
+  min-width: 80px;
+}
+.modal-input {
+  background: #C4C450;
+  border: none;
+  border-radius: 1.2rem;
+  padding: 0.7rem 1.2rem;
+  font-size: 1.1rem;
+  width: 100%;
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.modal-cancel {
+  background: #BF3455;
+  border-radius: 1.2rem;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+
+.modal-edit {
+  background: #F6A820;
+  border-radius: 1.2rem;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+
