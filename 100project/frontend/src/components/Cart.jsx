@@ -3,7 +3,7 @@ import './Cart.css';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
-function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout, user, setCart }) {
+function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout = () => {}, user, setCart }) {
   const navigate = useNavigate();
 
   const totalPrice = cart.reduce( // sa shopping cart okay naman ung total, pero sa mismong order hindi na
