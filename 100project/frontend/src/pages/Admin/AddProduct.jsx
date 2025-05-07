@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import "../../css/AddProduct.css";
-import Header from "../../components/Header";
+import HeaderAdmin from "../../components/HeaderAdmin";
 import Footer from "../../components/Footer";
 import SideNav from "../../components/SideNav";
 
@@ -116,7 +116,7 @@ const AddProduct = () => {
 
   return (
     <div className="add-product-page">
-      <Header/>
+      <HeaderAdmin/>
       <div className="main-content">
         <SideNav/>
         <div className="add-product-bg">

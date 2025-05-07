@@ -80,9 +80,8 @@ const Login = () => {
               {isLoading ? "LOGGING IN..." : "LOG IN"}
             </button>
             <div className="register-link">
-                <p> <Link to="/register">Don't have an account? Register</Link></p>
-            </div>
-
+            <p>Don't have an account? <a href="/register">Register</a></p>
+          </div>
           </form>
         </div>
 

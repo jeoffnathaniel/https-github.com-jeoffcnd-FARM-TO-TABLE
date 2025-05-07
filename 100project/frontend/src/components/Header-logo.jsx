@@ -7,9 +7,7 @@ const HeaderLogo = () => {
     return (
         <header>
             <div className="logo">
-                <a href="/">
                 <img src={logo} alt="logo" className="logo-image" />
-                </a>
             </div>    
         </header>
     );

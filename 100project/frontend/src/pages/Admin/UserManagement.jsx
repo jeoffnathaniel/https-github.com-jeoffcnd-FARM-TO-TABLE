@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import '../../css/UserManagement.css';
-import Header from '../../components/Header';
+import HeaderAdmin from '../../components/HeaderAdmin';
 import Footer from '../../components/Footer';
 import userIcon from '../../assets/Users.png';
 import SideNav from '../../components/SideNav';
 
-// const API_BASE_URL = 'http://localhost:3000/api'; // Updated port to 3000 // may proxy na pala na nakaset dun sa /api
 
 const UserManagement = () => {
     const [users, setUsers] = useState([]);
@@ -48,7 +47,7 @@ const UserManagement = () => {
         try {
             await axios.delete(`/users/deleteUser`, { data: { email } });
            
-            // Refresh the user list after deletion
+            // refresh the user list after deletion
             const response = await axios.get('api/users/getAllUsers');
             setUsers(response.data);
         } catch (error) {
@@ -67,7 +66,7 @@ const UserManagement = () => {
 
     return (
         <div className="user-management-page">
-            <Header />
+            <HeaderAdmin />
             <div className="main-content">
 
                 <SideNav/>

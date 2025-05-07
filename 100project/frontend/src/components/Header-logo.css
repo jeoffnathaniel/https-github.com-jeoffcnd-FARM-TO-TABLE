@@ -22,3 +22,10 @@ body {
     display: flex;
     align-items: center;
 }
+
+.admin-title {
+    font-size: 0.8 rem;
+    font-weight: bold;
+    color: white;
+    margin-left: 30px;
+}

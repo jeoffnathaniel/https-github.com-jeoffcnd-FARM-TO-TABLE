@@ -9,7 +9,7 @@
     border-radius: 40px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
     position: relative;
-    min-height: 420px;
+    min-height: 320px;
     margin: 0;
 }
 
@@ -28,6 +28,7 @@
     color: #5a7d2b;
     font-weight: bold;
     letter-spacing: -1px;
+    margin-top: 0px;
 }
 
 .register-name-group {
@@ -99,7 +100,7 @@
     cursor: pointer;
     text-align: center;
     font-size: 1.18rem;
-    margin-top: 22px;
+    margin-top: 10px;
     font-weight: bold;
     transition: background 0.2s, color 0.2s;
 }
@@ -136,4 +137,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-link a {
+    color: #5a7d2b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
 }
