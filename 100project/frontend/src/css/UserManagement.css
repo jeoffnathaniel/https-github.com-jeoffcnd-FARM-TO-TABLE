@@ -136,3 +136,26 @@
     padding: 1rem 0.5rem;
   }
 }
+
+.products-container{
+  min-width: 180px;
+  max-width: 1000px;
+  max-height: 700px;
+  overflow-y: auto;
+  word-break: break-all;
+}
+
+.sort-dropdown-admin{
+  background: #8a8d3a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-right: 35px;
+  min-width: 160px;
+  border: none;
+  margin-top: 40px;
+}
