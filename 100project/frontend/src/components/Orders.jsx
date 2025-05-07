@@ -3,10 +3,14 @@ import axios from 'axios';
 import './Orders.css';
 import Header from './Header';
 import Footer from './Footer';
+import { useNavigate } from 'react-router-dom';
+
 
 function Orders({ userEmail }) {
   const [orders, setOrders] = useState([]);
   const [canceledOrders, setCanceledOrders] = useState([]);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!userEmail) return;
@@ -59,6 +63,7 @@ function Orders({ userEmail }) {
     <div className="orders-container">
       <Header/>
       <h2>ORDERS</h2>
+      <button className="back-btn" onClick={() => navigate(-1)}>← Back</button>
       {orders.map((order) => (
         <div key={order.transactionId}>
           <h3 className="transaction-title">Transaction #{order.transactionId}</h3>

@@ -190,3 +190,20 @@ p {
   justify-content: flex-start;
   flex: 2;
 }
+
+
+.back-btn {
+  margin: 10px 0 20px 0;
+  padding: 10px 20px;
+  background-color: #d3d3d3;
+  color: #333;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+  background-color: #6b6b6b;
+}
