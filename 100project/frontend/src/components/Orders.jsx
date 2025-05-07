@@ -58,10 +58,13 @@ function Orders({ userEmail }) {
 
   if (orders.length === 0) return <p>No orders found.</p>;
 
-  return (
+
     
+  return (
+    <>
+    <Header></Header>
     <div className="orders-container">
-      <Header/>
+      
       <h2>ORDERS</h2>
       <button className="back-btn" onClick={() => navigate(-1)}>← Back</button>
       {orders.map((order) => (
@@ -114,9 +117,13 @@ function Orders({ userEmail }) {
           
         </div>
       ))}
+      
+      </div>
+
       <Footer/>
-    </div>
+      </>
   );
+  
 }
 
 export default Orders;
