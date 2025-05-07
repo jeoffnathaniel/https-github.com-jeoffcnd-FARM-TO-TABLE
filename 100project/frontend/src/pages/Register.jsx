@@ -107,7 +107,11 @@ const Register = () => {
             >
               {isLoading ? "REGISTERING..." : "REGISTER"}
             </button>
+            <div className="login-link">
+            <p>Already have an account? <a href="/login">Login</a></p>
+           </div>
           </form>
+
         </div>
 
         <div className="register-img">

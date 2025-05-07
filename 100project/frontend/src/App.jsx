@@ -31,6 +31,8 @@ function App() {
           <Route path="/sales" element={<Sales />} />
           <Route path="/users" element={<UserManagement />} />
           <Route path="/orderlistpage" element={<Orders userEmail={userEmail} />} />
+          <Route path="/cart" element={<Products />} />
+          <Route path="/admin/dashboard" element={<Dashboard />} />
         </Routes>
       </Router>
 

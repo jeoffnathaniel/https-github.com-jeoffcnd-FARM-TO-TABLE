@@ -1,26 +1,134 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import '../../css/ProductsAdmin.css';
-import Header from '../../components/Header';
+import HeaderAdmin from '../../components/HeaderAdmin';
 import Footer from '../../components/Footer';
 import userIcon from '../../assets/Users.png';
 import SideNav from '../../components/SideNav';
+import ProductTable from '../../components/ProductTable';
+import '../../css/UserManagement.css';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const ProductsAdmin = () => {
-    
+    const [products, setProducts] = useState([]);
+    const [sortOption, setSortOption] = useState('productName');
+    const [modalOpen, setModalOpen] = useState(false);
+    const [editProduct, setEditProduct] = useState(null);
+    const [editPrice, setEditPrice] = useState('');
+    const [editStock, setEditStock] = useState('');
+
+    useEffect(() => {
+        axios.get('http://localhost:3000/api/products')
+            .then(res => setProducts(res.data))
+            .catch(err => console.error(err));
+    }, []);
+
+    const handleEdit = (product) => {
+        setEditProduct(product);
+        setEditPrice(product.productPrice);
+        setEditStock(product.productQuantity);
+        setModalOpen(true);
+    };
+
+    const handleDelete = (productId) => {
+        axios.delete(`http://localhost:3000/api/products/${productId}`)
+            .then(res => {
+                setProducts(products.filter(product => product.productId !== productId));
+                toast.success('Product deleted successfully');
+            })
+            .catch(err => {
+                console.error(err);
+                toast.error('Failed to delete product');
+            });
+    };
+
+    // Sort products based on sortOption
+    const sortedProducts = [...products].sort((a, b) => {
+        if (sortOption === 'productName') return a.productName.localeCompare(b.productName);
+        if (sortOption === 'productPrice') return a.productPrice - b.productPrice;
+        if (sortOption === 'productQuantity') return a.productQuantity - b.productQuantity;
+        return 0;
+    });
+
     return (
         <div className="products-page">
-            <Header />
+            <HeaderAdmin />
             <div className="main-content">
-
-                <SideNav/>
+                <SideNav />
                 <div className="products-bg">
+                <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginBottom: '1rem' }}>
+                <select 
+                            onChange={(e) => setSortOption(e.target.value)}
+                            value={sortOption}
+                            className="sort-dropdown-admin"
+                        >
+                            <option value="productName">Sort by Name</option>
+                            <option value="productPrice">Sort by Price</option>
+                            <option value="productQuantity">Sort by Quantity</option>
+                        </select>
+                    </div>
                     <div className="products-container">
-                        VIEW ALL PRODUCTS
+                        <ProductTable
+                            products={sortedProducts}
+                            onEdit={handleEdit}
+                            onDelete={handleDelete}
+                        />
                     </div>
                 </div>
             </div>
             <Footer />
+            {modalOpen && (
+                <div className="modal-overlay">
+                    <div className="modal-content">
+                        <h2 className="modal-title">EDIT PRODUCT</h2>
+                        <div className="modal-field">
+                            <label className="modal-label">Price</label>
+                            <input
+                                className="modal-input"
+                                type="number"
+                                value={editPrice}
+                                onChange={e => setEditPrice(e.target.value)}
+                            />
+                        </div>
+                        <div className="modal-field">
+                            <label className="modal-label">Stock</label>
+                            <input
+                                className="modal-input"
+                                type="number"
+                                value={editStock}
+                                onChange={e => setEditStock(e.target.value)}
+                            />
+                        </div>
+                        <div className="modal-actions">
+                            <button
+                                className="modal-cancel"
+                                onClick={() => setModalOpen(false)}
+                            >CANCEL</button>
+                            <button
+                                className="modal-edit"
+                                onClick={async () => {
+                                    try {
+                                        await axios.put(`http://localhost:3000/api/products/${editProduct.productId}`, {
+                                            productPrice: editPrice,
+                                            productQuantity: editStock
+                                        });
+                                        toast.success('Product updated successfully');
+                                        setProducts(products.map(p =>
+                                            p.productId === editProduct.productId
+                                                ? { ...p, productPrice: editPrice, productQuantity: editStock }
+                                                : p
+                                        ));
+                                        setModalOpen(false);
+                                    } catch (err) {
+                                        toast.error('Failed to update product');
+                                    }
+                                }}
+                            >EDIT</button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

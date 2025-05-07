@@ -188,9 +188,9 @@ const removeProduct = async (req, res) => {
 
 const updateProduct = async (req, res) => {
     const productId = req.params.id;
-    const {productType, productQuantity} = req.body;
+    const { productPrice, productQuantity } = req.body;
 
-    if (!productId || !productType || !productQuantity) {
+    if (!productId || productPrice === undefined || productQuantity === undefined) {
         return res.json({ inserted: false, message: "Missing fields" });
     }
     
@@ -198,20 +198,18 @@ const updateProduct = async (req, res) => {
         const product = await Product.findOne({ productId: productId });
         if (!product) {
             return res.json({ inserted: false, message: "Product not found" });
-
         }
         const updatedProduct = await Product.findOneAndUpdate(
             { productId: productId },
-            { $set: { productType: productType, productQuantity: productQuantity } },
+            { $set: { productPrice: productPrice, productQuantity: productQuantity } },
             { new: true, runValidators: true }
-        )
+        );
 
         return res.json({ inserted: true, product: updatedProduct });
         
     } catch (error) {
         return res.json({ inserted: false, message: "Error updating product" });
     }
-    
 };
 
 export { getProductById, getProductByName, getAllProducts, saveProduct, removeProduct, updateProduct, getProducts, getProductsByType };

@@ -6,6 +6,7 @@ import Footer from '../components/Footer';
 import Orders from '../components/Orders';
 import axios from 'axios';
 
+
 function Products() {
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
@@ -106,6 +107,7 @@ function Products() {
           decreaseQuantity={decreaseQuantity}
           setCart={setCart}
           user={{ email: userEmail }}
+          onCheckout={() => {}}
         />
       </div>
 

@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import '../../css/OrdersAdmin.css';
-import Header from '../../components/Header';
+import HeaderAdmin from '../../components/HeaderAdmin';
 import Footer from '../../components/Footer';
 import userIcon from '../../assets/Users.png';
 import SideNav from '../../components/SideNav';
 import { DataGrid, gridClasses } from '@mui/x-data-grid';
 import { Box } from '@mui/material';
 import { toast } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
 
 const OrdersAdmin = () => {
     
@@ -70,15 +71,19 @@ const OrdersAdmin = () => {
         const formattedRows = orders.map(order => ({
             ...order,  
             id: order.transactionId, 
-            orderStatus: order.orderStatus === 0 
-                ? 'Pending' 
-                : order.orderStatus === 1
-                ? 'Completed'
-                : 'Canceled',
-                items: order.items.map(i => 
-                    `${i.productDetails?.productName || 'Unknown Product'}: ${i.quantity}`
-                ).join("\n"),
-
+            orderStatus: order.items.some(i => !i.productDetails)
+                ? 'Canceled'
+                : order.orderStatus === 0
+                    ? 'Pending'
+                    : order.orderStatus === 1
+                        ? 'Completed'
+                        : 'Canceled',
+            items: order.items.map(i => {
+                if (!i.productDetails) {
+                    return `Unknown Product (Product Deleted): ${i.quantity}`;
+                }
+                return `${i.productDetails.productName}: ${i.quantity}`;
+            }).join("\n"),
         }));
     
         setRows(formattedRows);
@@ -102,6 +107,7 @@ const OrdersAdmin = () => {
                 const responseCanceled = await axios.get('api/orders/count?status=2');
                 console.log('Fetched canceled count:', responseCanceled.data);
                 setCanceledCount(responseCanceled.data);
+                
             } catch (error) {
                 console.error('Error fetching user count:', error);
             }
@@ -112,7 +118,7 @@ const OrdersAdmin = () => {
     const handleConfirm = async (transactionId) => {
         try {
           const confirmRes = await axios.put(`api/orders/confirm`, { transactionId });
-          toast.success(confirmRes.data.message); // Show confirm message
+          toast.success(confirmRes.data.message); 
       
           const refreshedOrders = await axios.get('api/orders');
           setOrders(refreshedOrders.data);
@@ -128,11 +134,61 @@ const OrdersAdmin = () => {
           const responseCanceled = await axios.get('api/orders/count?status=2');
           setCanceledCount(responseCanceled.data);
 
+
         } catch (error) {
           toast.error(error.response?.data?.message || "Failed to confirm order");
           console.error('Error confirming order:', error);
         }
       };
+
+
+    const syncOrders = async () => {
+        try {
+            await axios.post('api/orders/cancel-missing');
+            toast.success('Orders synced: canceled orders with missing products.');
+            //refresh the orders and counts
+            await fetchOrdersAndCounts();
+        } catch (error) {
+            toast.error('Failed to sync orders');
+        }
+    };
+
+    const fetchOrdersAndCounts = async () => {
+        setLoading(true);
+        try {
+            const response = await axios.get('api/orders');
+            setOrders(response.data);
+            setError(null);
+
+            const responseTotal = await axios.get('api/orders/count');
+            setTotalCount(responseTotal.data);
+
+            const responsePending = await axios.get('api/orders/count?status=0');
+            setPendingCount(responsePending.data);
+
+            const responseCompleted = await axios.get('api/orders/count?status=1');
+            setCompletedCount(responseCompleted.data);
+
+            const responseCanceled = await axios.get('api/orders/count?status=2');
+            setCanceledCount(responseCanceled.data);
+        } catch (error) {
+            setError('Failed to fetch orders');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        const syncAndFetch = async () => {
+            try {
+                await axios.post('api/orders/cancel-missing');
+            } catch (e) {
+                //error
+            }
+            await fetchOrdersAndCounts();
+        };
+        syncAndFetch();
+    }, []);
 
     if (loading) {
         return <div>Loading...</div>;
@@ -145,7 +201,7 @@ const OrdersAdmin = () => {
     return (
         
         <div className="orders-page">
-            <Header />
+            <HeaderAdmin />
             <div className="main-content">
 
                 <SideNav/>
@@ -189,6 +245,7 @@ const OrdersAdmin = () => {
                 </div>
             </div>
             <Footer />
+            <ToastContainer position="bottom-center" autoClose={3000} />
         </div>
     );
 };

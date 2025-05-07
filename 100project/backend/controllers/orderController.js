@@ -247,7 +247,12 @@ const confirmOrder = async (req, res) => {
             }
         }
         if (nullProducts.length > 0) {
-            return res.json({ message: "Non-existing product/s: " + nullProducts.join(", ") });
+            await Order.findOneAndUpdate(
+                { transactionId },
+                { $set: { orderStatus: 2 } }, // 2 = Canceled
+                { new: true, runValidators: true }
+            );
+            return res.json({ message: "Order canceled due to non-existing product/s: " + nullProducts.join(", ") });
         }
         
         const insufficientStock = [];
@@ -303,4 +308,26 @@ const getOrderCount = async (req, res) => {
     res.json(orderCount);
 }
 
-export { addOrder, getOrder, getOrdersByEmail, confirmOrder, getOrderCount , cancelOrder}
+// batch cancel orders with missing products
+const cancelOrdersWithMissingProducts = async (req, res) => {
+    try {
+        const orders = await Order.find({ orderStatus: 0 }).populate('items.productDetails');
+        let canceledCount = 0;
+        for (const order of orders) {
+            const hasMissing = order.items.some(item => !item.productDetails);
+            if (hasMissing) {
+                await Order.findOneAndUpdate(
+                    { transactionId: order.transactionId },
+                    { $set: { orderStatus: 2 } },
+                    { new: true, runValidators: true }
+                );
+                canceledCount++;
+            }
+        }
+        res.json({ message: `Canceled ${canceledCount} orders with missing products.` });
+    } catch (err) {
+        res.status(500).json({ message: 'Error canceling orders with missing products', error: err.message });
+    }
+};
+
+export { addOrder, getOrder, getOrdersByEmail, confirmOrder, getOrderCount , cancelOrder, cancelOrdersWithMissingProducts }
