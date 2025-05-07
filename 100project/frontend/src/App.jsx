@@ -25,13 +25,15 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
           <Route path="/view-orders" element={<OrdersAdmin />} />
-          <Route path="/products" element={<Products />} />
+          {/* <Route path="/products" element={<Products />} /> */}
+          <Route path="/products" element={<Products userEmail={userEmail} setUserEmail={setUserEmail} />} />
           <Route path="/view-products" element={<ProductsAdmin />} />
           <Route path="/add-product" element={<AddProduct />} />
           <Route path="/sales" element={<Sales />} />
           <Route path="/users" element={<UserManagement />} />
-          <Route path="/orderlistpage" element={<Orders userEmail={userEmail} />} />
-          <Route path="/cart" element={<Products />} />
+          <Route path="/orders" element={<Orders userEmail={userEmail} />} />
+          {/* <Route path="/cart" element={<Products />} /> */}
+          <Route path="/cart" element={<Products userEmail={userEmail} setUserEmail={setUserEmail} />} />
           <Route path="/admin/dashboard" element={<Dashboard />} />
         </Routes>
       </Router>

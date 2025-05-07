@@ -7,10 +7,11 @@ import Orders from '../components/Orders';
 import axios from 'axios';
 
 
-function Products() {
+function Products({ userEmail, setUserEmail }) {
+
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
-  const [userEmail, setUserEmail] = useState('test@example.com'); // simulate auth here
+  // const [userEmail, setUserEmail] = useState('test@example.com'); // simulate auth here
   const [sortOption, setSortOption] = useState('productName'); // Default sorting by productName
   const [filterType, setFilterType] = useState('all'); // Default filter is 'all'
   const [sortOrder, setSortOrder] = useState('asc'); // Checker para malaman if ascending ba or descending
@@ -125,7 +126,8 @@ function Products() {
           decreaseQuantity={decreaseQuantity}
           setCart={setCart}
           user={{ email: userEmail }}
-          onCheckout={() => {}}
+          onCheckout={() => { }}
+      
         />
       </div>
 

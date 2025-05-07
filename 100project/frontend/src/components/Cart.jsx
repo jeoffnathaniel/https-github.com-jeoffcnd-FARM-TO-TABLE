@@ -43,8 +43,9 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout = () => {}, u
         alert("Order placed successfully!");
         setCart([]); // clear cart after placing the order
         onCheckout(items);  
-        console.log("Navigating to orderlistpage...");
-        navigate('/orderlistpage');  // dapat napunta dito eh 
+        // console.log("Navigating to orderlistpage...");
+        
+        navigate('/orders');  // dapat napunta dito eh 
       }
     } catch (error) {
       console.error(error);

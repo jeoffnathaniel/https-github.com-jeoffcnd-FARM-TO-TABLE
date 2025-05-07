@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import './Orders.css';
+import Header from './Header';
+import Footer from './Footer';
 
 function Orders({ userEmail }) {
   const [orders, setOrders] = useState([]);
@@ -53,7 +55,9 @@ function Orders({ userEmail }) {
   if (orders.length === 0) return <p>No orders found.</p>;
 
   return (
+    
     <div className="orders-container">
+      <Header/>
       <h2>ORDERS</h2>
       {orders.map((order) => (
         <div key={order.transactionId}>
@@ -101,6 +105,7 @@ function Orders({ userEmail }) {
           ))}
         </div>
       ))}
+      <Footer/>
     </div>
   );
 }

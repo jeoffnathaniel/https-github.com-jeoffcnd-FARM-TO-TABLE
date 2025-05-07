@@ -1,8 +1,11 @@
 .orders-container {
   padding: 20px;
   font-family: Arial, sans-serif;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100vw;
+  max-width: none;
+  min-width: none;
+  
+  margin: 0;
 }
 
 .orders-title {
