@@ -117,7 +117,7 @@ const Sales = () => {
                         <div className="top-total">
                             <p> 
                                 <img src={userIcon} className="user-icon" alt="user" />
-                                TOTAL SALES <br/> {totalSales}
+                                TOTAL SALES <br/> P{totalSales}
                             </p>
                             <p> 
                                 <img src={userIcon} className="user-icon" alt="user" />

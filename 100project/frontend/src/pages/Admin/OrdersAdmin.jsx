@@ -29,7 +29,9 @@ const OrdersAdmin = () => {
           {params.value}
         </div>
       )},
-      { field: 'totalAmount', headerName: 'Total Amount', width: 180 },
+      { field: 'totalAmount', headerName: 'Total Amount', width: 180, valueFormatter: (value) => {
+        return `P${value}`;
+      } },
       { field: 'orderStatus', headerName: 'Status', width: 150 },
       {
         field: 'actions',
