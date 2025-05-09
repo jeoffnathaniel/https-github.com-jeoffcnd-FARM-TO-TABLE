@@ -12,6 +12,7 @@ import { useNavigate } from "react-router-dom";
 const Register = () => {
   const navigate = useNavigate();
   const [firstname, setFirstname] = useState("");
+  const [middlename, setMiddlename] = useState(""); //optional
   const [lastname, setLastname] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -29,7 +30,8 @@ const Register = () => {
         firstName: firstname,
         lastName: lastname,
         password: password,
-        userType: 'customer' // default to customer for registration
+        userType: 'customer', // default to customer for registration
+        ...(middlename !== "" ? { middleName: middlename } : {}),
       });
 
       if (response.data.inserted) {
@@ -64,6 +66,16 @@ const Register = () => {
                   onChange={(e) => setFirstname(e.target.value)}
                   value={firstname}
                   required
+                />
+              </div>
+              <div className="register-name-field">
+                <label htmlFor="middlename">Middle Name</label>
+                <input 
+                  type="text" 
+                  id="middlename" 
+                  name="middlename" 
+                  onChange={(e) => setMiddlename(e.target.value)}
+                  value={middlename}
                 />
               </div>
               <div className="register-name-field">
