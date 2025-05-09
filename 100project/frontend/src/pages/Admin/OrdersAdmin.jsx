@@ -202,14 +202,14 @@ const OrdersAdmin = () => {
 
     return (
         
-        <div className="orders-page">
+        <div className="admin-orders-page">
             <HeaderAdmin />
             <div className="main-content">
 
                 <SideNav/>
-                <div className="orders-bg">
-                    <div className="orders-container">
-                        <div className="orders-header"> 
+                <div className="admin-orders-bg">
+                    <div className="admin-orders-container">
+                        <div className="admin-orders-header"> 
                             <h1>Orders</h1>
                         </div>
                         <div className="count">
@@ -232,7 +232,7 @@ const OrdersAdmin = () => {
                         </div>
                         <Box sx={{ overflow: "auto" }}>
 
-                            <Box className="orders-table" >
+                            <Box className="admin-orders-table" >
                                 <DataGrid rows={rows}
                                     columns={columns}
                                     getRowHeight={() => 'auto'}

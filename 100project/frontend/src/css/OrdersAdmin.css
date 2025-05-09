@@ -1,4 +1,4 @@
-.orders-page {
+.admin-orders-page {
   font-family: 'Poppins', sans-serif;
   min-height: 100vh;
   width: 100vw;
@@ -14,7 +14,7 @@
 
 }
 
-.orders-bg {
+.admin-orders-bg {
   background-image: url('../assets/loginBg.png');
   background-size: cover;
   background-repeat: no-repeat;
@@ -23,7 +23,7 @@
   width: 100vw;
 }
 
-.orders-container {
+.admin-orders-container {
   width: 90%;
   max-width: 1000px;
   margin: 10px 0 0 60px;
@@ -32,7 +32,7 @@
 
 }
 
-.orders-container h1 {
+.admin-orders-container h1 {
   color: #4a6741;
   font-size: 2.2rem;
   font-weight: bold;
@@ -40,13 +40,13 @@
   text-align: left;
 }
 
-.orders-table {
+.admin-orders-table {
   max-width: 1000px;
   position: relative;
   width: "100%";   
 }
 
-.orders-table .MuiDataGrid-root {
+.admin-orders-table .MuiDataGrid-root {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) ;
   height: 500px;
   border-radius: 16px ;
@@ -55,14 +55,14 @@
   margin: 1rem;
 }
 
-.orders-table .MuiDataGrid-columnHeaders {
+.admin-orders-table .MuiDataGrid-columnHeaders {
   background-color: #f4f7e9;
   color: rgb(0, 0, 0) ;
   font-size: 1.2rem ;
   font-weight: bold ;
 }
 
-.orders-table .MuiDataGrid-cell {
+.admin-orders-table .MuiDataGrid-cell {
   font-size: 1.1rem;
   color: #222;
   background-color: #eaf6d8;
