@@ -5,9 +5,9 @@ import { authMiddleware, adminMiddleware } from '../middleware/middleware.js';
 const router = express.Router();
 
 // for admins
-router.get('/count', /* authMiddleware, adminMiddleware, */ getUserCount);
-router.get('/getUser', /* authMiddleware, adminMiddleware, */ getUser);
-router.delete('/deleteUser', /* authMiddleware, adminMiddleware, */ removeUser);
-router.get('/getAllUsers', /* authMiddleware, adminMiddleware, */ getAllUsers);
+router.get('/count', authMiddleware, adminMiddleware, getUserCount);
+router.get('/getUser', authMiddleware, adminMiddleware, getUser);
+router.delete('/deleteUser', authMiddleware, adminMiddleware, removeUser);
+router.get('/getAllUsers', authMiddleware, adminMiddleware, getAllUsers);
 
 export default router;

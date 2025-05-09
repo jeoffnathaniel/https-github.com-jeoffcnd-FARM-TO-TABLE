@@ -17,7 +17,7 @@ const authMiddleware = (req, res, next) => { // user should be logged, with toke
 };
 
 const adminMiddleware = (req, res, next) => { // for admins only
-    if (req.user?.userType !== 'admin') {
+    if (req.user?.userType !== 'merchant') {
         return res.status(403).json({ message: 'Access denied: Admins only' });
     }
     next();
