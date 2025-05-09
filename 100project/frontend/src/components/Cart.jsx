@@ -62,24 +62,26 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout = () => {}, u
     <div className="cart-container">
       <h2 className="cart-title">CART</h2>
 
-      {cart.map((item) => (
-        <div className="cart-item" key={item.productId}>
-          <img
-            src={item.productImage}
-            alt={item.productName}
-            className="cart-img"
-          />
-          <div className="cart-info">
-            <p className="cart-name">{item.productName}</p>
-            <p className="cart-price">₱{item.productPrice}</p>
+      <div className="cart-items-container">
+        {cart.map((item) => (
+          <div className="cart-item" key={item.productId}>
+            <img
+              src={item.productImage}
+              alt={item.productName}
+              className="cart-img"
+            />
+            <div className="cart-info">
+              <p className="cart-name">{item.productName}</p>
+              <p className="cart-price">₱{item.productPrice}</p>
+            </div>
+            <div className="cart-quantity">
+              <button onClick={() => decreaseQuantity(item.productId)}>-</button>
+              <span>{item.quantity}</span>
+              <button onClick={() => updateQuantity(item.productId)}>+</button>
+            </div>
           </div>
-          <div className="cart-quantity">
-            <button onClick={() => decreaseQuantity(item.productId)}>-</button>
-            <span>{item.quantity}</span>
-            <button onClick={() => updateQuantity(item.productId)}>+</button>
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
 
       <div className="cart-footer">
         <p className="total">TOTAL PRICE: ₱{totalPrice}</p>
@@ -90,7 +92,6 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout = () => {}, u
         <button className="view-orders-btn" onClick={handleViewOrders}>
           VIEW ORDERS
         </button>
-
       </div>
     </div>
   );

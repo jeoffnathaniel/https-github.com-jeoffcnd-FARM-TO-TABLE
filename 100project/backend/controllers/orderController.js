@@ -200,6 +200,8 @@ const getOrder = async (req, res) => {
 const getOrdersByEmail = async (req, res) => {
     const { email } = req.query;
 
+    console.log(email);
+    
     try {
         let orders;
 
