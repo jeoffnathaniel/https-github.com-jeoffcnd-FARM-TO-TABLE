@@ -34,19 +34,19 @@
 .register-name-group {
     display: flex;
     gap: 38px;
-    margin-bottom: 14px;
 }
 
 .register-name-field {
     display: flex;
     flex-direction: column;
     flex: 1;
+    font-size: small;
 }
 
 .register-name-field label {
     color: #5a7d2b;
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 1.0rem;
     margin-bottom: 4px;
     margin-left: 2px;
 }
@@ -70,7 +70,7 @@
     margin-bottom: 4px;
     color: #5a7d2b;
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 0.92rem;
     margin-left: 2px;
 }
 
