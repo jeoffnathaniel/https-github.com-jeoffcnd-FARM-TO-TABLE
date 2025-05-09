@@ -207,3 +207,12 @@ p {
 .back-btn:hover {
   background-color: #6b6b6b;
 }
+
+
+.fixed-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  
+}

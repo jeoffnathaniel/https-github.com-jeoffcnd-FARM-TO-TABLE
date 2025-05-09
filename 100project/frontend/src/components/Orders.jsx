@@ -56,7 +56,41 @@ function Orders({ userEmail }) {
     }
   };
 
-  if (orders.length === 0) return <p>No orders found.</p>;
+  // if (orders.length === 0) return
+  // {
+  //   <p>No orders found.</p>;
+  //   <button className="back-btn" onClick={() => navigate(-1)}>← Back</button>
+  // }
+  
+  if (orders.length === 0) {
+    return (
+
+      
+      <div className="page-container">
+        
+          <Header />
+        
+  
+        <div className="content-when-no-order"
+            style={{ paddingTop: '100px', paddingBottom: '80px', textAlign: 'center' }}>
+          <h2 className="orders-title">ORDERS</h2>
+
+          <p style={{ fontSize: '18px', }}>You haven't placed any orders yet.</p>
+
+          <button className="view-orders-btn" onClick={() => navigate('/products')}>
+            Browse Products
+          </button>
+
+        </div>
+  
+        <div className="fixed-footer">
+          <Footer />
+        </div>
+      </div>
+    );
+  }
+  
+  
 
 
   return (

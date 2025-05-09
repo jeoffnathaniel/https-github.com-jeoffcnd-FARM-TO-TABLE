@@ -113,7 +113,7 @@ const loginUser = async (req, res) => {
 };
 
 const getAllUsers = async (req, res) => {
-    // get all users
+    // get all usersc
 
     const users = await User.find({userType: { $ne: 'merchant' }});
   res.json(users);
