@@ -65,10 +65,12 @@ function Orders({ userEmail }) {
   if (orders.length === 0) {
     return (
 
-      
+
       <div className="page-container">
-        
-          <Header />
+        <div className="fixed-header">
+        <Header />
+      </div>
+
         
   
         <div className="content-when-no-order"

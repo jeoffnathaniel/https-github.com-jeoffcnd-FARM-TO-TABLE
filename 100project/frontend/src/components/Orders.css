@@ -208,6 +208,13 @@ p {
   background-color: #6b6b6b;
 }
 
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  
+}
 
 .fixed-footer {
   position: fixed;
