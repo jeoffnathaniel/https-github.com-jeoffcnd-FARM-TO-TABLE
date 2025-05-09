@@ -98,7 +98,7 @@ const UserManagement = () => {
                                     ) : (
                                         users.map((user) => (
                                             <tr key={user._id}>
-                                                <td>{user.firstName} {user.lastName}</td>
+                                                <td>{user.firstName} {user.middleName} {user.lastName}</td>
                                                 <td>{user.email}</td>
                                                 <td>
                                                     <button 
