@@ -6,6 +6,15 @@ import { useNavigate } from "react-router-dom";
 
 const HeaderAdmin = () => {
     const navigate = useNavigate();
+
+    const handleLogout = () => {
+        localStorage.removeItem("userEmail");
+        localStorage.removeItem("userType");
+        navigate("/login");
+        window.location.reload(); //brute force reload
+    };
+
+
     return (
         <header>
             <div className="logo">
@@ -13,8 +22,8 @@ const HeaderAdmin = () => {
                 <div className="admin-title">
                     <h1>MERCHANT CENTER</h1>
                 </div>
-            </div>    
-            <button className="logout-btn" onClick={() => navigate('/login')}>Log out</button>
+            </div>
+            <button className="logout-btn" onClick={handleLogout} >Log out</button>
         </header>
     );
 };

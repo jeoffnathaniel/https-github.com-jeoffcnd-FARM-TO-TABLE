@@ -6,9 +6,20 @@ import './Header.css';
 import { FiSearch } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 
+
+
 const Header = () => {
     const [showCartDropdown, setShowCartDropdown] = React.useState(false);
     const navigate = useNavigate();
+
+
+    const handleLogout = () => {
+        localStorage.removeItem("userEmail");
+        localStorage.removeItem("userType");
+        navigate("/login");
+        window.location.reload();
+    };
+
     return (
         <header>
             <div className="logo">
@@ -45,7 +56,7 @@ const Header = () => {
                         </div>
                     )}
                 </div>
-                <button className="logout-btn" onClick={() => navigate('/login')}>Log out</button>
+                <button className="logout-btn" onClick={handleLogout} >Log out</button>
             </nav>
         </header>
     );
