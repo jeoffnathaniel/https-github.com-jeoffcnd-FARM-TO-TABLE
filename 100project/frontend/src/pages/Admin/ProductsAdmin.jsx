@@ -17,6 +17,7 @@ const ProductsAdmin = () => {
     const [editProduct, setEditProduct] = useState(null);
     const [editPrice, setEditPrice] = useState('');
     const [editStock, setEditStock] = useState('');
+    const [sortOrder, setSortOrder] = useState('asc');
 
     useEffect(() => {
         axios.get('http://localhost:3000/api/products')
@@ -48,7 +49,13 @@ const ProductsAdmin = () => {
         if (sortOption === 'productName') return a.productName.localeCompare(b.productName);
         if (sortOption === 'productPrice') return a.productPrice - b.productPrice;
         if (sortOption === 'productQuantity') return a.productQuantity - b.productQuantity;
-        return 0;
+        if (sortOption === 'productType') return a.productType - b.productType;
+
+        if (sortOrder === 'asc') {
+            return compare;
+        } else {
+            return -compare;
+        }
     });
 
     return (
@@ -66,6 +73,13 @@ const ProductsAdmin = () => {
                             <option value="productName">Sort by Name</option>
                             <option value="productPrice">Sort by Price</option>
                             <option value="productQuantity">Sort by Quantity</option>
+                        </select>
+                        <select className="sort-dropdown-admin"
+                            onChange={(e) => setSortOrder(e.target.value)}
+                            value={sortOrder}
+                        >
+                            <option value="asc">Ascending</option>
+                            <option value="desc">Descending</option>
                         </select>
                     </div>
                     <div className="products-container">
