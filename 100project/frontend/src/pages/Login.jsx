@@ -6,11 +6,12 @@ import Footer from "../components/Footer";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 // import { useLogin } from "../../hooks/useLogin"
 // import { useRegister } from "../../hooks/useRegister"
 
-const Login = () => {
+const Login = ({ setUserEmail }) => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -29,8 +30,22 @@ const Login = () => {
       });
 
       if (response.data.token) {
-        // Login successful
-        navigate('/'); // Redirect to welcome page
+        setUserEmail(email);
+        localStorage.setItem("userEmail", email);
+        localStorage.setItem("token", response.data.token);
+
+        // Decode the token to get userType
+        const decoded = jwtDecode(response.data.token);
+        localStorage.setItem("userType", decoded.userType);
+        console.log("Decoded token:", decoded.userType);
+
+        if (decoded.userType === "merchant") {
+          navigate('/admin/dashboard');
+          window.location.reload();
+        } else {
+          setUserEmail(email);
+          setTimeout(() => navigate('/'), 0);
+        }
       } else {
         setError(response.data.message || "Login failed");
       }

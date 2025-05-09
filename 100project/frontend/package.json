@@ -15,6 +15,7 @@
     "@mui/material": "^7.0.2",
     "@mui/x-data-grid": "^8.2.0",
     "axios": "^1.9.0",
+    "jwt-decode": "^4.0.0",
     "mongoose": "^8.14.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
