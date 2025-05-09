@@ -115,13 +115,13 @@ const loginUser = async (req, res) => {
 const getAllUsers = async (req, res) => {
     // get all users
 
-  const users = await User.find();
+    const users = await User.find({userType: { $ne: 'merchant' }});
   res.json(users);
 };
 
 // https://www.mongodb.com/docs/drivers/node/current/usage-examples/count/
 const getUserCount = async (req, res) => {
-    const userCount = await User.countDocuments();
+    const userCount = await User.countDocuments({ userType: { $ne: 'merchant' } });
     res.json({ userCount });
 }
 
