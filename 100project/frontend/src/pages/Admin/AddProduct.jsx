@@ -40,8 +40,8 @@ const AddProduct = () => {
 
     try {
       // Validate name length
-      if (productName.length < 1 || productName.length > 10) {
-        setError("Product name must be between 1 and 10 characters");
+      if (productName.length < 1 || productName.length > 15) {
+        setError("Product name must be between 1 and 15 characters");
         setLoading(false);
         return;
       }
@@ -135,7 +135,7 @@ const AddProduct = () => {
                       value={productName}
                       onChange={(e) => setProductName(e.target.value)}
                       required
-                      maxLength={20}
+                      maxLength={15}
                       className="form-input"
                     />
                   </div>
@@ -201,6 +201,7 @@ const AddProduct = () => {
                       <input
                         type="file"
                         id="productImage"
+                        required
                         accept="image/*"
                         onChange={handleFileChange}
                         className="file-input"
