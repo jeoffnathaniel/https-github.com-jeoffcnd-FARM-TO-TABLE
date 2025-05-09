@@ -14,6 +14,8 @@ const ProductCard = ({ productName, productPrice, productImage, productQuantity,
     category = "Poultry";
   }
 
+  // Determine product name style
+  const productNameStyle = productName.length > 10 ? { fontSize: '16px' } : {};
 
   return (
     <div className="product-card">
@@ -25,7 +27,7 @@ const ProductCard = ({ productName, productPrice, productImage, productQuantity,
 
       <div className="product-info">
         <div className="product-header">
-          <h3 className="product-name">{productName}</h3>
+          <h3 className="product-name" style={productNameStyle}>{productName}</h3>
           
           {/* if equal sa 1, crop. else equal sa poultry (for css) */}
           <span className={productType === 1 ? "product-category crop" : "product-category poultry"}>

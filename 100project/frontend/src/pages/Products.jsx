@@ -3,7 +3,6 @@ import Header from '../components/Header';
 import ProductCard from '../components/ProductCard';
 import Cart from '../components/Cart';
 import Footer from '../components/Footer';
-import Orders from '../components/Orders';
 import axios from 'axios';
 
 
@@ -52,6 +51,9 @@ function Products({ userEmail, setUserEmail }) {
     } else if (sortOption === 'productQuantity') {
       // if product quantity
       compare = a.productQuantity - b.productQuantity;
+    } else if (sortOption === 'productType') {
+      // if product type
+      compare = a.productType - b.productType;
     }
     
     // checker if ascending or descending, lagyan mo negative para bumaliktad
@@ -105,6 +107,7 @@ function Products({ userEmail, setUserEmail }) {
             <option value="productName">Sort by Name</option>
             <option value="productPrice">Sort by Price</option>
             <option value="productQuantity">Sort by Quantity</option>
+            <option value="productType">Sort by Type</option>
           </select>
 
           <select onChange={(e) => setSortOrder(e.target.value)} value={sortOrder} className="sort-dropdown">
@@ -130,8 +133,6 @@ function Products({ userEmail, setUserEmail }) {
       
         />
       </div>
-
-      {/* <Orders userEmail={userEmail} /> */}
       <Footer />
     </div>
   );
