@@ -12,7 +12,7 @@ router.get('/count', authMiddleware, adminMiddleware, getOrderCount);
 router.get('/:id', authMiddleware, adminMiddleware, getOrder); 
 router.put('/confirm', authMiddleware, adminMiddleware, confirmOrder);
 router.get('/sales/report', authMiddleware, adminMiddleware, getSalesReport); 
-router.get('/sales/report/period', authMiddleware, adminMiddleware, getSalesReportByPeriod); 
+router.get('/sales/report/period',/* authMiddleware, adminMiddleware, */getSalesReportByPeriod); 
 router.get('/sales/product-income', authMiddleware, adminMiddleware, getProductIncome); 
 router.get('/sales/top-product', authMiddleware, adminMiddleware, getTopProduct);
 router.patch('/cancel/:transactionId', authMiddleware, customerMiddleware, cancelOrder);

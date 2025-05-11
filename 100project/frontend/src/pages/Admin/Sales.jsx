@@ -15,12 +15,11 @@ const Sales = () => {
     const [sales, setSales] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [rows, setRows] = useState([]);
     const columns = [
-        ...(period !== 'All-time' ? [{ field: 'period', headerName: `${period}`, width: 240 }] : []),
-        { field: 'productName', headerName: 'Product Name', width: 200, rowSpanValueGetter: () => null, },
-        { field: 'quantity', headerName: 'Quantity Sold', width: 180, rowSpanValueGetter: () => null, },
-        { field: 'income', headerName: 'Income Generated', width: 180, rowSpanValueGetter: () => null, 
+        ...(period !== 'All-time' ? [{ field: 'period', headerName: `${period}`, width: 240, rowSpanValueGetter: (value, row) => row?.period, }] : []),
+        { field: 'productName', sortable: false, headerName: 'Product Name', width: 200, rowSpanValueGetter: () => null, },
+        { field: 'quantity', sortable: false, headerName: 'Quantity Sold', width: 180, rowSpanValueGetter: () => null, },
+        { field: 'income', sortable: false, headerName: 'Income Generated', width: 180, rowSpanValueGetter: () => null, 
             valueFormatter: (value) => {
             return `P${value}`;
           },},
@@ -39,7 +38,10 @@ const Sales = () => {
                 response = await axios.get('api/orders/sales/report');
             }
             console.log('Fetched sales:', response.data.items);
+
+
             setSales(response.data.items);
+
             setError(null);
             
         } catch (error) {
@@ -80,11 +82,6 @@ const Sales = () => {
     useEffect(() => {
         fetchSales(period); 
     }, [period]); 
-
-    useEffect(() => {
-        setRows(sales); 
-    }, [sales]);
-
 
     if (loading) {
         return <div>Loading...</div>;
@@ -128,11 +125,11 @@ const Sales = () => {
 
                             <Box className="sales-table" >
                                 <DataGrid 
-                                    rows={rows}
-                                    getRowId={(row) => `${row.period}-${row.productName}`}
+                                    rows={sales}
+                                    getRowId={(row) => `${row.period}-${row.productId}-${row.transactionId}`}
                                     columns={columns}
                                     getRowHeight={() => 'auto'}
-                                    rowSpanning={true}
+                                    rowSpanning
                                     sx={{
                                     [`& .${gridClasses.cell}`]: {
                                         py: 1,
