@@ -44,18 +44,19 @@ const ProductsAdmin = () => {
             });
     };
 
-    // Sort products based on sortOption
     const sortedProducts = [...products].sort((a, b) => {
-        if (sortOption === 'productName') return a.productName.localeCompare(b.productName);
-        if (sortOption === 'productPrice') return a.productPrice - b.productPrice;
-        if (sortOption === 'productQuantity') return a.productQuantity - b.productQuantity;
-        if (sortOption === 'productType') return a.productType - b.productType;
-
-        if (sortOrder === 'asc') {
-            return compare;
-        } else {
-            return -compare;
+        let compare;
+        if (sortOption === 'productName') {
+            compare = a.productName.localeCompare(b.productName);
+        } else if (sortOption === 'productPrice') {
+            compare = a.productPrice - b.productPrice;
+        } else if (sortOption === 'productQuantity') {
+            compare = a.productQuantity - b.productQuantity;
+        } else if (sortOption === 'productType') {
+            compare = a.productType.localeCompare(b.productType);
         }
+
+        return sortOrder === 'asc' ? compare : -compare;
     });
 
     return (
