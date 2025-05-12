@@ -4,11 +4,15 @@ import Footer from "../components/Footer";
 import FeaturedProduct from "../components/FeaturedProduct";
 import "../css/Welcome.css";
 import ReviewCard from "../components/ReviewCard";
+import { useNavigate } from "react-router-dom";
 
-const Welcome = () => (
-    <div>
-        <Header />
-        <div className="hero-section-bg">
+const Welcome = () => {
+    const navigate = useNavigate();
+
+    return (
+        <div>
+            <Header />
+            <div className="hero-section-bg">
             <div className="hero-content">
                 <h1 className="welcome-title">Welcome to Farm to Table</h1>
                 <p className="welcome-desc">Discover the best farm products directly from our fields</p>
@@ -16,10 +20,10 @@ const Welcome = () => (
             </div>
             <h2 className="products-title">NEW PRODUCTS</h2>
             <div className="featured-container">
-                <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
-                <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
-                <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
-                <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
+                <FeaturedProduct image="https://images.ctfassets.net/0dkgxhks0leg/RKiZ605RAV8kjDQnxFCWP/b03b8729817c90b29b88d536bfd37ac5/9-Unusual-Uses-For-Potatoes.jpg" name="Potatoes" price="70" />
+                <FeaturedProduct image="https://songfish.com.sg/wp-content/uploads/2021/10/Whole-Chicken.jpg" name="Whole chicken" price="180" />
+                <FeaturedProduct image="https://nutritionsource.hsph.harvard.edu/wp-content/uploads/2018/08/bananas-1354785_1920.jpg" name="Bananas" price="49.97" />
+                <FeaturedProduct image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgKlFdgdoXGv5yfvHNHWsynYJLBp9py3R-0A&s" name="Quail eggs" price="40" />
             </div>
         </div>
         <div className="customer-reviews-section">
@@ -31,7 +35,8 @@ const Welcome = () => (
             </div>
         </div>
         <Footer />
-    </div>
-);
+        </div>
+    );
+};
 
 export default Welcome;

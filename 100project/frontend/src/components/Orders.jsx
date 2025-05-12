@@ -115,7 +115,11 @@ function Orders({ userEmail }) {
   
             {order.items.map((item, i) => (
               <div className="order-card" key={i}>
-                <img src={item.productImage} alt={item.productName} className="order-img" />
+                <img 
+                  src={item.productDetails ? item.productDetails.productImage : item.productImage} 
+                  alt={item.productName} 
+                  className="order-img" 
+                />
                 <div className="order-info">
                   <p className="order-name">{item.productName}</p>
                   <p className="order-qty">QTY: {item.quantity}</p>

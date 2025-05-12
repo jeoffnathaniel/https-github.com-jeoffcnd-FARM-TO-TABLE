@@ -11,7 +11,7 @@ const FeaturedProduct = ({ image, name, price }) => (
       />
     </div>
     <div className="featured-name">{name}</div>
-    <div className="featured-price">${price}</div>
+    <div className="featured-price">₱{price}</div>
   </div>
 );
 

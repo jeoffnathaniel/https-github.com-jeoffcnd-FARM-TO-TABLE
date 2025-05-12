@@ -39,7 +39,7 @@ const ProductCard = ({ productName, productPrice, productImage, productQuantity,
         <p className="product-stock">STOCK: {productQuantity}</p>
 
         <div className="product-footer">
-          <p className="product-price">${productPrice}</p>
+          <p className="product-price">₱{productPrice}</p>
           <button
             className="product-button"
             onClick={() => addToCart({ productName, productPrice })}
