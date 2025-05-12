@@ -57,11 +57,12 @@ const OrdersAdmin = () => {
                 setLoading(true);
                 const response = await axios.get('api/orders');
                 console.log('Fetched orders:', response.data);
-                setOrders(response.data);
+                setOrders(Array.isArray(response.data) ? response.data : []);
                 setError(null);
                 
             } catch (error) {
                 setError('Failed to fetch orders');
+                setOrders([]);
             } finally {
                 setLoading(false);
             }
@@ -70,6 +71,11 @@ const OrdersAdmin = () => {
     }, []); 
 
     useEffect(() => {
+        if (!Array.isArray(orders)) {
+            setRows([]);
+            return;
+        }
+
         const formattedRows = orders.map(order => ({
             ...order,  
             id: order.transactionId, 
@@ -231,17 +237,22 @@ const OrdersAdmin = () => {
                             </p>
                         </div>
                         <Box sx={{ overflow: "auto" }}>
-
-                            <Box className="admin-orders-table" >
-                                <DataGrid rows={rows}
-                                    columns={columns}
-                                    getRowHeight={() => 'auto'}
-                                    sx={{
-                                    [`& .${gridClasses.cell}`]: {
-                                        py: 1,
-                                    },
-                                    }} />
-                            </Box>
+                            {rows.length === 0 ? (
+                                <div className="no-orders-message">
+                                    No orders available
+                                </div>
+                            ) : (
+                                <Box className="admin-orders-table" >
+                                    <DataGrid rows={rows}
+                                        columns={columns}
+                                        getRowHeight={() => 'auto'}
+                                        sx={{
+                                        [`& .${gridClasses.cell}`]: {
+                                            py: 1,
+                                        },
+                                        }} />
+                                </Box>
+                            )}
                         </Box>
                     </div>
                 </div>
