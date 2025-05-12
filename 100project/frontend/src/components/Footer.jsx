@@ -12,9 +12,9 @@ const Footer = () => {
                 <div className="contact-info-block">
                     <span className="contact-title">CONTACTS</span>
                     <span className="contact-info">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit<br />
+                        FB: Farm to Table | IG: @farmtotable<br />
                         (049) 536 2302 | 63-49-536-2302<br />
-                        Loremlipsum@up.edu.ph
+                        farmtotable@gmail.com
                     </span>
                 </div>
             </div>
