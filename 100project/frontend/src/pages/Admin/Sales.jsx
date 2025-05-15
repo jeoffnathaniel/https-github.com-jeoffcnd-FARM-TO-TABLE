@@ -19,10 +19,14 @@ const Sales = () => {
         ...(period !== 'All-time' ? [{ field: 'period', headerName: `${period}`, width: 240, rowSpanValueGetter: (value, row) => row?.period, }] : []),
         { field: 'productName', sortable: false, headerName: 'Product Name', width: 200, rowSpanValueGetter: () => null, },
         { field: 'quantity', sortable: false, headerName: 'Quantity Sold', width: 180, rowSpanValueGetter: () => null, },
-        { field: 'income', sortable: false, headerName: 'Income Generated', width: 180, rowSpanValueGetter: () => null, 
+        { field: 'income', sortable: false, headerName: 'Product Income', width: 180, rowSpanValueGetter: () => null, 
             valueFormatter: (value) => {
             return `P${value}`;
           },},
+        { field: 'periodTotal', sortable: false, headerName: 'Period Income', width: 180, rowSpanValueGetter: (value, row) => row?.periodTotal,             
+            valueFormatter: (value) => {
+            return `P${value}`;
+          },}
 
       ];
     const fetchSales = async (period) => {
