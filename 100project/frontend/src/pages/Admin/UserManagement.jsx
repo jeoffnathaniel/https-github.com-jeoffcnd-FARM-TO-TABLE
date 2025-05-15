@@ -12,6 +12,10 @@ const UserManagement = () => {
     const [userCount, setUserCount] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [confirmDeleteEmail, setConfirmDeleteEmail] = useState(null);
+    const [errorModalMessage, setErrorModalMessage] = useState(null);
+
+
     
     useEffect(() => {
         const fetchUsers = async () => {
@@ -43,18 +47,54 @@ const UserManagement = () => {
         fetchUserCount();
     }, []); 
 
-    const handleDelete = async (email) => {
-        try {
-            await axios.delete(`/users/deleteUser`, { data: { email } });
+    // const handleDelete = async (email) => {
+    //     try {
+    //         // await axios.delete(`/users/deleteUser`, { data: { email } });
+    //         await axios.post('/api/users/deleteUser', { email });
+
            
-            // refresh the user list after deletion
-            const response = await axios.get('api/users/getAllUsers');
-            setUsers(response.data);
-        } catch (error) {
-            console.error('Error deleting user:', error);
-            setError('Failed to delete user');
-        }
+    //         // refresh the user list after deletion
+    //         const response = await axios.get('api/users/getAllUsers');
+    //         setUsers(response.data);
+    //     } catch (error) {
+    //         console.error('Error deleting user:', error);
+    //         setError('Failed to delete user');
+    //     }
+    // };
+
+    const closeErrorModal = () => {
+        setErrorModalMessage(null);
     };
+
+
+   const confirmDelete = async () => {
+    try {
+        const response = await axios.post('/api/users/deleteUser', { email: confirmDeleteEmail });
+
+        if (response.data.deleted) {
+            
+            const usersResponse = await axios.get('api/users/getAllUsers');
+            setUsers(usersResponse.data);
+            setError(null);
+            
+        } else {
+            
+            setErrorModalMessage(response.data.message || 'Failed to delete user');
+        }
+
+    } catch (error) {
+        const message = error.response?.data?.message || 'Failed to delete user';
+        setErrorModalMessage(message);
+    } finally {
+        setConfirmDeleteEmail(null);
+    }
+    };
+
+
+    const cancelDelete = () => {
+        setConfirmDeleteEmail(null);
+    };
+
 
     if (loading) {
         return <div>Loading...</div>;
@@ -81,6 +121,14 @@ const UserManagement = () => {
                                 TOTAL USERS <br/> {userCount}
                             </p>
                         </div>
+
+
+                        {error && (
+                            <div className="error-message" style={{ color: 'red', marginBottom: '1rem' }}>
+                            {error}
+                            </div>
+                        )}
+
                         <div className="user-list">
                             <table>
                                 <thead>
@@ -103,7 +151,7 @@ const UserManagement = () => {
                                                 <td>
                                                     <button 
                                                         className="action-button" 
-                                                        onClick={() => handleDelete(user.email)}
+                                                        onClick={() => setConfirmDeleteEmail(user.email)}
                                                         >
                                                         Delete
                                                     </button>
@@ -118,6 +166,46 @@ const UserManagement = () => {
                 </div>
             </div>
             <Footer />
+
+
+            {confirmDeleteEmail && (
+                <div className="confirm-delete-overlay">
+                    <div className="confirm-delete-modal">
+                        <h3>Confirm Delete</h3>
+                        <p>Are you sure you want to delete this user?</p>
+                        <div className="confirm-delete-buttons">
+                            <button
+                                onClick={cancelDelete}
+                                className="confirm-delete-cancel"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={confirmDelete}
+                                className="confirm-delete-confirm"
+                            >
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+
+            {errorModalMessage && (
+                <div className="error-modal-overlay">
+                    <div className="error-modal">
+                        <h3>Error</h3>
+                        <p>{errorModalMessage}</p>
+                        <button onClick={closeErrorModal} className="error-modal-close-button">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            )}
+
+
+            
         </div>
     );
 }

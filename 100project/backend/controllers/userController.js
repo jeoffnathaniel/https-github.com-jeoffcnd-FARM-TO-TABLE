@@ -1,6 +1,8 @@
 import User from '../models/User.js';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import Order from '../models/Order.js';
+
 
 
 
@@ -68,21 +70,31 @@ const getUser = async (req, res) => {
 };
 
 const removeUser = async (req, res) => {
+  const { email } = req.body;
 
-    // delete by email since unique naman siya
-    const { email } = req.body;
-    const deleted = await User.deleteOne({ email }); 
+  try {
+    const pendingOrders = await Order.find({ email, orderStatus: 0 });
 
-    
-    if (deleted.deletedCount != 0) { 
-        res.json({ deleted: true });
-        // deleted
+    if (pendingOrders.length > 0) {
+      return res.status(400).json({
+        deleted: false,
+        message: 'Cannot delete user with pending orders',
+      });
     }
-    else {
-        // not deleted
-        res.json({ deleted: false, message: "User not found" });
+
+    const deleted = await User.deleteOne({ email });
+
+    if (deleted.deletedCount !== 0) {
+      return res.json({ deleted: true });
+    } else {
+      return res.status(404).json({ deleted: false, message: 'User not found' });
     }
+  } catch (error) {
+    console.error('Error deleting user:', error);
+    return res.status(500).json({ deleted: false, message: 'Server error' });
+  }
 };
+
 
 
 // https://dvmhn07.medium.com/jwt-authentication-in-node-js-a-practical-guide-c8ab1b432a49
