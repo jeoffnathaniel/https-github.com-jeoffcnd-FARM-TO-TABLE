@@ -10,6 +10,21 @@ import '../../css/UserManagement.css';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+
+
+const ConfirmDialog = ({ message, onConfirm, onCancel }) => (
+  <div className="confirm-dialog-overlay">
+    <div className="confirm-dialog">
+      <p>{message}</p>
+      <div className="confirm-dialog-buttons">
+        <button className="confirm-btn" onClick={onConfirm}>Yes</button>
+        <button className="cancel-btn" onClick={onCancel}>No</button>
+      </div>
+    </div>
+  </div>
+);
+
+
 const ProductsAdmin = () => {
     const [products, setProducts] = useState([]);
     const [sortOption, setSortOption] = useState('productName');
@@ -18,13 +33,19 @@ const ProductsAdmin = () => {
     const [editPrice, setEditPrice] = useState('');
     const [editStock, setEditStock] = useState('');
     const [sortOrder, setSortOrder] = useState('asc');
+    const [confirmDeleteId, setConfirmDeleteId] = useState(null);
 
+
+
+    
     useEffect(() => {
         axios.get('http://localhost:3000/api/products')
             .then(res => setProducts(res.data))
             .catch(err => console.error(err));
     }, []);
 
+
+    
     const handleEdit = (product) => {
         setEditProduct(product);
         setEditPrice(product.productPrice);
@@ -32,15 +53,22 @@ const ProductsAdmin = () => {
         setModalOpen(true);
     };
 
-    const handleDelete = (productId) => {
-        axios.delete(`http://localhost:3000/api/products/${productId}`)
-            .then(res => {
-                setProducts(products.filter(product => product.productId !== productId));
-                toast.success('Product deleted successfully');
+    const requestDelete = (productId) => {
+        setConfirmDeleteId(productId); // store the id to confirm
+    };
+
+    
+
+     const confirmDelete = () => {
+        axios.delete(`http://localhost:3000/api/products/${confirmDeleteId}`)
+            .then(() => {
+            setProducts(products.filter(p => p.productId !== confirmDeleteId));
+                setConfirmDeleteId(null);
+                console.log("Deleted scuccessfully");
             })
-            .catch(err => {
-                console.error(err);
-                toast.error('Failed to delete product');
+            .catch(() => {
+                setConfirmDeleteId(null);
+                console.log("Error on deleting the product");
             });
     };
 
@@ -87,12 +115,39 @@ const ProductsAdmin = () => {
                         <ProductTable
                             products={sortedProducts}
                             onEdit={handleEdit}
-                            onDelete={handleDelete}
+                            // onDelete={handleDelete}
+                            onDelete={requestDelete} // for popup confirming if delete ba talaga or no
                         />
                     </div>
                 </div>
             </div>
             <Footer />
+
+           {confirmDeleteId !== null && (
+                <div className="confirm-delete-overlay">
+                    <div className="confirm-delete-modal">
+                    <h3>Confirm Delete</h3>
+                    <p>Are you sure you want to delete this product?</p>
+                    <div className="confirm-delete-buttons">
+                        <button
+                        onClick={cancelDelete}
+                        className="confirm-delete-cancel"
+                        >
+                        Cancel
+                        </button>
+                        <button
+                        onClick={confirmDelete}
+                        className="confirm-delete-confirm"
+                        >
+                        Delete
+                        </button>
+                    </div>
+                    </div>
+                </div>
+                )}
+
+            
+
             {modalOpen && (
                 <div className="modal-overlay">
                     <div className="modal-content">

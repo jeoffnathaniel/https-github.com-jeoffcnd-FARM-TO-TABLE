@@ -127,7 +127,7 @@ p {
 }
 
 
-/* wala pa as of the moment */
+
 .view-orders-btn {
   
   margin-top: 1rem;
@@ -142,7 +142,7 @@ p {
   background-color: #005fa3;
 }
 
-/* hindi pa masyado maayos */
+
 .filter-sort-container {
   display: flex;
   justify-content: space-between;
@@ -171,17 +171,31 @@ p {
 }
 
 .sort-select select {
-  padding: 10px;
+  padding: 10px 20px;
   font-size: 14px;
   border-radius: 8px;
-  border: 1px solid #ccc;
+  border: none;
+  background-color: #7EDDEC;
+  color: white;
   cursor: pointer;
+  margin-right: 1rem; 
+  min-width: 120px; 
+  height: 40px;
+}
+
+
+.sort-select select:hover {
+  background-color: #45a049;
 }
 
 .sort-select select:focus {
   outline: none;
-  border-color: #4CAF50;
+  background-color: #45a049;
+  color: white;
+  border: none;
+  margin-right: 1rem;
 }
+
 
 .product-list {
   display: flex;
@@ -223,3 +237,4 @@ p {
   width: 100%;
   
 }
+

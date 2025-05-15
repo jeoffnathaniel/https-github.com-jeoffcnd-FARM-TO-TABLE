@@ -12,29 +12,45 @@ const Welcome = () => {
     return (
         <div>
             <Header />
+
+            {/* Hero Section */}
             <div className="hero-section-bg">
-            <div className="hero-content">
-                <h1 className="welcome-title">Welcome to Farm to Table</h1>
-                <p className="welcome-desc">Discover the best farm products directly from our fields</p>
-                <button className="welcome-button" onClick={() => navigate('/products')}>Shop Now</button>
+                <div className="hero-content">
+                    <h1 className="welcome-title">Welcome to Farm to Table</h1>
+                    <p className="welcome-desc">Discover the best farm products directly from our fields</p>
+                    <button className="welcome-button" onClick={() => navigate('/products')}>Shop Now</button>
+                </div>
+
+                {/* New Products Section - 1 */}
+                <h2 className="products-title">NEW PRODUCTS</h2>
+                <div className="featured-container">
+                    <FeaturedProduct image="https://images.ctfassets.net/0dkgxhks0leg/RKiZ605RAV8kjDQnxFCWP/b03b8729817c90b29b88d536bfd37ac5/9-Unusual-Uses-For-Potatoes.jpg" name="Potatoes" price="70" />
+                    <FeaturedProduct image="https://songfish.com.sg/wp-content/uploads/2021/10/Whole-Chicken.jpg" name="Whole chicken" price="180" />
+                    <FeaturedProduct image="https://nutritionsource.hsph.harvard.edu/wp-content/uploads/2018/08/bananas-1354785_1920.jpg" name="Bananas" price="49.97" />
+                    <FeaturedProduct image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgKlFdgdoXGv5yfvHNHWsynYJLBp9py3R-0A&s" name="Quail eggs" price="40" />
+                </div>
+
+                {/* New Products Section - 2 */}
+                <h2 className="products-title">MORE PRODUCTS</h2>
+                <div className="featured-container">
+                    <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
+                    <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
+                    <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
+                    <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
+                </div>
             </div>
-            <h2 className="products-title">NEW PRODUCTS</h2>
-            <div className="featured-container">
-                <FeaturedProduct image="https://images.ctfassets.net/0dkgxhks0leg/RKiZ605RAV8kjDQnxFCWP/b03b8729817c90b29b88d536bfd37ac5/9-Unusual-Uses-For-Potatoes.jpg" name="Potatoes" price="70" />
-                <FeaturedProduct image="https://songfish.com.sg/wp-content/uploads/2021/10/Whole-Chicken.jpg" name="Whole chicken" price="180" />
-                <FeaturedProduct image="https://nutritionsource.hsph.harvard.edu/wp-content/uploads/2018/08/bananas-1354785_1920.jpg" name="Bananas" price="49.97" />
-                <FeaturedProduct image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgKlFdgdoXGv5yfvHNHWsynYJLBp9py3R-0A&s" name="Quail eggs" price="40" />
+
+            {/* Customer Reviews */}
+            <div className="customer-reviews-section">
+                <h2 className="customer-reviews-title">CUSTOMER REVIEWS</h2>
+                <div className="reviews-row">
+                    <ReviewCard name="Mary Doe" review="Great Products, Great Service! 🥬" rating={5} avatar="https://untitledui.com/images/avatars/transparent/rene-wells" />
+                    <ReviewCard name="Jacob Smith" review="Fresh and Delicious products! 😊" rating={5} avatar="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8YXZhdGFyfGVufDB8fDB8fHww" />
+                    <ReviewCard name="Jane Parker" review="Healthy options and organic 🥦" rating={5} avatar="https://lumiere-a.akamaihd.net/v1/images/joy_nguyen_1920x1080_c4af64e8.jpeg?region=401,0,1081,1081&width=480" />
+                </div>
             </div>
-        </div>
-        <div className="customer-reviews-section">
-            <h2 className="customer-reviews-title">CUSTOMER REVIEWS</h2>
-            <div className="reviews-row">
-                <ReviewCard name="Mary Doe" review="Great Products, Great Service! 🥬" rating={5} avatar="https://untitledui.com/images/avatars/transparent/rene-wells" />
-                <ReviewCard name="Jacob Smith" review="Fresh and Delicious products! 😊" rating={5} avatar="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8YXZhdGFyfGVufDB8fDB8fHww" />
-            <ReviewCard name="Jane Parker" review="Healthy options and organic 🥦" rating={5} avatar="https://lumiere-a.akamaihd.net/v1/images/joy_nguyen_1920x1080_c4af64e8.jpeg?region=401,0,1081,1081&width=480" />
-            </div>
-        </div>
-        <Footer />
+
+            <Footer />
         </div>
     );
 };
