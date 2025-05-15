@@ -53,8 +53,15 @@ const ProductsAdmin = () => {
         setModalOpen(true);
     };
 
+    
+
     const requestDelete = (productId) => {
         setConfirmDeleteId(productId); // store the id to confirm
+    };
+
+
+    const cancelDelete = () => {
+        setConfirmDeleteId(null);
     };
 
     
