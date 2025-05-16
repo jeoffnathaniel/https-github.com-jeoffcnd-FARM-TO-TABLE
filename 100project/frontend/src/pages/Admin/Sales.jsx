@@ -3,7 +3,8 @@ import axios from 'axios';
 import '../../css/Sales.css';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
-import userIcon from '../../assets/Users.png';
+import bestSellerIcon from '../../assets/best-seller.png';
+import salesIcon from '../../assets/sales.png';
 import SideNav from '../../components/SideNav';
 import { DataGrid, gridClasses } from '@mui/x-data-grid';
 import { Box } from '@mui/material';
@@ -16,17 +17,18 @@ const Sales = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const columns = [
-        ...(period !== 'All-time' ? [{ field: 'period', headerName: `${period}`, width: 240, rowSpanValueGetter: (value, row) => row?.period, }] : []),
+        ...(period !== 'All-time' ? [{ field: 'period', headerName: `${period}`, sortable: false, width: 240, rowSpanValueGetter: (value, row) => row?.period, }] : []),
         { field: 'productName', sortable: false, headerName: 'Product Name', width: 200, rowSpanValueGetter: () => null, },
         { field: 'quantity', sortable: false, headerName: 'Quantity Sold', width: 180, rowSpanValueGetter: () => null, },
         { field: 'income', sortable: false, headerName: 'Product Income', width: 180, rowSpanValueGetter: () => null, 
             valueFormatter: (value) => {
             return `P${value}`;
           },},
-        { field: 'periodTotal', sortable: false, headerName: 'Period Income', width: 180, rowSpanValueGetter: (value, row) => row?.periodTotal,             
+        ...(period !== 'All-time' ? [{ field: 'periodTotal', sortable: false, headerName: 'Period Income', width: 180, rowSpanValueGetter: (value, row) => row?.periodTotal,             
             valueFormatter: (value) => {
             return `P${value}`;
-          },}
+          },}] : []),
+        
 
       ];
     const fetchSales = async (period) => {
@@ -117,11 +119,11 @@ const Sales = () => {
                         </div>
                         <div className="top-total">
                             <p> 
-                                <img src={userIcon} className="user-icon" alt="user" />
+                                <img src={salesIcon} className="user-icon" alt="user" />
                                 TOTAL SALES <br/> P{totalSales}
                             </p>
                             <p> 
-                                <img src={userIcon} className="user-icon" alt="user" />
+                                <img src={bestSellerIcon} className="user-icon" alt="user" />
                                 BEST-SELLING PRODUCT <br/> {topProduct}
                             </p>
                         </div>
