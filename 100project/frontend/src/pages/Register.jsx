@@ -16,12 +16,18 @@ const Register = ({ setUserEmail }) => {
   const [lastname, setLastname] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
     setIsLoading(true);
+
     setError(null);
 
     try {
@@ -37,7 +43,7 @@ const Register = ({ setUserEmail }) => {
       if (response.data.inserted) {
         // Registration successful
         // Redirect to welcome page
-        
+
         try {
           const response = await axios.post('api/auth/login', {
             email: email,
@@ -85,8 +91,8 @@ const Register = ({ setUserEmail }) => {
           <h2>REGISTER</h2>
           {error && <div className="error-message">{error}</div>}
           <form onSubmit={handleSubmit}>
-            <div className="register-name-group">
-              <div className="register-name-field">
+            <div className="row-group">
+              <div className="row-field">
                 <label htmlFor="firstname">First Name</label>
                 <input 
                   type="text" 
@@ -97,7 +103,7 @@ const Register = ({ setUserEmail }) => {
                   required
                 />
               </div>
-              <div className="register-name-field">
+              <div className="row-field">
                 <label htmlFor="middlename">Middle Name</label>
                 <input 
                   type="text" 
@@ -107,7 +113,7 @@ const Register = ({ setUserEmail }) => {
                   value={middlename}
                 />
               </div>
-              <div className="register-name-field">
+              <div className="row-field">
                 <label htmlFor="lastname">Last Name</label>
                 <input 
                   type="text" 
@@ -129,17 +135,36 @@ const Register = ({ setUserEmail }) => {
               value={email}
               required
             />
+            <div className="row-group">
+              <div className="row-field">
+                <label htmlFor="password">Password</label>
+                <input 
+                  type="password" 
+                  id="password" 
+                  name="password" 
+                  onChange={(e) => setPassword(e.target.value)}
+                  value={password}
+                  required
+                  minLength="6"
+                />
 
-            <label htmlFor="password">Password</label>
-            <input 
-              type="password" 
-              id="password" 
-              name="password" 
-              onChange={(e) => setPassword(e.target.value)}
-              value={password}
-              required
-              minLength="6"
-            />
+              </div>
+              <div className="row-field">
+              <label htmlFor="confirm-password">Confirm Password</label>
+              <input 
+                type="password" 
+                id="confirm-password" 
+                name="confirm-password" 
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                value={confirmPassword}
+                required
+                minLength="6"
+              />
+
+              </div>
+
+
+            </div>
 
             <button 
               type="submit" 

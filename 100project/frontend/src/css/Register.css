@@ -31,19 +31,19 @@
     margin-top: 0px;
 }
 
-.register-name-group {
+.row-group {
     display: flex;
     gap: 38px;
 }
 
-.register-name-field {
+.row-field {
     display: flex;
     flex-direction: column;
     flex: 1;
     font-size: small;
 }
 
-.register-name-field label {
+.row-field label {
     color: #5a7d2b;
     font-weight: 600;
     font-size: 1.0rem;
@@ -51,7 +51,7 @@
     margin-left: 2px;
 }
 
-.register-name-field input {
+.row-field input {
     width: 100%;
     padding: 10px 14px;
     border-radius: 18px;
