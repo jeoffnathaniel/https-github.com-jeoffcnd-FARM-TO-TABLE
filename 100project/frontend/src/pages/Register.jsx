@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
 // import { useLogin } from "../../hooks/useLogin"
 // import { useRegister } from "../../hooks/useRegister"
 
-const Register = () => {
+const Register = ({ setUserEmail }) => {
   const navigate = useNavigate();
   const [firstname, setFirstname] = useState("");
   const [middlename, setMiddlename] = useState(""); //optional
@@ -36,7 +36,36 @@ const Register = () => {
 
       if (response.data.inserted) {
         // Registration successful
-        navigate('/'); // Redirect to welcome page
+        // Redirect to welcome page
+        
+        try {
+          const response = await axios.post('api/auth/login', {
+            email: email,
+            password: password
+          });
+
+          if (response.data.token) {
+            setUserEmail(email);
+            localStorage.setItem("userEmail", email);
+            localStorage.setItem("token", response.data.token);
+
+            // Decode the token to get userType
+            const decoded = jwtDecode(response.data.token);
+            localStorage.setItem("userType", decoded.userType);
+            console.log("Decoded token:", decoded.userType);
+
+            setUserEmail(email);
+            setTimeout(() => navigate('/'), 0);
+            
+          } else {
+            setError(response.data.message || "Login failed");
+          }
+        } catch (err) {
+          setError(err.response?.data?.message || "Login failed. Please try again.");
+        } finally {
+          setIsLoading(false);
+        }
+
       } else {
         setError(response.data.message || "Registration failed");
       }

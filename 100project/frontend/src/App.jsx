@@ -43,7 +43,7 @@ function App() {
           } />
           <Route path="/register" element={
             <PublicRoute userEmail={userEmail}>
-              <Register />
+              <Register setUserEmail={setUserEmail}/>
             </PublicRoute>
           } />
           <Route path="/login" element={
