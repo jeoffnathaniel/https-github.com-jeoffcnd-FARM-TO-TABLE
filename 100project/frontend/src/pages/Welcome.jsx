@@ -31,13 +31,13 @@ const Welcome = () => {
                 </div>
 
                 {/* New Products Section - 2 */}
-                <h2 className="products-title">MORE PRODUCTS</h2>
+                {/* <h2 className="products-title">MORE PRODUCTS</h2>
                 <div className="featured-container">
                     <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
                     <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
                     <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
                     <FeaturedProduct image="https://foodallergycanada.ca/wp-content/uploads/milk-dairy-products.jpg" name="Milk Bundle" price="10" />
-                </div>
+                </div> */}
             </div>
 
             {/* Customer Reviews */}

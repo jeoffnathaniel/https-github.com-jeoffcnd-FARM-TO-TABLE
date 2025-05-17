@@ -100,24 +100,19 @@ function Products({ userEmail, setUserEmail }) {
           <button onClick={() => setFilterType('all')} className="filter-btn">All Products</button>
           <button onClick={() => setFilterType('crop')} className="filter-btn">Crop</button>
           <button onClick={() => setFilterType('poultry')} className="filter-btn">Poultry</button>
-
-          <div className="sort-select">
+        </div>
+        <div className="sort-select">
           <select onChange={(e) => setSortOption(e.target.value)} value={sortOption} className="sort-dropdown">
             <option value="productName">Sort by Name</option>
             <option value="productPrice">Sort by Price</option>
             <option value="productQuantity">Sort by Quantity</option>
             <option value="productType">Sort by Type</option>
           </select>
-
           <select onChange={(e) => setSortOrder(e.target.value)} value={sortOrder} className="sort-dropdown">
             <option value="asc">Ascending</option>
             <option value="desc">Descending</option>
           </select>
-          </div>
-          
         </div>
-
-        
       </div>
 
       <div className="main-content">
