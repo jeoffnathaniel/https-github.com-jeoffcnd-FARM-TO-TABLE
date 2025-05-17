@@ -33,7 +33,7 @@ const OrdersAdmin = () => {
         </div>
       )},
       { field: 'totalAmount', headerName: 'Total Amount', width: 180, valueFormatter: (value) => {
-        return `P${value}`;
+        return `P${value.toFixed(2)}`;
       } },
       { field: 'orderStatus', headerName: 'Status', width: 150 },
       {
