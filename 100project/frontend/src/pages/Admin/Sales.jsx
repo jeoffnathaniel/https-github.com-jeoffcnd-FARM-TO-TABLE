@@ -22,11 +22,11 @@ const Sales = () => {
         { field: 'quantity', sortable: false, headerName: 'Quantity Sold', width: 180, rowSpanValueGetter: () => null, },
         { field: 'income', sortable: false, headerName: 'Product Income', width: 180, rowSpanValueGetter: () => null, 
             valueFormatter: (value) => {
-            return `P${value.toFixed(2)}`;
+            return `P${parseFloat(value).toFixed(2)}`;
           },},
         ...(period !== 'All-time' ? [{ field: 'periodTotal', sortable: false, headerName: 'Period Income', width: 180, rowSpanValueGetter: (value, row) => row?.periodTotal,             
             valueFormatter: (value) => {
-            return `P${value.toFixed(2)}`;
+            return `P${parseFloat(value).toFixed(2)}`;
           },}] : []),
         
 
