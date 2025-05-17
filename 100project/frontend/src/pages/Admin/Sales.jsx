@@ -9,6 +9,21 @@ import SideNav from '../../components/SideNav';
 import { DataGrid, gridClasses } from '@mui/x-data-grid';
 import { Box } from '@mui/material';
 
+const periodComparator = (a, b) => {
+        var dateA;
+        var dateB;
+        
+        if (a.includes(" - ")){
+            dateA = new Date(a.split(" - ")[0]); 
+            dateB = new Date(b.split(" - ")[0]);
+
+        } else {
+            dateA = new Date(a); 
+            dateB = new Date(b);
+        }
+    return dateA - dateB;
+    };
+
 const Sales = () => {
     const [period, setSelectedPeriod] = useState('All-time');
     const [totalSales, setTotalSales] = useState(0);
@@ -17,19 +32,18 @@ const Sales = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const columns = [
-        ...(period !== 'All-time' ? [{ field: 'period', headerName: `${period}`, sortable: false, width: 240, rowSpanValueGetter: (value, row) => row?.period, }] : []),
+        ...(period !== 'All-time' ? [{ field: 'period', headerName: `${period}`, sortComparator: periodComparator, width: 240, rowSpanValueGetter: (value, row) => row?.period, }] : []),
         { field: 'productName', sortable: false, headerName: 'Product Name', width: 200, rowSpanValueGetter: () => null, },
         { field: 'quantity', sortable: false, headerName: 'Quantity Sold', width: 180, rowSpanValueGetter: () => null, },
         { field: 'income', sortable: false, headerName: 'Product Income', width: 180, rowSpanValueGetter: () => null, 
             valueFormatter: (value) => {
             return `P${parseFloat(value).toFixed(2)}`;
           },},
-        ...(period !== 'All-time' ? [{ field: 'periodTotal', sortable: false, headerName: 'Period Income', width: 180, rowSpanValueGetter: (value, row) => row?.periodTotal,             
+        ...(period !== 'All-time' ? [{ field: 'periodTotal',  headerName: 'Period Income', width: 180, rowSpanValueGetter: (value, row) => row?.periodTotal,             
             valueFormatter: (value) => {
             return `P${parseFloat(value).toFixed(2)}`;
           },}] : []),
         
-
       ];
     const fetchSales = async (period) => {
         try {
@@ -136,6 +150,7 @@ const Sales = () => {
                                     columns={columns}
                                     getRowHeight={() => 'auto'}
                                     rowSpanning
+                                    sortingOrder={['desc', 'asc']}
                                     sx={{
                                     [`& .${gridClasses.cell}`]: {
                                         py: 1,
