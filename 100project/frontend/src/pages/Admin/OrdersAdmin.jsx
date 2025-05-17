@@ -3,10 +3,10 @@ import axios from 'axios';
 import '../../css/OrdersAdmin.css';
 import HeaderAdmin from '../../components/HeaderAdmin';
 import Footer from '../../components/Footer';
-import orderIcon from '../../assets/orders-icon.png';
-import pendingIcon from '../../assets/pending-icon.png';
-import completedIcon from '../../assets/check-icon.png';
-import canceledIcon from '../../assets/cancel-icon.png';
+import totalOrdersIcon from '../../assets/total-orders.png';
+import completedIcon from '../../assets/completed.png';
+import canceledIcon from '../../assets/cancelled.png';
+import pendingIcon from '../../assets/pending.png';
 import SideNav from '../../components/SideNav';
 import { DataGrid, gridClasses } from '@mui/x-data-grid';
 import { Box } from '@mui/material';
@@ -33,7 +33,7 @@ const OrdersAdmin = () => {
         </div>
       )},
       { field: 'totalAmount', headerName: 'Total Amount', width: 180, valueFormatter: (value) => {
-        return `P${value}`;
+        return `P${parseFloat(value).toFixed(2)}`;
       } },
       { field: 'orderStatus', headerName: 'Status', width: 150 },
       {
@@ -223,7 +223,7 @@ const OrdersAdmin = () => {
                         </div>
                         <div className="count">
                             <p> 
-                                <img src={orderIcon} className="user-icon" alt="user" />
+                                <img src={totalOrdersIcon} className="user-icon" alt="user" />
                                 TOTAL: {totalCount}
                             </p>
                             <p> 

@@ -153,15 +153,12 @@ const getSalesReportByPeriod = async (req, res) => {
         }
     }
 
-    const sortedItems = reducedItems.sort((a, b) => {
-        return b.period.localeCompare(a.period); 
-    });
-
-    sortedItems.forEach( item => {
+    reducedItems.forEach( item => {
         item.periodTotal = totalByPeriod[item.period];
     })
 
-    res.json({totalSalesByPeriod: totalByPeriod, items: sortedItems, grouped})
+    
+    res.json({totalSalesByPeriod: totalByPeriod, items: reducedItems, grouped})
     
 }
 
