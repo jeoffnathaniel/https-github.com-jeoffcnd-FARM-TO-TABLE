@@ -3,7 +3,10 @@ import axios from 'axios';
 import '../../css/OrdersAdmin.css';
 import HeaderAdmin from '../../components/HeaderAdmin';
 import Footer from '../../components/Footer';
-import userIcon from '../../assets/Users.png';
+import totalOrdersIcon from '../../assets/total-orders.png';
+import completedIcon from '../../assets/completed.png';
+import canceledIcon from '../../assets/cancelled.png';
+import pendingIcon from '../../assets/pending.png';
 import SideNav from '../../components/SideNav';
 import { DataGrid, gridClasses } from '@mui/x-data-grid';
 import { Box } from '@mui/material';
@@ -220,19 +223,19 @@ const OrdersAdmin = () => {
                         </div>
                         <div className="count">
                             <p> 
-                                <img src={userIcon} className="user-icon" alt="user" />
+                                <img src={totalOrdersIcon} className="user-icon" alt="user" />
                                 TOTAL: {totalCount}
                             </p>
                             <p> 
-                                <img src={userIcon} className="user-icon" alt="user" />
+                                <img src={pendingIcon} className="user-icon" alt="user" />
                                 PENDING: {pendingCount}
                             </p>
                             <p> 
-                                <img src={userIcon} className="user-icon" alt="user" />
+                                <img src={completedIcon} className="user-icon" alt="user" />
                                 COMPLETED: {completedCount}
                             </p>
                             <p> 
-                                <img src={userIcon} className="user-icon" alt="user" />
+                                <img src={canceledIcon} className="user-icon" alt="user" />
                                 CANCELED: {canceledCount}
                             </p>
                         </div>
