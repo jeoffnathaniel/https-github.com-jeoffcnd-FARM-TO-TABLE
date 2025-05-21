@@ -118,7 +118,7 @@ const loginUser = async (req, res) => {
     const token = jwt.sign(
         { _id: user._id, userType: user.userType },
         process.env.JWT_SECRET
-        // ,{ expiresIn: '1h' } // forever muna yung token
+        ,{ expiresIn: '1h' } // token expires in 1hr
     );
 
     res.json({ token });
