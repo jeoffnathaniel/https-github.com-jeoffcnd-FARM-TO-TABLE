@@ -5,11 +5,12 @@ import HeaderLogo from "../components/Header-logo";
 import Footer from "../components/Footer";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 // import { useLogin } from "../../hooks/useLogin"
 // import { useRegister } from "../../hooks/useRegister"
 
-const Register = ({ setUserEmail }) => {
+const Register = ({ setUserEmail, setUserType }) => {
   const navigate = useNavigate();
   const [firstname, setFirstname] = useState("");
   const [middlename, setMiddlename] = useState(""); //optional
@@ -50,22 +51,23 @@ const Register = ({ setUserEmail }) => {
             password: password
           });
 
-          if (response.data.token) {
-            setUserEmail(email);
-            localStorage.setItem("userEmail", email);
-            localStorage.setItem("token", response.data.token);
+      if (response.data.token) {
+        setUserEmail(email);
+        localStorage.setItem("userEmail", email);
+        localStorage.setItem("token", response.data.token);
 
-            // Decode the token to get userType
-            const decoded = jwtDecode(response.data.token);
-            localStorage.setItem("userType", decoded.userType);
-            console.log("Decoded token:", decoded.userType);
+        // Decode the token to get userType
+        const decoded = jwtDecode(response.data.token);
+        localStorage.setItem("userType", decoded.userType);
+        setUserType(decoded.userType);
+        console.log("Decoded token:", decoded.userType);
 
-            setUserEmail(email);
-            setTimeout(() => navigate('/'), 0);
-            
-          } else {
-            setError(response.data.message || "Login failed");
-          }
+          setUserEmail(email);
+          setTimeout(() => navigate('/welcome'), 0);
+        
+      } else {
+        setError(response.data.message || "Login failed");
+      }
         } catch (err) {
           setError(err.response?.data?.message || "Login failed. Please try again.");
         } finally {

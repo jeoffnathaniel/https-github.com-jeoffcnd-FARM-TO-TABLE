@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Products from './pages/Products';
 import Welcome from './pages/Welcome';
-import Dashboard from './pages/Admin/Dashboard';
+import Dashboard from './pages/Admin/dashboard';
 import AddProduct from './pages/Admin/AddProduct';
 import Register from './pages/Register';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
@@ -14,86 +14,102 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Orders from './components/Orders';
 
-const PublicRoute = ({ userEmail, children }) => {
-  return !userEmail ? children : <Navigate to="/" />;
+const PublicRoute = ({ userEmail, userType, children }) => {
+  return !userEmail ? children : 
+    userType === "merchant"
+    ? <Navigate to="/dashboard" />
+    : <Navigate to="/welcome" />;
 };
 
-const PrivateRoute = ({ userEmail, children }) => {
-  return userEmail ? children : <Navigate to="/login" />;
+const CustomerRoute = ({ userEmail, userType, children }) => {
+  console.log("CustomerRoute userType:", userType, "userEmail:", userEmail);
+  if (userEmail && userType === "customer") {
+    return children;
+  } else {
+    return <Navigate to="/" replace />;
+  }
 };
 
-const AdminRoute = ({ userEmail, children }) => {
-  const userType = localStorage.getItem("userType");
+const AdminRoute = ({ userEmail, userType, children }) => {
   console.log("AdminRoute userType:", userType, "userEmail:", userEmail);
-  return userEmail && (userType === "admin" || userType === "merchant")
-    ? children
-    : <Navigate to="/login" />;
+  if (userEmail && userType === "merchant") {
+    return children;
+  } else {
+    return <Navigate to="/" replace />;
+  }
 };
 
 function App() {
   const [userEmail, setUserEmail] = useState(() => localStorage.getItem("userEmail") || "");
+  const [userType, setUserType] = useState(() => localStorage.getItem("userType") || "");
+
   return (
     <div>
       <Router>
         <Routes>
           <Route path="/" element={
-            <PrivateRoute userEmail={userEmail}>
-              <Welcome />
-            </PrivateRoute>
+            <PublicRoute userEmail={userEmail} userType={userType}>
+              <Login setUserEmail={setUserEmail} setUserType={setUserType}/>
+            </PublicRoute>
           } />
           <Route path="/register" element={
-            <PublicRoute userEmail={userEmail}>
-              <Register setUserEmail={setUserEmail}/>
+            <PublicRoute userEmail={userEmail} userType={userType}>
+              <Register setUserEmail={setUserEmail} setUserType={setUserType}/>
             </PublicRoute>
           } />
           <Route path="/login" element={
-            <PublicRoute userEmail={userEmail}>
-              <Login setUserEmail={setUserEmail} />
+            <PublicRoute userEmail={userEmail} userType={userType}>
+              <Login setUserEmail={setUserEmail} setUserType={setUserType}/>
             </PublicRoute>
           } />
-          <Route path="/view-orders" element={
-            <AdminRoute userEmail={userEmail}>
-              <OrdersAdmin />
-            </AdminRoute>
+          <Route path="/welcome" element={
+            <CustomerRoute userEmail={userEmail} userType={userType}>
+              <Welcome />
+            </CustomerRoute>
           } />
           <Route path="/products" element={
-            <PrivateRoute userEmail={userEmail}>
-              <Products userEmail={userEmail} setUserEmail={setUserEmail} />
-            </PrivateRoute>
+            <CustomerRoute userEmail={userEmail} userType={userType}>
+              <Products userEmail={userEmail}/>
+            </CustomerRoute>
           } />
           <Route path="/view-products" element={
-            <AdminRoute userEmail={userEmail}>
+            <AdminRoute userEmail={userEmail} userType={userType}>
               <ProductsAdmin />
             </AdminRoute>
           } />
           <Route path="/add-product" element={
-            <AdminRoute userEmail={userEmail}>
+            <AdminRoute userEmail={userEmail} userType={userType}>
               <AddProduct />
             </AdminRoute>
           } />
           <Route path="/sales" element={
-            <AdminRoute userEmail={userEmail}>
+            <AdminRoute userEmail={userEmail} userType={userType}>
               <Sales />
             </AdminRoute>
           } />
           <Route path="/users" element={
-            <AdminRoute userEmail={userEmail}>
+            <AdminRoute userEmail={userEmail} userType={userType}>
               <UserManagement />
             </AdminRoute>
           } />
           <Route path="/orders" element={
-            <PrivateRoute userEmail={userEmail}>
+            <CustomerRoute userEmail={userEmail} userType={userType}>
               <Orders userEmail={userEmail} />
-            </PrivateRoute>
+            </CustomerRoute>
           } />
           <Route path="/cart" element={
-            <PrivateRoute userEmail={userEmail}>
-              <Products userEmail={userEmail} setUserEmail={setUserEmail} />
-            </PrivateRoute>
+            <CustomerRoute userEmail={userEmail} userType={userType}>
+              <Products userEmail={userEmail} />
+            </CustomerRoute>
           } />
-          <Route path="/admin/dashboard" element={
-            <AdminRoute userEmail={userEmail}>
+          <Route path="/dashboard" element={
+            <AdminRoute userEmail={userEmail} userType={userType}>
               <Dashboard />
+            </AdminRoute>
+          } />
+          <Route path="/view-orders" element={
+            <AdminRoute userEmail={userEmail} userType={userType}>
+              <OrdersAdmin />
             </AdminRoute>
           } />
         </Routes>

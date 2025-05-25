@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 import axios from 'axios';
 
 
-function Products({ userEmail, setUserEmail }) {
+function Products({ userEmail}) {
 
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);

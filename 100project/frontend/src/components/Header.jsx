@@ -23,7 +23,7 @@ const Header = () => {
     return (
         <header>
             <div className="logo">
-                <a href="/">
+                <a href="/welcome">
                 <img src={logo} alt="logo" className="logo-image" />
                 </a>
             </div>
@@ -33,9 +33,9 @@ const Header = () => {
                 <FiSearch size={20} color="#BF3455" />                </button>
             </div>
             <nav>
-                <a href="/">HOME</a>
+                <a href="/welcome">HOME</a>
                 <a href="/products">PRODUCTS</a>
-                {/* <a href="/admin/dashboard">ADMIN</a> */}
+                {/* <a href="/dashboard">ADMIN</a> */}
                 <div
                     className="user-dropdown"
                     onMouseEnter={() => setShowCartDropdown(true)}

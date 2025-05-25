@@ -11,7 +11,7 @@ import { jwtDecode } from "jwt-decode";
 // import { useLogin } from "../../hooks/useLogin"
 // import { useRegister } from "../../hooks/useRegister"
 
-const Login = ({ setUserEmail }) => {
+const Login = ({ setUserEmail, setUserType }) => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,14 +37,15 @@ const Login = ({ setUserEmail }) => {
         // Decode the token to get userType
         const decoded = jwtDecode(response.data.token);
         localStorage.setItem("userType", decoded.userType);
+        setUserType(decoded.userType);
         console.log("Decoded token:", decoded.userType);
 
         if (decoded.userType === "merchant") {
-          navigate('/admin/dashboard');
+          navigate('/dashboard');
           window.location.reload();
         } else {
           setUserEmail(email);
-          setTimeout(() => navigate('/'), 0);
+          setTimeout(() => navigate('/welcome'), 0);
         }
       } else {
         setError(response.data.message || "Login failed");
