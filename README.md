@@ -2,10 +2,10 @@
 
 👥 Group Members
 
-Jeoff Nathaniel Conde
-Athalia Lexine Marfil
-Ashley Mark Sabandal
-Section: C-#3L
+Jeoff Nathaniel Conde <br/>
+Athalia Lexine Marfil <br/>
+Ashley Mark Sabandal <br/>
+Section: C-#3L <br/>
 
 <br/>
 
@@ -31,22 +31,23 @@ cd final-project-requirements-cmsc100-group4
 Setup the Backend
 cd server
 npm install
+<br/>
 
 Create a .env file inside the server folder with the following:
 MONGODB_URI=your_mongodb_uri
 JWT_SECRET=your_jwt_secret
 PORT=5000
-
 <br/>
+
 Run the backend:
 npm run dev
 <br/>
+
 
 Setup the Frontend
 cd ../client
 npm install
 npm run dev
-
 <br/>
 
 
