@@ -9,19 +9,19 @@ Section: C-#3L <br/>
 
 <br/>
 
-## Project Description
+## Project Description 🌱 
 
 Farm-to-Table is a full-stack e-commerce platform built for the Department of Agriculture (DA) to connect Filipino farmers directly with consumers.
 <br/>
 
 
-The application enables:
+The application enables: 
 
 DA (Admin) to list and manage agricultural products (crops or poultry), inventory, customer orders, and view sales reports.
 Customers to register, browse the catalog, manage a shopping cart, and place orders—providing a transparent, farm-direct shopping experience.
 <br/>
 
-## Installation Guide
+## Installation Guide 🌱 
 
 Clone the Repository
 git clone https://github.com/CMSC-100-2S24-25-C3L/final-project-requirements-cmsc100-group4.git
@@ -51,7 +51,7 @@ npm run dev
 <br/>
 
 
-## Customer Features
+## Customer Features 🌱 
 - Register and log in using email
 - Browse products by type, name, price, or quantity
 - Add items to cart (view item count and total price)
@@ -59,7 +59,7 @@ npm run dev
 - Cancel pending orders
 <br/>
 
-## Department of Agriculture (Admin) Features
+## Department of Agriculture (Admin) Features 🌱 
 - Log in using a built-in account
 - Access admin dashboard
 - Manage product listings (add/edit/delete)
@@ -68,7 +68,7 @@ npm run dev
 - Generate weekly, monthly, and annual sales reports
 <br/>
 
-## Key Features
+## Key Features 🌱 
 
 - User authentication with role-based access
 - Product inventory management
@@ -78,7 +78,7 @@ npm run dev
 - Sales reporting with time filters
 <br/>
 
-## How to Use
+## How to Use 🌱 
 
 - Clone the repository and install dependencies (see above).
 - Start both backend and frontend servers.
