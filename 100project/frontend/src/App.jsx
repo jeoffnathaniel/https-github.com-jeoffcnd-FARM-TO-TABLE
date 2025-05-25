@@ -64,7 +64,7 @@ function App() {
           } />
           <Route path="/welcome" element={
             <CustomerRoute userEmail={userEmail} userType={userType}>
-              <Welcome />
+              <Welcome userEmail={userEmail} />
             </CustomerRoute>
           } />
           <Route path="/products" element={

@@ -1,13 +1,25 @@
-import React from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import FeaturedProduct from "../components/FeaturedProduct";
 import "../css/Welcome.css";
 import ReviewCard from "../components/ReviewCard";
 import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from 'react';
+import axios from "axios";
 
-const Welcome = () => {
-    const navigate = useNavigate();
+const Welcome = ({ userEmail }) => {
+  const navigate = useNavigate();
+  const [firstName, setFirstName] = useState("");
+
+  useEffect(() => {
+    axios.get(`http://localhost:3000/api/users/getUser?email=${userEmail}`, {
+    headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+    })
+    .then(res => setFirstName(res.data.firstName))
+      .catch(err => console.error(err));
+  }, [userEmail, navigate]);
 
     return (
         <div>
@@ -16,7 +28,7 @@ const Welcome = () => {
             {/* Hero Section */}
             <div className="hero-section-bg">
                 <div className="hero-content">
-                    <h1 className="welcome-title">Welcome to Farm to Table</h1>
+                    <h1 className="welcome-title">Welcome to Farm to Table, {firstName}!</h1>
                     <p className="welcome-desc">Discover the best farm products directly from our fields</p>
                     <button className="welcome-button" onClick={() => navigate('/products')}>Shop Now</button>
                 </div>
