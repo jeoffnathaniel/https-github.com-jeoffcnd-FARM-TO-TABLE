@@ -2,6 +2,7 @@ import React from 'react';
 import './Cart.css';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout = () => {}, user, setCart }) {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout = () => {}, u
     console.log("Handle Checkout Triggered");
 
     if (cart.length === 0) {
-      alert("Your cart is empty!");
+      toast.error("Your cart is empty!");
       return;
     }
   
@@ -45,7 +46,7 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout = () => {}, u
       });
   
       if (response.status === 201 || response.status === 200) {
-        alert("Order placed successfully!");
+        toast.success("Order placed successfully!");
         setCart([]); // clear cart after placing the order
         onCheckout(items);  
         // console.log("Navigating to orderlistpage...");
@@ -54,7 +55,7 @@ function Cart({ cart, updateQuantity, decreaseQuantity, onCheckout = () => {}, u
       }
     } catch (error) {
       console.error(error);
-      alert("Checkout failed: " + (error.response?.data?.message || error.message));
+      toast.error("Checkout failed: " + (error.response?.data?.message || error.message));
     }
   };
 

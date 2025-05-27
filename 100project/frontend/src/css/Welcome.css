@@ -32,13 +32,13 @@
 }
 
 .welcome-button {
-    background: #fff;
-    color: #7BA23F;
+    background: #7BA23F;
+    color: #fff;
     font-weight: bold;
     border: none;
     border-radius: 8px;
     padding: 0.75rem 2.5rem;
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     cursor: pointer;
     margin-bottom: 2.5rem;
     margin-top: 10px;
@@ -47,8 +47,8 @@
 }
 
 .welcome-button:hover {
-    background: #7BA23F;
-    color: #fff;
+    background: #475a2b;
+    color: #7BA23F;
 }
 
 .products-title {

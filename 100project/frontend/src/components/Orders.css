@@ -1,11 +1,14 @@
 .orders-container {
-  padding: 20px;
+  padding-right: 0;
+  padding-left: 20px;
+  padding-top: 20px;
   font-family: Arial, sans-serif;
   width: 100vw;
   max-width: none;
   min-width: none;
   
   margin: 0;
+  overflow-x: hidden;
 }
 
 .orders-title {
@@ -18,12 +21,12 @@
 
 .order-card {
   background: #f7ebc6;
-  border-radius: 12px;
+  border-radius: 8px;
   display: flex;
-  padding: 20px;
-  margin-bottom: 20px;
+  padding: 10px;
+  margin-bottom: 10px;
   align-items: center;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.07);
   transition: transform 0.3s ease-in-out;
 }
 
@@ -32,11 +35,11 @@
 }
 
 .order-img {
-  width: 90px;
-  height: 90px;
+  width: 55px;
+  height: 55px;
   object-fit: cover;
-  margin-right: 20px;
-  border-radius: 8px;
+  margin-right: 10px;
+  border-radius: 6px;
 }
 
 .order-info {
@@ -45,15 +48,14 @@
 
 .order-name {
   font-weight: bold;
-  font-size: 1.2rem;
+  font-size: 0.98rem;
   color: #355e00;
-  margin-bottom: 5px;
+  margin-bottom: 3px;
 }
 
-.order-qty,
-.order-total {
-  margin: 8px 0;
-  font-size: 1rem;
+.order-qty {
+  margin: 4px 0;
+  font-size: 0.93rem;
   color: #555;
 }
 
@@ -156,7 +158,7 @@ p {
 }
 
 .filter-btn {
-  background-color: #7EDDEC;
+  background-color: #318e31;
   color: white;
   padding: 10px 20px;
   border: none;
@@ -166,8 +168,11 @@ p {
   font-size: 14px;
 }
 
-.filter-btn:hover {
-  background-color: #45a049;
+.filter-btn:hover, .filter-btn.active {
+  background-color: #e9b739;
+  color: #fff;
+  font-weight: bold;
+  border: 2px solid #b8860b;
 }
 
 .sort-select select {
@@ -175,7 +180,7 @@ p {
   font-size: 14px;
   border-radius: 8px;
   border: none;
-  background-color: #7EDDEC;
+  background-color: #318e31;
   color: white;
   cursor: pointer;
   margin-right: 1rem; 
@@ -185,7 +190,7 @@ p {
 
 
 .sort-select select:hover {
-  background-color: #45a049;
+  background-color: #e9b739;
 }
 
 .sort-select select:focus {
@@ -236,5 +241,109 @@ p {
   left: 0;
   width: 100%;
   
+}
+
+.transaction-card {
+  background: #fffaec;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  margin-bottom: 16px;
+  padding: 0 0 10px 0;
+  overflow: hidden;
+  max-width: 1350px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.transaction-header {
+  background: #f7ebc6;
+  padding: 12px 14px 06px 14px;
+  border-top-left-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.transaction-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #7a5c1e;
+  margin-bottom: 0;
+}
+
+.transaction-total {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #355e00;
+  margin-top: 4px;
+}
+
+.transaction-items {
+  padding: 10px 14px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  margin-top: 10px;
+}
+
+.filter-btn.active {
+  background-color: #f5b342;
+  color: #fff;
+  font-weight: bold;
+  border: 2px solid #f5b342;
+}
+
+@media (max-width: 600px) {
+  .transaction-card {
+    margin-bottom: 18px;
+    border-radius: 10px;
+    padding: 0 0 6px 0;
+  }
+  .transaction-header {
+    padding: 12px 10px 6px 10px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    gap: 6px;
+  }
+  .transaction-title {
+    font-size: 1rem;
+  }
+  .transaction-total {
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+  .transaction-items {
+    padding: 10px 10px 0 10px;
+    gap: 8px;
+  }
+  .order-card {
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .order-img {
+    width: 60px;
+    height: 60px;
+    margin-right: 10px;
+  }
+  .order-name {
+    font-size: 1rem;
+  }
+  .order-qty {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .transaction-card {
+    max-width: 98vw;
+  }
 }
 
