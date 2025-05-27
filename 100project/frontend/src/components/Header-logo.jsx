@@ -8,6 +8,9 @@ const HeaderLogo = () => {
         <header>
             <div className="logo">
                 <img src={logo} alt="logo" className="logo-image" />
+                <div className="admin-title">
+                    <h1>FARM TO TABLE</h1>
+                </div>
             </div>    
         </header>
     );

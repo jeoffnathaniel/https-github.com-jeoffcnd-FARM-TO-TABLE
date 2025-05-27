@@ -4,6 +4,7 @@ import ProductCard from '../components/ProductCard';
 import Cart from '../components/Cart';
 import Footer from '../components/Footer';
 import axios from 'axios';
+import { useLocation } from 'react-router-dom';
 
 
 function Products({ userEmail}) {
@@ -14,6 +15,10 @@ function Products({ userEmail}) {
   const [sortOption, setSortOption] = useState('productName'); // Default sorting by productName
   const [filterType, setFilterType] = useState('all'); // Default filter is 'all'
   const [sortOrder, setSortOrder] = useState('asc'); // Checker para malaman if ascending ba or descending
+  const [currentPage, setCurrentPage] = useState(1); // Pagination state
+  const productsPerPage = 8;
+  const [searchQuery, setSearchQuery] = useState('');
+  const location = useLocation();
 
 
   useEffect(() => {
@@ -35,7 +40,9 @@ function Products({ userEmail}) {
     // if all, return all
     // else check mo kung 1 or 2 (crop or poultry)
     return product.productType === (filterType === 'crop' ? 1 : 2);
-  });
+  }).filter(product =>
+    product.productName.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   // https://stackoverflow.com/questions/14493985/toggle-array-sort-in-javascript-ascending-to-descending-and-vice-versa
   // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare
@@ -65,6 +72,11 @@ function Products({ userEmail}) {
 
   });
   
+  // Pagination logic
+  const indexOfLastProduct = currentPage * productsPerPage;
+  const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
+  const paginatedProducts = sortedProducts.slice(indexOfFirstProduct, indexOfLastProduct);
+  const totalPages = Math.ceil(sortedProducts.length / productsPerPage);
 
   const addToCart = (product) => {
     setCart(prev =>
@@ -90,9 +102,18 @@ function Products({ userEmail}) {
         : item).filter(Boolean)
     );
 
+  // Reset to page 1 if filter or sort changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filterType, sortOption, sortOrder]);
+
   return (
     <div className="appContainer">
-      <Header />
+      {location.pathname === '/products' ? (
+        <Header searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+      ) : (
+        <Header />
+      )}
 
       {/* Filter and Sort Buttons */}
       <div className="filter-sort-container">
@@ -117,7 +138,7 @@ function Products({ userEmail}) {
 
       <div className="main-content">
         <div className="product-list">
-          {sortedProducts.map((product) => (
+          {paginatedProducts.map((product) => (
             <ProductCard key={product.productId} {...product} addToCart={() => addToCart(product)} />
           ))}
         </div>
@@ -130,6 +151,18 @@ function Products({ userEmail}) {
           onCheckout={() => { }}
       
         />
+      </div>
+      {/* Pagination Controls */}
+      <div className="pagination-controls" style={{ display: 'flex', justifyContent: 'center', margin: '20px 0'}}>
+        <button onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1} style={{marginRight: 8, color: 'white', backgroundColor: '#318e31',
+           border: 'none', padding: '10px 20px', borderRadius: 5}}>
+          Previous
+        </button>
+        <span style={{margin: '0 12px', padding: '10px 20px', borderRadius: 5}}>Page {currentPage} of {totalPages}</span>
+        <button onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} style={{marginLeft: 8, color: 'white', backgroundColor: '#318e31',
+           border: 'none', padding: '10px 20px', borderRadius: 5}}>
+          Next
+        </button>
       </div>
       <Footer />
     </div>

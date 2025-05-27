@@ -1,17 +1,16 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import logo from '../assets/LOGO PLACEHOLDER.png';
 import userImg from '../assets/User.png';
 import './Header.css';
 import { FiSearch } from 'react-icons/fi';
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 
 
-const Header = () => {
+const Header = ({ searchQuery, onSearchChange }) => {
     const [showCartDropdown, setShowCartDropdown] = React.useState(false);
     const navigate = useNavigate();
-
+    const location = useLocation();
 
     const handleLogout = () => {
         localStorage.removeItem("userEmail");
@@ -27,15 +26,22 @@ const Header = () => {
                 <img src={logo} alt="logo" className="logo-image" />
                 </a>
             </div>
-            <div className="search-bar">
-                <input type="text" placeholder="Search..." />
-                <button className="search-btn">
-                <FiSearch size={20} color="#BF3455" />                </button>
-            </div>
+            {(location.pathname === '/products' || location.pathname === '/cart') && (
+                <div className="search-bar">
+                    <input
+                        type="text"
+                        placeholder="Search..."
+                        value={searchQuery}
+                        onChange={e => onSearchChange(e.target.value)}
+                    />
+                    <button className="search-btn">
+                        <FiSearch size={20} color="#BF3455" />
+                    </button>
+                </div>
+            )}
             <nav>
                 <a href="/welcome">HOME</a>
                 <a href="/products">PRODUCTS</a>
-                {/* <a href="/dashboard">ADMIN</a> */}
                 <div
                     className="user-dropdown"
                     onMouseEnter={() => setShowCartDropdown(true)}
