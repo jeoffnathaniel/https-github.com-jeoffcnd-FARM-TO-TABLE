@@ -80,7 +80,7 @@ function Orders({ userEmail }) {
   
         <div className="content-when-no-order"
             style={{ paddingTop: '100px', paddingBottom: '80px', textAlign: 'center' }}>
-          <h2 className="orders-title">ORDERS</h2>
+          <h2 className="orders-title" style={{ marginTop: '90px', marginBottom: '70px' }}>ORDERS</h2>
 
           <p style={{ fontSize: '18px', }}>You haven't placed any orders yet.</p>
 
@@ -112,17 +112,24 @@ function Orders({ userEmail }) {
       <Header />
       <div className="orders-container">
         <h2>ORDERS</h2>
-        <button className="back-btn" onClick={() => navigate(-1)}>← Back</button>
         <div className="order-filter-bar">
           <button className={statusFilter === 'all' ? 'filter-btn active' : 'filter-btn'} onClick={() => setStatusFilter('all')}>All</button>
           <button className={statusFilter === 'pending' ? 'filter-btn active' : 'filter-btn'} onClick={() => setStatusFilter('pending')}>Pending</button>
           <button className={statusFilter === 'confirmed' ? 'filter-btn active' : 'filter-btn'} onClick={() => setStatusFilter('confirmed')}>Confirmed</button>
           <button className={statusFilter === 'canceled' ? 'filter-btn active' : 'filter-btn'} onClick={() => setStatusFilter('canceled')}>Canceled</button>
         </div>
+        {/* <button className="back-btn" onClick={() => navigate(-1)}>← Back</button> */}
         {filteredOrders.map((order) => (
           <div key={order.transactionId} className="transaction-card">
             <div className="transaction-header">
               <h3 className="transaction-title">Transaction #{order.transactionId}</h3>
+              <div className="order-date-time">
+                {order.dateOrdered && (
+                  <span style={{ fontSize: '0.95rem', color: '#555' }}>
+                    Ordered on: {new Date(order.dateOrdered).toLocaleDateString()} {order.time}
+                  </span>
+                )}
+              </div>
               <div className="order-status transaction-status">
                 <span className="status-label">CASH ON DELIVERY</span>
                 <span className={
