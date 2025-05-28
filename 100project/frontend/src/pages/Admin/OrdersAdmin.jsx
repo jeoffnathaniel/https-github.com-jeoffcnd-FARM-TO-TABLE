@@ -14,7 +14,7 @@ import { toast } from 'react-toastify';
 import { ToastContainer } from 'react-toastify';
 
 const OrdersAdmin = () => {
-    
+
     const [orders, setOrders] = useState([]);
     const [totalCount, setTotalCount] = useState(0);
     const [pendingCount, setPendingCount] = useState(0);
@@ -25,35 +25,91 @@ const OrdersAdmin = () => {
     const [rows, setRows] = useState([]);
 
     const columns = [
-      { field: 'transactionId', headerName: 'Transaction ID', width: 200 },
-      { field: 'items', headerName: 'Items', width: 300,   
-        renderCell: (params) => (
-        <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.5' }}>
-          {params.value}
-        </div>
-      )},
-      { field: 'totalAmount', headerName: 'Total Amount', width: 180, valueFormatter: (value) => {
-        return `P${parseFloat(value).toFixed(2)}`;
-      } },
-      { field: 'orderStatus', headerName: 'Status', width: 150 },
-      {
-        field: 'actions',
-        headerName: 'Actions',
-        width: 150,
-        sortable: false,
-        filterable: false,
-        renderCell: (params) => (
-          <button
-            className="action-button"
-            disabled = {params.row.orderStatus !== 'Pending'}
-            onClick={() => handleConfirm(params.row.transactionId)}
-          >
-            Confirm
-          </button>
-        ),
-      },
+        { field: 'transactionId', headerName: 'Transaction ID', width: 150 },
+        {
+            field: 'dateOrdered',
+            headerName: 'Date Ordered',
+            width: 130,
+            valueFormatter: (value) => {
+                console.log("dateOrdered raw value:", value);
+                if (!value) {
+                    return '';
+                }
+
+                try {
+                    const date = new Date(value);
+                    if (isNaN(date.getTime())) {
+                        console.warn('Invalid date string encountered for dateOrdered:', value);
+                        return '';
+                    }
+                    return date.toLocaleDateString();
+                } catch (e) {
+                    console.error('Error formatting dateOrdered:', value, e);
+                    return '';
+                }
+            },
+            sortable: true,
+        },
+        {
+            field: 'userDetails',
+            headerName: 'User Details',
+            width: 200,
+            renderCell: (params) => {
+                const userDetails = params.row.userDetails;
+
+                if (!userDetails) {
+                    return (
+                        <div>
+                            Account Deleted
+                        </div>
+                    );
+                } else {
+                    const firstName = userDetails.firstName || '';
+                    const middleName = userDetails.middleName ? `${userDetails.middleName} ` : '';
+                    const lastName = userDetails.lastName || '';
+                    const email = userDetails.email || '';
+
+                    return (
+                        <div>
+                            <div>{`${firstName} ${middleName}${lastName}`}</div>
+                            <div>{email}</div>
+                        </div>
+                    );
+                }
+            },
+        },
+        {
+            field: 'items', headerName: 'Items', width: 200,
+            renderCell: (params) => (
+                <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.5' }}>
+                    {params.value}
+                </div>
+            )
+        },
+        {
+            field: 'totalAmount', headerName: 'Total Amount', width: 140, valueFormatter: (value) => {
+                return `P${parseFloat(value).toFixed(2)}`;
+            }
+        },
+        { field: 'orderStatus', headerName: 'Status', width: 120 },
+        {
+            field: 'actions',
+            headerName: 'Actions',
+            width: 100,
+            sortable: false,
+            filterable: false,
+            renderCell: (params) => (
+                <button
+                    className="action-button"
+                    disabled={params.row.orderStatus !== 'Pending'}
+                    onClick={() => handleConfirm(params.row.transactionId)}
+                >
+                    Confirm
+                </button>
+            ),
+        },
     ];
-    
+
     useEffect(() => {
         const fetchOrders = async () => {
             try {
@@ -62,7 +118,7 @@ const OrdersAdmin = () => {
                 console.log('Fetched orders:', response.data);
                 setOrders(Array.isArray(response.data) ? response.data : []);
                 setError(null);
-                
+
             } catch (error) {
                 setError('Failed to fetch orders');
                 setOrders([]);
@@ -71,7 +127,7 @@ const OrdersAdmin = () => {
             }
         };
         fetchOrders();
-    }, []); 
+    }, []);
 
     useEffect(() => {
         if (!Array.isArray(orders)) {
@@ -80,8 +136,8 @@ const OrdersAdmin = () => {
         }
 
         const formattedRows = orders.map(order => ({
-            ...order,  
-            id: order.transactionId, 
+            ...order,
+            id: order.transactionId,
             orderStatus: order.items.some(i => !i.productDetails)
                 ? 'Canceled'
                 : order.orderStatus === 0
@@ -96,7 +152,7 @@ const OrdersAdmin = () => {
                 return `${i.productDetails.productName}: ${i.quantity}`;
             }).join("\n"),
         }));
-    
+
         setRows(formattedRows);
     }, [orders]);
 
@@ -114,43 +170,43 @@ const OrdersAdmin = () => {
                 const responseCompleted = await axios.get('api/orders/count?status=1');
                 console.log('Fetched completed count:', responseCompleted.data);
                 setCompletedCount(responseCompleted.data);
-                
+
                 const responseCanceled = await axios.get('api/orders/count?status=2');
                 console.log('Fetched canceled count:', responseCanceled.data);
                 setCanceledCount(responseCanceled.data);
-                
+
             } catch (error) {
                 console.error('Error fetching user count:', error);
             }
         };
         fetchOrderCount();
-    }, []); 
+    }, []);
 
     const handleConfirm = async (transactionId) => {
         try {
-          const confirmRes = await axios.put(`api/orders/confirm`, { transactionId });
-          toast.success(confirmRes.data.message); 
-      
-          const refreshedOrders = await axios.get('api/orders');
-          setOrders(refreshedOrders.data);
-          const responseTotal = await axios.get('api/orders/count');
-          setTotalCount(responseTotal.data);
+            const confirmRes = await axios.put(`api/orders/confirm`, { transactionId });
+            toast.success(confirmRes.data.message);
 
-          const responsePending = await axios.get('api/orders/count?status=0');
-          setPendingCount(responsePending.data);
+            const refreshedOrders = await axios.get('api/orders');
+            setOrders(refreshedOrders.data);
+            const responseTotal = await axios.get('api/orders/count');
+            setTotalCount(responseTotal.data);
 
-          const responseCompleted = await axios.get('api/orders/count?status=1');
-          setCompletedCount(responseCompleted.data);
-          
-          const responseCanceled = await axios.get('api/orders/count?status=2');
-          setCanceledCount(responseCanceled.data);
+            const responsePending = await axios.get('api/orders/count?status=0');
+            setPendingCount(responsePending.data);
+
+            const responseCompleted = await axios.get('api/orders/count?status=1');
+            setCompletedCount(responseCompleted.data);
+
+            const responseCanceled = await axios.get('api/orders/count?status=2');
+            setCanceledCount(responseCanceled.data);
 
 
         } catch (error) {
-          toast.error(error.response?.data?.message || "Failed to confirm order");
-          console.error('Error confirming order:', error);
+            toast.error(error.response?.data?.message || "Failed to confirm order");
+            console.error('Error confirming order:', error);
         }
-      };
+    };
 
 
     const syncOrders = async () => {
@@ -210,31 +266,31 @@ const OrdersAdmin = () => {
     }
 
     return (
-        
+
         <div className="admin-orders-page">
             <HeaderAdmin />
             <div className="main-content">
 
-                <SideNav/>
+                <SideNav />
                 <div className="admin-orders-bg">
                     <div className="admin-orders-container">
-                        <div className="admin-orders-header"> 
+                        <div className="admin-orders-header">
                             <h1>Orders</h1>
                         </div>
                         <div className="count">
-                            <p> 
+                            <p>
                                 <img src={totalOrdersIcon} className="user-icon" alt="user" />
                                 TOTAL: {totalCount}
                             </p>
-                            <p> 
+                            <p>
                                 <img src={pendingIcon} className="user-icon" alt="user" />
                                 PENDING: {pendingCount}
                             </p>
-                            <p> 
+                            <p>
                                 <img src={completedIcon} className="user-icon" alt="user" />
                                 COMPLETED: {completedCount}
                             </p>
-                            <p> 
+                            <p>
                                 <img src={canceledIcon} className="user-icon" alt="user" />
                                 CANCELED: {canceledCount}
                             </p>
@@ -250,9 +306,9 @@ const OrdersAdmin = () => {
                                         columns={columns}
                                         getRowHeight={() => 'auto'}
                                         sx={{
-                                        [`& .${gridClasses.cell}`]: {
-                                            py: 1,
-                                        },
+                                            [`& .${gridClasses.cell}`]: {
+                                                py: 1,
+                                            },
                                         }} />
                                 </Box>
                             )}

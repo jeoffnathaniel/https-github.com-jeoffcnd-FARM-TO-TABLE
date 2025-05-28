@@ -188,7 +188,7 @@ const getOrder = async (req, res) => {
     }
 
     // return order if found
-    const order = await Order.findOne({ transactionId }).populate('items.productDetails');
+    const order = await Order.findOne({ transactionId }).populate('items.productDetails').populate('userDetails').lean({ virtuals: true });
     if (order) {
         return res.json(order);
     }
@@ -207,10 +207,10 @@ const getOrdersByEmail = async (req, res) => {
 
         if (!email) {
             // If no email provided, fetch all orders and populate productDetails
-            orders = await Order.find().populate('items.productDetails');
+            orders = await Order.find().populate('items.productDetails').populate('userDetails').lean({ virtuals: true });
         } else {
             // If email is provided, fetch orders by email and populate productDetails
-            orders = await Order.find({ email }).populate('items.productDetails');
+            orders = await Order.find({ email }).populate('items.productDetails').populate('userDetails').lean({ virtuals: true });
         }
 
         if (orders.length > 0) {
