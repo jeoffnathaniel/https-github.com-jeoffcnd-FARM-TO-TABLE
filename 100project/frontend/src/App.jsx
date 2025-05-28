@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import Products from './pages/Products';
 import Welcome from './pages/Welcome';
-import Dashboard from './pages/Admin/dashboard';
 import AddProduct from './pages/Admin/AddProduct';
 import Register from './pages/Register';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
@@ -17,7 +16,7 @@ import Orders from './components/Orders';
 const PublicRoute = ({ userEmail, userType, children }) => {
   return !userEmail ? children : 
     userType === "merchant"
-    ? <Navigate to="/dashboard" />
+    ? <Navigate to="/view-orders" />
     : <Navigate to="/welcome" />;
 };
 
@@ -101,11 +100,6 @@ function App() {
             <CustomerRoute userEmail={userEmail} userType={userType}>
               <Products userEmail={userEmail} />
             </CustomerRoute>
-          } />
-          <Route path="/dashboard" element={
-            <AdminRoute userEmail={userEmail} userType={userType}>
-              <Dashboard />
-            </AdminRoute>
           } />
           <Route path="/view-orders" element={
             <AdminRoute userEmail={userEmail} userType={userType}>
