@@ -41,7 +41,7 @@ const Login = ({ setUserEmail, setUserType }) => {
         console.log("Decoded token:", decoded.userType);
 
         if (decoded.userType === "merchant") {
-          navigate('/view-orders');
+          navigate('/dashboard');
           window.location.reload();
         } else {
           setUserEmail(email);

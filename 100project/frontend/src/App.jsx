@@ -6,6 +6,7 @@ import Register from './pages/Register';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
 import UserManagement from './pages/Admin/UserManagement';
+import Dashboard from './pages/Admin/Dashboard';
 import Sales from './pages/Admin/Sales';
 import ProductsAdmin from './pages/Admin/ProductsAdmin';
 import OrdersAdmin from './pages/Admin/OrdersAdmin';
@@ -15,10 +16,10 @@ import Orders from './components/Orders';
 import Profile from './pages/Profile';
 
 const PublicRoute = ({ userEmail, userType, children }) => {
-  return !userEmail ? children : 
+  return !userEmail ? children :
     userType === "merchant"
-    ? <Navigate to="/view-orders" />
-    : <Navigate to="/welcome" />;
+      ? <Navigate to="/dashboard" />
+      : <Navigate to="/welcome" />;
 };
 
 const CustomerRoute = ({ userEmail, userType, children }) => {
@@ -49,17 +50,17 @@ function App() {
         <Routes>
           <Route path="/" element={
             <PublicRoute userEmail={userEmail} userType={userType}>
-              <Login setUserEmail={setUserEmail} setUserType={setUserType}/>
+              <Login setUserEmail={setUserEmail} setUserType={setUserType} />
             </PublicRoute>
           } />
           <Route path="/register" element={
             <PublicRoute userEmail={userEmail} userType={userType}>
-              <Register setUserEmail={setUserEmail} setUserType={setUserType}/>
+              <Register setUserEmail={setUserEmail} setUserType={setUserType} />
             </PublicRoute>
           } />
           <Route path="/login" element={
             <PublicRoute userEmail={userEmail} userType={userType}>
-              <Login setUserEmail={setUserEmail} setUserType={setUserType}/>
+              <Login setUserEmail={setUserEmail} setUserType={setUserType} />
             </PublicRoute>
           } />
           <Route path="/welcome" element={
@@ -69,7 +70,7 @@ function App() {
           } />
           <Route path="/products" element={
             <CustomerRoute userEmail={userEmail} userType={userType}>
-              <Products userEmail={userEmail}/>
+              <Products userEmail={userEmail} />
             </CustomerRoute>
           } />
           <Route path="/view-products" element={
@@ -105,6 +106,11 @@ function App() {
           <Route path="/view-orders" element={
             <AdminRoute userEmail={userEmail} userType={userType}>
               <OrdersAdmin />
+            </AdminRoute>
+          } />
+          <Route path="/dashboard" element={
+            <AdminRoute userEmail={userEmail} userType={userType}>
+              <Dashboard />
             </AdminRoute>
           } />
           <Route path="/profile" element={

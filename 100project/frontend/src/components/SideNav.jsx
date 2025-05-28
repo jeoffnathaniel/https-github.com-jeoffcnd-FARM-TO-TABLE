@@ -5,8 +5,11 @@ import '../css/SideNav.css';
 const SideNav = () => {
     return (
         <div className="sidenav">
-            <h2 className="sidenav-title">Orders</h2>
             <ul>
+                <li>
+                    <Link to="/dashboard">Dashboard</Link>
+                </li>
+            <h2 className="sidenav-title">Orders</h2>
                 <li>
                     <Link to="/view-orders">View and confirm orders</Link>
                 </li>
