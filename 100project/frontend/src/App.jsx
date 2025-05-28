@@ -12,6 +12,7 @@ import OrdersAdmin from './pages/Admin/OrdersAdmin';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Orders from './components/Orders';
+import Profile from './pages/Profile';
 
 const PublicRoute = ({ userEmail, userType, children }) => {
   return !userEmail ? children : 
@@ -105,6 +106,11 @@ function App() {
             <AdminRoute userEmail={userEmail} userType={userType}>
               <OrdersAdmin />
             </AdminRoute>
+          } />
+          <Route path="/profile" element={
+            <CustomerRoute userEmail={userEmail} userType={userType}>
+              <Profile />
+            </CustomerRoute>
           } />
         </Routes>
       </Router>

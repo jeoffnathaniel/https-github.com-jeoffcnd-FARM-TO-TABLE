@@ -1,0 +1,145 @@
+.profile-outer-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* min-height: 50vh; */
+  background: #f7f7f7;
+  padding: 70px 0;
+  margin: 0 auto;
+}
+
+.profile-main-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  padding: 40px;
+  min-width: 400px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.profile-header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee;
+}
+
+.profile-username {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.profile-edit-label {
+  color: #888;
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+.profile-title {
+  font-weight: 700;
+  font-size: 24px;
+  margin-bottom: 0;
+}
+
+.profile-desc {
+  color: #666;
+  margin-bottom: 24px;
+  /* font-size: 16px; */
+}
+
+.profile-form-row {
+  display: flex;
+  /* gap: px; */
+}
+
+.profile-form-main {
+  flex: 2;
+}
+
+.profile-form-group {
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-form-group label {
+  font-weight: 500;
+  color: #444;
+  min-width: 80px;
+}
+
+.profile-form-group input[type="text"] {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  width: 260px;
+  background-color: rgb(252, 242, 228);
+}
+
+.profile-save-btn {
+  background: #f25c2a;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 32px;
+  font-weight: 600;
+  font-size: 16px;
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+.profile-form-label {
+  font-size: 14px;
+}
+
+.profile-error-msg {
+  color: red;
+  margin-top: 10px;
+}
+
+.profile-success-msg {
+  color: green;
+  margin-top: 10px;
+}
+
+.profile-form-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-avatar-large {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee;
+  margin-bottom: 12px;
+}
+
+.profile-select-img-btn {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px 18px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.profile-file-info {
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+} 
