@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import '../../css/Sales.css';
-import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import bestSellerIcon from '../../assets/best-seller.png';
 import salesIcon from '../../assets/sales.png';
 import SideNav from '../../components/SideNav';
 import { DataGrid, gridClasses } from '@mui/x-data-grid';
 import { Box } from '@mui/material';
+import HeaderAdmin from '../../components/HeaderAdmin';
 
 const periodComparator = (a, b) => {
         var dateA;
@@ -113,7 +113,7 @@ const Sales = () => {
 
     return (
         <div className="sales-page">
-            <Header />
+            <HeaderAdmin/>
             <div className="main-content">
 
                 <SideNav/>
