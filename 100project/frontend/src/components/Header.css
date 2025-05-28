@@ -101,15 +101,21 @@ nav a:hover {
     
 .user-dropdown {
     position: relative;
-    display: inline-block;
+    display: flex;
+    align-items: center;
 }
 
-.dropdown-content {
+.user-dropdown .user-profile-pic {
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.user-dropdown .dropdown-content {
     position: absolute;
-    top: 45px; 
-    right: 1%;
-    background: #fff;
+    top: 100%;
+    right: 0;
     min-width: 150px;
+    background: #fff;
     box-shadow: 0px 2px 8px rgba(0,0,0,0.15);
     z-index: 100;
     border-radius: 0.5rem;
@@ -120,9 +126,14 @@ nav a:hover {
     margin: 0;
 }
 
+.user-dropdown:hover .dropdown-content,
+.user-dropdown:focus-within .dropdown-content {
+    display: flex;
+}
+
 .dropdown-content a {
     color: #111;
-    padding: 1.5rem 0.5rem;
+    padding: 1.3rem 1.2rem;
     text-decoration: none;
     font-weight: bold;
     border-bottom: none;
