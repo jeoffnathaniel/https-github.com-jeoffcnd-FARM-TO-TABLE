@@ -115,13 +115,8 @@
   text-align: center;
   border-top: 10px solid #DCE775;
   border-bottom: 10px solid #DCE775;
-  margin-left: 0;
-  margin-right: 0;
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  transform: translateX(-50%);
+  width: 100%;
+  overflow: hidden;
 }
 
 .brand-carousel-title {
@@ -136,20 +131,17 @@
   display: flex;
   align-items: center;
   gap: 2.5rem;
-  overflow-x: auto;
+  overflow-x: hidden;
   padding: 0.5rem 0;
   scroll-behavior: smooth;
   animation: scroll-carousel 18s linear infinite;
-  width: 100vw;
-  margin-left: 0;
-  margin-right: 0;
-  min-width: 200vw;
+  width: 100%;
   min-height: 120px;
 }
 
 @keyframes scroll-carousel {
   0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  100% { transform: translateX(-33.33%); }
 }
 
 .brand-carousel-item {
