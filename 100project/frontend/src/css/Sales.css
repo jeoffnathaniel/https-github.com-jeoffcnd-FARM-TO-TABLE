@@ -67,7 +67,7 @@
   background-color: #eaf6d8;
 }
 
-.dropdown {
+.dropdown-sales {
   background-color: #939033;
   color: white;
   border: none;
@@ -81,7 +81,7 @@
   font-size: 16px;
 }
 
-.dropdown:hover {
+.dropdown-sales:hover {
   background-color: #6f6d28;
 }
 
@@ -117,4 +117,44 @@
   margin: 1rem 0 0 0;
   color: #43590E;
 
+}
+
+.pdf-btn {
+  background-color: #7BA23F;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s, color 0.2s;
+}
+
+.pdf-btn:hover {
+  background: #43590E;
+  color: #fff;
+}
+
+.sales-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.sales-title {
+  margin: 0;
+  color: #4a6741;
+  font-size: 2.2rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+.sales-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }

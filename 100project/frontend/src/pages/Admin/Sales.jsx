@@ -8,6 +8,8 @@ import SideNav from '../../components/SideNav';
 import { DataGrid, gridClasses } from '@mui/x-data-grid';
 import { Box } from '@mui/material';
 import HeaderAdmin from '../../components/HeaderAdmin';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 const periodComparator = (a, b) => {
     var dateA;
@@ -110,6 +112,30 @@ const Sales = () => {
         fetchSales(period);
     }, [period]);
 
+    // PDF generation function
+    const handleGeneratePDF = () => {
+        const doc = new jsPDF();
+        doc.text('Sales Report', 14, 16);
+        const tableColumn = columns.map(col => col.headerName);
+        const tableRows = sales.map(row => {
+            return columns.map(col => {
+                let value = row[col.field];
+                if (col.valueFormatter) {
+                    value = col.valueFormatter(value);
+                }
+                return value !== undefined ? value : '';
+            });
+        });
+        autoTable(doc, {
+            head: [tableColumn],
+            body: tableRows,
+            startY: 22,
+            styles: { fontSize: 10 },
+            headStyles: { fillColor: [123, 162, 63] },
+        });
+        doc.save('sales_report.pdf');
+    };
+
     if (loading) {
         return <div>Loading...</div>;
     }
@@ -122,21 +148,23 @@ const Sales = () => {
         <div className="sales-page">
             <HeaderAdmin />
             <div className="main-content">
-
-                <SideNav />
+                <SideNav/>
                 <div className="sales-bg">
                     <div className="sales-container">
-                        <div className="sales-header">
-                            <select className='dropdown'
-                                value={period}
-                                onChange={(e) => setSelectedPeriod(e.target.value)}
-                            >
-                                <option value="All-time">All-Time</option>
-                                <option value="Year">Yearly</option>
-                                <option value="Month">Monthly</option>
-                                <option value="Week">Weekly</option>
-                            </select>
-                            <h1>SALES REPORT</h1>
+                        <div className="sales-header-flex">
+                            <h1 className="sales-title">Sales Report</h1>
+                            <div className="sales-controls">
+                                <button className="pdf-btn" onClick={handleGeneratePDF}>Generate PDF</button>
+                                <select className='dropdown-sales'
+                                    value={period} 
+                                    onChange={(e) => setSelectedPeriod(e.target.value)}
+                                >
+                                    <option value="All-time">All-Time</option>
+                                    <option value="Year">Yearly</option>
+                                    <option value="Month">Monthly</option>
+                                    <option value="Week">Weekly</option>
+                                </select>
+                            </div>
                         </div>
                         <div className="top-total">
                             <p>
