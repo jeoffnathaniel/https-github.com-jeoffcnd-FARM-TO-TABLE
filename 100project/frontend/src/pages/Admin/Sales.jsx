@@ -10,19 +10,19 @@ import { Box } from '@mui/material';
 import HeaderAdmin from '../../components/HeaderAdmin';
 
 const periodComparator = (a, b) => {
-        var dateA;
-        var dateB;
-        
-        if (a.includes(" - ")){
-            dateA = new Date(a.split(" - ")[0]); 
-            dateB = new Date(b.split(" - ")[0]);
+    var dateA;
+    var dateB;
 
-        } else {
-            dateA = new Date(a); 
-            dateB = new Date(b);
-        }
+    if (a.includes(" - ")) {
+        dateA = new Date(a.split(" - ")[0]);
+        dateB = new Date(b.split(" - ")[0]);
+
+    } else {
+        dateA = new Date(a);
+        dateB = new Date(b);
+    }
     return dateA - dateB;
-    };
+};
 
 const Sales = () => {
     const [period, setSelectedPeriod] = useState('All-time');
@@ -35,20 +35,27 @@ const Sales = () => {
         ...(period !== 'All-time' ? [{ field: 'period', headerName: `${period}`, sortComparator: periodComparator, width: 240, rowSpanValueGetter: (value, row) => row?.period, }] : []),
         { field: 'productName', sortable: false, headerName: 'Product Name', width: 200, rowSpanValueGetter: () => null, },
         { field: 'quantity', sortable: false, headerName: 'Quantity Sold', width: 180, rowSpanValueGetter: () => null, },
-        { field: 'income', sortable: false, headerName: 'Product Income', width: 180, rowSpanValueGetter: () => null, 
+        {
+            field: 'income', sortable: false, headerName: 'Product Income', width: 180, rowSpanValueGetter: () => null,
             valueFormatter: (value) => {
-            return `P${parseFloat(value).toFixed(2)}`;
-          },},
-        ...(period !== 'All-time' ? [{ field: 'periodTotal',  headerName: 'Period Income', width: 180, rowSpanValueGetter: (value, row) => row?.periodTotal,             
+                return `P${parseFloat(value).toFixed(2)}`;
+            },
+        },
+        ...(period !== 'All-time' ? [{
+            field: 'periodTotal', headerName: 'Period Income', width: 180, rowSpanValueGetter: (value, row) => row?.periodTotal,
             valueFormatter: (value) => {
-            return `P${parseFloat(value).toFixed(2)}`;
-          },}] : []),
-        
-      ];
+                return `P${parseFloat(value).toFixed(2)}`;
+            },
+        }] : []),
+
+    ];
+    const [sortModel, setSortModel] = useState([
+        { field: 'period', sort: 'desc' }
+    ]);
     const fetchSales = async (period) => {
         try {
             let response;
-            if(period == 'Week') {
+            if (period == 'Week') {
                 response = await axios.get('api/orders/sales/report/period?period=weekly');
             } else if (period == 'Month') {
                 response = await axios.get('api/orders/sales/report/period?period=monthly');
@@ -63,7 +70,7 @@ const Sales = () => {
             setSales(response.data.items);
 
             setError(null);
-            
+
         } catch (error) {
             setError('Failed to fetch sales');
         } finally {
@@ -80,10 +87,10 @@ const Sales = () => {
                 setError(null);
             } catch (error) {
                 setError('Failed to fetch total sales');
-            } 
+            }
         };
         fetchTotalSales();
-    }, [totalSales]); 
+    }, [totalSales]);
 
     useEffect(() => {
         const fetchTopProduct = async () => {
@@ -94,14 +101,14 @@ const Sales = () => {
                 setError(null);
             } catch (error) {
                 setError('Failed to fetch top product');
-            } 
+            }
         };
         fetchTopProduct();
-    }, [totalSales]); 
+    }, [totalSales]);
 
     useEffect(() => {
-        fetchSales(period); 
-    }, [period]); 
+        fetchSales(period);
+    }, [period]);
 
     if (loading) {
         return <div>Loading...</div>;
@@ -113,15 +120,15 @@ const Sales = () => {
 
     return (
         <div className="sales-page">
-            <HeaderAdmin/>
+            <HeaderAdmin />
             <div className="main-content">
 
-                <SideNav/>
+                <SideNav />
                 <div className="sales-bg">
                     <div className="sales-container">
-                        <div className="sales-header"> 
+                        <div className="sales-header">
                             <select className='dropdown'
-                                value={period} 
+                                value={period}
                                 onChange={(e) => setSelectedPeriod(e.target.value)}
                             >
                                 <option value="All-time">All-Time</option>
@@ -132,31 +139,33 @@ const Sales = () => {
                             <h1>SALES REPORT</h1>
                         </div>
                         <div className="top-total">
-                            <p> 
+                            <p>
                                 <img src={salesIcon} className="user-icon" alt="user" />
-                                TOTAL SALES <br/> P{totalSales}
+                                TOTAL SALES <br /> P{totalSales}
                             </p>
-                            <p> 
+                            <p>
                                 <img src={bestSellerIcon} className="user-icon" alt="user" />
-                                BEST-SELLING PRODUCT <br/> {topProduct}
+                                BEST-SELLING PRODUCT <br /> {topProduct}
                             </p>
                         </div>
                         <Box sx={{ overflow: "auto" }}>
 
                             <Box className="sales-table" >
-                                <DataGrid 
+                                <DataGrid
                                     rows={sales}
                                     getRowId={(row) => `${row.period}-${row.productId}-${row.transactionId}`}
                                     columns={columns}
                                     getRowHeight={() => 'auto'}
                                     rowSpanning
                                     sortingOrder={['desc', 'asc']}
+                                    sortModel={period !== 'All-time' ? sortModel : []}
+                                    onSortModelChange={(model) => setSortModel(model)}
                                     sx={{
-                                    [`& .${gridClasses.cell}`]: {
-                                        py: 1,
-                                    },
-                                    }} 
-                                    />
+                                        [`& .${gridClasses.cell}`]: {
+                                            py: 1,
+                                        },
+                                    }}
+                                />
                             </Box>
                         </Box>
                     </div>
