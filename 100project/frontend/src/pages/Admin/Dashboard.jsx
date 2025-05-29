@@ -203,15 +203,15 @@ const Dashboard = () => {
 
     return (
 
-        <div className="admin-orders-page">
+        <div className="admin-dashboard-page">
             <HeaderAdmin />
             <div className="main-content">
 
                 <SideNav />
-                <div className="admin-orders-bg">
-                    <div className="admin-orders-container">
-                        <div className="admin-orders-header">
-                            <h1>Welcome, Merchant!</h1>
+                <div className="admin-dashboard-bg">
+                    <div className="admin-dashboard-container">
+                        <div className="admin-dashboard-header">
+                            <h1 className="admin-dashboard-title">Welcome, Merchant!</h1>
                         </div>
                         <div className='count-wrapper'>
                             <div className="count">
